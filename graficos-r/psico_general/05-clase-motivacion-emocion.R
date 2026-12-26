@@ -6,7 +6,7 @@ df <- data.frame(
   y = c(1, 4, 6, 4, 1),
   label = c("Baja", "", "Moderada", "", "Alta")
 )
-ggplot(df, aes(x = x, y = y)) +
+grafico <- ggplot(df, aes(x = x, y = y)) +
   geom_line(color = "#1a3d2b", linewidth = 1.4) +
   geom_point(color = "#52b788", size = 4) +
   annotate("text", x = 3, y = 6.6, label = "Rendimiento óptimo",
@@ -25,5 +25,5 @@ ggplot(df, aes(x = x, y = y)) +
     panel.background = element_rect(fill = "#f5f0e8", color = NA)
   )
 
-ggsave("presentaciones/psico_general/img/graficos/05-activacion-rendimiento.png",
+ggsave("presentaciones/psico_general/img/graficos/05-activacion-rendimiento.png", grafico,
        width = 8, height = 3.5, dpi = 192, device = png, bg = "white")

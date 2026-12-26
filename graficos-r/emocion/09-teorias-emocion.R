@@ -62,7 +62,7 @@ resumen <- datos %>%
     .groups = "drop"
   )
 
-ggplot() +
+grafico <- ggplot() +
   geom_point(
     data = datos,
     aes(
@@ -125,5 +125,5 @@ ggplot() +
     axis.text = element_text(size = 11)
   )
 
-ggsave("presentaciones/emocion/img/graficos/09-mera-exposicion.png",
+ggsave("presentaciones/emocion/img/graficos/09-mera-exposicion.png", grafico,
        width = 10, height = 5, dpi = 192, device = png, bg = "white")

@@ -11,7 +11,7 @@ pts <- data.frame(
 )
 curva <- as.data.frame(spline(pts$x, pts$y, n = 500))
 
-ggplot(curva, aes(x, y)) +
+grafico <- ggplot(curva, aes(x, y)) +
   annotate("rect", xmin = 7.2, xmax = 10, ymin = -Inf, ymax = Inf,
            fill = marron, alpha = 0.05) +
   geom_hline(yintercept = 1.0, linetype = "dashed", color = gris, linewidth = 0.7) +
@@ -46,5 +46,5 @@ ggplot(curva, aes(x, y)) +
     plot.margin = margin(8, 14, 6, 8)
   )
 
-ggsave("presentaciones/emocion/img/graficos/12-adaptacion-general.png",
+ggsave("presentaciones/emocion/img/graficos/12-adaptacion-general.png", grafico,
        width = 10.5, height = 4.6, dpi = 192, device = png, bg = "white")
