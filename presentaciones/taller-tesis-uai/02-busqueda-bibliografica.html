@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Fernando Tonini – Búsqueda bibliográfica para la tesis</title>
+    <meta property="og:title" content="Búsqueda bibliográfica para la tesis – Fernando Tonini">
+    <meta property="og:description" content="">
+    <meta property="og:site_name" content="Fernando Tonini">
+    <meta name="twitter:card" content="summary">
+    <link rel="stylesheet" href="../../recursos/clase/base.css">
+    <link rel="stylesheet" href="taller-tesis-style.css">
+    <link rel="stylesheet" href="../../recursos/clase/controles.css">
+  </head>
+  <body>
+    <div class="reveal" data-pie="Taller de Tesis · UAI" data-ancho="1280" data-alto="720">
+      <div class="slides">
+        <section id="title-slide" class="center">
+          <h1 class="title">Búsqueda bibliográfica para la tesis</h1>
+          <div class="autor">Dr.&nbsp;Fernando Tonini</div>
+        </section>
+
+        <section id="qué-vamos-a-ver-hoy">
+          <h2>¿Qué vamos a ver hoy?</h2>
+          <div class="caja-crema" style="margin-top: 0.5em">
+            <p>
+              Esta clase es un <strong>mapa práctico</strong> para que la búsqueda
+              bibliográfica de su tesis no sea un camino de prueba y error.
+            </p>
+          </div>
+          <div class="cols-2" style="margin-top: 0.7em; font-size: 0.86em">
+            <div class="tarjeta">
+              <h4>Lo que veremos</h4>
+              <ul>
+                <li>Cómo formular y refinar búsquedas</li>
+                <li>Operadores booleanos</li>
+                <li>Bases de datos especializadas</li>
+                <li>Herramientas con IA</li>
+                <li>Cómo evaluar la calidad de una fuente</li>
+                <li>Cómo leer y citar correctamente</li>
+              </ul>
+            </div>
+            <div class="tarjeta tarjeta-ocre">
+              <h4>Lo que se llevan</h4>
+              <ul>
+                <li>Un workflow de búsqueda replicable</li>
+                <li>Criterios para distinguir fuentes serias</li>
+                <li>Herramientas instaladas y listas</li>
+                <li>Una bitácora de búsqueda inicial</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="una-idea-para-empezar">
+          <h2>Una idea para empezar</h2>
+          <blockquote>
+            <p>
+              “La búsqueda bibliográfica no es una etapa previa a la tesis.
+              <strong>Es parte de la tesis</strong>. La forma en que buscan determina lo que
+              pueden pensar.”
+            </p>
+          </blockquote>
+          <div class="caja-ocre" style="margin-top: 1em; font-size: 0.88em">
+            <p>
+              Buscar bien no es buscar más. Es buscar con <strong>estrategia</strong>,
+              <strong>registro</strong> y <strong>criterio</strong>.
+            </p>
+          </div>
+        </section>
+
+        <section id="de-la-curiosidad-al-concepto-buscable">
+          <h2>De la curiosidad al concepto buscable</h2>
+          <p>
+            Una tesis no se busca con frases del lenguaje cotidiano. Se busca con
+            <strong>conceptos clave</strong> y sus <strong>sinónimos</strong>.
+          </p>
+          <div class="cols-2" style="margin-top: 0.7em; font-size: 0.85em">
+            <div class="caja-warning">
+              <p><strong>Pregunta vaga</strong></p>
+              <p><em>“¿Cómo afectan las redes sociales a los adolescentes?”</em></p>
+              <p>→ devuelve millones de resultados, casi todos irrelevantes.</p>
+            </div>
+            <div class="caja-azul">
+              <h4>Pregunta operacionalizada</h4>
+              <p>
+                <em>Concepto 1:</em> uso de redes sociales<br><em>Concepto 2:</em>
+                sintomatología depresiva<br><em>Población:</em> adolescentes
+                (13–18)<br><em>Diseño:</em> estudios longitudinales
+              </p>
+            </div>
+          </div>
+          <div class="caja-crema" style="margin-top: 0.5em; font-size: 0.85em">
+            <p>
+              <strong>Tip:</strong> antes de tocar Google Scholar, escriban en una hoja sus
+              3–4 conceptos clave con al menos 2 sinónimos cada uno (en castellano y en
+              inglés).
+            </p>
+          </div>
+        </section>
+
+        <section id="el-mapa-de-conceptos-y-sinónimos">
+          <h2>El mapa de conceptos y sinónimos</h2>
+          <p>
+            Para cada concepto, anoten variantes terminológicas. Esto <strong>es</strong> la
+            estrategia de búsqueda.
+          </p>
+          <table style="font-size: 0.72em; margin-top: 0.4em">
+            <thead>
+              <tr>
+                <th>Concepto</th>
+                <th>Sinónimos / variantes (ES)</th>
+                <th>Sinónimos / variantes (EN)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Uso de redes sociales</strong></td>
+                <td>uso de Instagram; tiempo en pantalla; consumo digital</td>
+                <td>social media use; SNS use; screen time</td>
+              </tr>
+              <tr>
+                <td><strong>Depresión</strong></td>
+                <td>sintomatología depresiva; afecto negativo; malestar</td>
+                <td>depression; depressive symptoms; low mood</td>
+              </tr>
+              <tr>
+                <td><strong>Adolescentes</strong></td>
+                <td>jóvenes; estudiantes secundarios</td>
+                <td>adolescents; teens; youth</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="caja-ocre" style="margin-top: 0.6em; font-size: 0.85em">
+            <p>
+              La mayoría de la literatura científica de psicología se publica en
+              <strong>inglés</strong>. Buscar solo en castellano deja afuera muchas
+              publicaciones.
+            </p>
+          </div>
+        </section>
+
+        <section id="los-tres-operadores">
+          <h2>Los tres operadores…</h2>
+          <div class="cols-3" style="margin-top: 0.6em; font-size: 0.83em">
+            <div class="tarjeta">
+              <h4><span class="op">AND</span></h4>
+              <p>
+                <strong>Restringe.</strong> Devuelve resultados que contengan <em>ambos</em>
+                términos.
+              </p>
+              <p><span class="codigo">adolescents AND depression</span></p>
+              <p>→ solo trabajos que mencionen los dos.</p>
+            </div>
+            <div class="tarjeta">
+              <h4><span class="op">OR</span></h4>
+              <p>
+                <strong>Amplía.</strong> Devuelve resultados con <em>cualquiera</em> de los
+                términos.
+              </p>
+              <p><span class="codigo">adolescents OR teens</span></p>
+              <p>→ atrapa sinónimos.</p>
+            </div>
+            <div class="tarjeta">
+              <h4><span class="op">NOT</span></h4>
+              <p><strong>Excluye.</strong> Quita resultados que contengan un término.</p>
+              <p><span class="codigo">depression NOT bipolar</span></p>
+              <p>→ usar con cuidado: pueden perder material útil.</p>
+            </div>
+          </div>
+          <div class="caja-crema" style="margin-top: 0.6em; font-size: 0.85em">
+            <p>
+              Los operadores siempre van <strong>en mayúscula</strong> y se escriben tal
+              cual: <code>AND</code>, <code>OR</code>, <code>NOT</code>.
+            </p>
+          </div>
+        </section>
+
+        <section id="comillas-paréntesis-y-truncamiento">
+          <h2>Comillas, paréntesis y truncamiento</h2>
+          <div class="cols-2" style="margin-top: 0.5em; font-size: 0.85em">
+            <div class="tarjeta">
+              <h4>Comillas: frase exacta</h4>
+              <p><span class="codigo">“social media use”</span></p>
+              <p>Sin comillas, el motor busca cada palabra por separado.</p>
+              <p>
+                <span class="codigo">“self-determination theory”</span> es muy distinto a
+                <span class="codigo">self determination theory</span>.
+              </p>
+            </div>
+            <div class="tarjeta">
+              <h4>Paréntesis: agrupación lógica</h4>
+              <p><span class="codigo">(adolescents OR teens) AND depression</span></p>
+              <p>Sin paréntesis, los motores aplican el AND primero y rompen la lógica.</p>
+            </div>
+          </div>
+          <div class="cols-2" style="margin-top: 0.5em; font-size: 0.85em">
+            <div class="tarjeta">
+              <h4>Truncamiento: <span class="codigo">*</span></h4>
+              <p>
+                <span class="codigo">depress*</span> captura <em>depression</em>,
+                <em>depressive</em>, <em>depressed</em>…
+              </p>
+              <p>Útil para no perder variantes morfológicas.</p>
+            </div>
+            <div class="tarjeta">
+              <h4>Comodín: <span class="codigo">?</span></h4>
+              <p>
+                <span class="codigo">behavio?r</span> captura <em>behavior</em> (EE.UU.) y
+                <em>behaviour</em> (UK).
+              </p>
+              <p>No todas las bases lo soportan.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="una-búsqueda-bien-armada-paso-a-paso">
+          <h2>Una búsqueda bien armada, paso a paso</h2>
+          <div class="caja-crema" style="margin-top: 0.4em; font-size: 0.86em">
+            <p>
+              <strong>Pregunta:</strong> uso de redes sociales y síntomas depresivos en
+              adolescentes.
+            </p>
+          </div>
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 0.78em; background: #1d3557; color: #f8f4ec; padding: 1em 1.2em; border-radius: 6px; margin-top: 0.6em; line-height: 1.7">
+            <p>
+              ( “social media” OR “social network<em>” OR Instagram OR TikTok
+              )<br>&nbsp;&nbsp;<span style="color: #c89b3c">AND</span><br>( depress</em>
+              OR”depressive symptoms” OR “low mood”
+              )<br>&nbsp;&nbsp;<span style="color: #c89b3c">AND</span><br>( adolescen* OR
+              teen* OR youth )
+            </p>
+          </div>
+          <div class="caja-ocre" style="margin-top: 0.6em; font-size: 0.84em">
+            <p>
+              <strong>Tres bloques</strong> (uno por concepto), unidos por <code>AND</code>.
+              Dentro de cada bloque, sinónimos unidos por <code>OR</code>. Esto se llama
+              estrategia <strong>PICO/PEO simplificada</strong>.
+            </p>
+          </div>
+        </section>
+
+        <section id="tres-niveles-de-fuentes">
+          <h2>Tres niveles de fuentes</h2>
+          <div class="cols-3" style="margin-top: 0.6em; font-size: 0.8em">
+            <div class="tarjeta">
+              <h4>Motores generales <span class="badge">amplio</span></h4>
+              <p>Google Scholar, Lens.org, BASE.</p>
+              <p>
+                <strong>Indexan</strong> mucho, <strong>filtran</strong> poco. Sirven para
+                empezar y para snowballing.
+              </p>
+            </div>
+            <div class="tarjeta tarjeta-ocre">
+              <h4>Bases especializadas <span class="badge badge-ocre">curado</span></h4>
+              <p>PsycInfo, Scopus, Web of Science, PubMed.</p>
+              <p>
+                <strong>Curan</strong> lo que indexan. Filtros sofisticados. El núcleo de
+                una búsqueda seria.
+              </p>
+            </div>
+            <div class="tarjeta">
+              <h4>Repositorios regionales <span class="badge">acceso</span></h4>
+              <p>SciELO, Redalyc, Dialnet, LILACS.</p>
+              <p>
+                Producción iberoamericana, en castellano y portugués. Imprescindible para
+                contexto local.
+              </p>
+            </div>
+          </div>
+          <div class="caja-crema" style="margin-top: 0.6em; font-size: 0.85em">
+            <p>
+              Una tesis seria <strong>no se hace solo con Google Scholar</strong>. Pero
+              tampoco se hace ignorándolo. Cada fuente tiene un rol.
+            </p>
+          </div>
+        </section>
+
+        <section id="google-scholar-virtudes-y-trampas">
+          <h2>Google Scholar: virtudes y trampas</h2>
+          <div class="cols-2" style="margin-top: 0.5em; font-size: 0.84em">
+            <div style="font-size: 0.95em">
+              <h4 style="color: #1d3557; font-family: 'Crimson Pro', serif">Lo bueno</h4>
+              <div class="lista-check">
+                <ul>
+                  <li>Indexa muchísimo, incluido material gris</li>
+                  <li>Muestra cuántas veces fue citado un trabajo</li>
+                  <li>“Citado por” → forward snowballing</li>
+                  <li>“Versiones” → suele encontrar PDFs gratuitos</li>
+                  <li>Funciona bien con búsquedas en castellano</li>
+                </ul>
+              </div>
+            </div>
+            <div style="font-size: 0.95em">
+              <h4 style="color: #c0392b; font-family: 'Crimson Pro', serif">Lo riesgoso</h4>
+              <div class="lista-cross">
+                <ul>
+                  <li>No distingue revistas serias de predatorias</li>
+                  <li>Indexa actas, blogs y trabajos no revisados</li>
+                  <li>Algoritmo opaco: dos personas ven resultados distintos</li>
+                  <li>Filtros muy pobres comparado con bases especializadas</li>
+                  <li>Sesgo hacia lo más citado, no lo más relevante</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="caja-ocre" style="margin-top: 0.5em; font-size: 0.84em">
+            <p>
+              <strong>Regla:</strong> Scholar como <strong>punto de partida</strong> y como
+              <strong>rastreador de citas</strong>, no como única fuente.
+            </p>
+          </div>
+        </section>
+
+        <section id="bases-de-datos-especializadas">
+          <h2>Bases de datos especializadas</h2>
+          <table style="font-size: 0.7em; margin-top: 0.4em">
+            <thead>
+              <tr>
+                <th>Base</th>
+                <th>Foco</th>
+                <th>Acceso</th>
+                <th>Cuándo usarla</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>PsycInfo</strong> (APA)</td>
+                <td>Psicología y disciplinas afines</td>
+                <td>Suscripción institucional</td>
+                <td>Casi siempre. Es la base de referencia del campo.</td>
+              </tr>
+              <tr>
+                <td><strong>Scopus</strong> (Elsevier)</td>
+                <td>Multidisciplinaria, alta calidad</td>
+                <td>Suscripción institucional</td>
+                <td>Búsquedas amplias, métricas, autores influyentes.</td>
+              </tr>
+              <tr>
+                <td><strong>Web of Science</strong></td>
+                <td>Multidisciplinaria, factor de impacto</td>
+                <td>Suscripción institucional</td>
+                <td>Análisis de citas, identificar revistas top.</td>
+              </tr>
+              <tr>
+                <td><strong>PubMed</strong></td>
+                <td>Biomédico (incluye psicología clínica y neuro)</td>
+                <td>Gratuito</td>
+                <td>Temas con base biológica, neuropsico, salud mental.</td>
+              </tr>
+              <tr>
+                <td><strong>SciELO / Redalyc</strong></td>
+                <td>Iberoamérica, acceso abierto</td>
+                <td>Gratuito</td>
+                <td>Investigación regional, contextos locales.</td>
+              </tr>
+              <tr>
+                <td><strong>Dialnet</strong></td>
+                <td>Producción en castellano</td>
+                <td>Gratuito (la mayoría)</td>
+                <td>Tesis, capítulos, revistas hispanoparlantes.</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="caja-crema" style="margin-top: 0.5em; font-size: 0.84em">
+            <p>
+              La biblioteca de la <strong>UAI</strong> da acceso institucional a varias de
+              estas bases. Pasen por la biblioteca o pidan las credenciales.
+            </p>
+          </div>
+        </section>
+
+        <section id="cuando-un-paper-está-detrás-de-un-paywall">
+          <h2>Cuando un paper está detrás de un paywall</h2>
+          <div class="cols-2" style="margin-top: 0.5em; font-size: 0.85em">
+            <div class="tarjeta">
+              <h4>Vías legítimas</h4>
+              <ul>
+                <li><strong>Biblioteca UAI</strong>: acceso institucional vía proxy</li>
+                <li>
+                  <strong>Pedirlo al autor</strong> por mail o ResearchGate (funciona
+                  sorprendentemente bien)
+                </li>
+                <li>
+                  <strong>Preprint del autor</strong> en su web personal o repositorio
+                  institucional
+                </li>
+                <li>
+                  <strong>Open Access version</strong> en PubMed Central, repositorios
+                  europeos (HAL, OAR)
+                </li>
+              </ul>
+            </div>
+            <div class="tarjeta">
+              <h4>Herramientas útiles</h4>
+              <ul>
+                <li>
+                  <strong>Unpaywall</strong> (extensión del navegador): busca versión legal
+                  abierta del PDF
+                </li>
+                <li><strong>Open Access Button</strong></li>
+                <li>
+                  <strong>Google Scholar → “Versiones”</strong>: a menudo aparece un PDF
+                  gratuito
+                </li>
+                <li><strong>CORE.ac.uk</strong>: agregador de repositorios abiertos</li>
+              </ul>
+            </div>
+          </div>
+          <div class="caja-warning" style="margin-top: 0.5em">
+            <p>
+              <strong>Sobre Sci-Hub:</strong> existe, mucha gente lo usa, pero opera en zona
+              gris legal. No lo recomendamos formalmente. La discusión sobre acceso al
+              conocimiento es legítima; las consecuencias institucionales son problema de
+              cada uno.
+            </p>
+          </div>
+        </section>
+
+        <section id="una-nueva-herramienta">
+          <h2>Una nueva herramienta</h2>
+          <p>
+            En los últimos tres años aparecieron herramientas que usan IA para
+            <strong>resumir, mapear y vincular</strong> literatura científica. No reemplazan
+            la búsqueda tradicional: la <strong>complementan</strong>.
+          </p>
+          <div class="caja-azul" style="margin-top: 0.6em; font-size: 0.88em">
+            <h4>La regla de oro</h4>
+            <p>
+              La IA les dice <strong>qué leer</strong>. No reemplaza <strong>leer</strong>.
+              Y a veces <strong>alucina</strong> referencias que no existen.
+            </p>
+          </div>
+        </section>
+
+        <section id="panorama-de-herramientas">
+          <h2>Panorama de herramientas</h2>
+          <div class="cols-2" style="margin-top: 0.5em; font-size: 0.78em">
+            <div class="tarjeta">
+              <h4>Elicit <span class="badge badge-ocre">síntesis</span></h4>
+              <p>
+                Hace una pregunta en lenguaje natural y devuelve un resumen estructurado de
+                papers relevantes (intervención, muestra, hallazgos).
+              </p>
+              <p><strong>Útil para:</strong> entender rápido qué dice un campo.</p>
+            </div>
+            <div class="tarjeta">
+              <h4>Consensus <span class="badge badge-ocre">síntesis</span></h4>
+              <p>
+                Responde preguntas tipo “¿X causa Y?” agregando evidencia de papers, con
+                indicador de consenso.
+              </p>
+              <p><strong>Útil para:</strong> verificar afirmaciones antes de citarlas.</p>
+            </div>
+          </div>
+          <div class="cols-2" style="margin-top: 0.4em; font-size: 0.78em">
+            <div class="tarjeta">
+              <h4>Research Rabbit <span class="badge">grafos</span></h4>
+              <p>
+                A partir de un paper semilla, mapea visualmente trabajos relacionados,
+                autores y trayectorias.
+              </p>
+              <p>
+                <strong>Útil para:</strong> snowballing visual y descubrir autores clave.
+              </p>
+            </div>
+            <div class="tarjeta">
+              <h4>Connected Papers <span class="badge">grafos</span></h4>
+              <p>
+                Genera un grafo de papers similares (no solo los citados). Excelente para
+                mapear un subcampo.
+              </p>
+              <p><strong>Útil para:</strong> ver el “vecindario” de un trabajo.</p>
+            </div>
+          </div>
+          <div class="cols-2" style="margin-top: 0.4em; font-size: 0.78em">
+            <div class="tarjeta">
+              <h4>SciSpace <span class="badge badge-ocre">lectura</span></h4>
+              <p>
+                Lee PDFs y permite hacer preguntas sobre el contenido. Explica fórmulas y
+                secciones difíciles.
+              </p>
+              <p>
+                <strong>Útil para:</strong> atravesar papers densos en una segunda lectura.
+              </p>
+            </div>
+            <div class="tarjeta">
+              <h4>Semantic Scholar <span class="badge">motor</span></h4>
+              <p>
+                Motor de búsqueda académico con IA. Resúmenes automáticos (TLDR) y filtros
+                por tipo de paper.
+              </p>
+              <p><strong>Útil para:</strong> búsquedas exploratorias rápidas.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="lo-que-la-ia-no-puede-hacer">
+          <h2>Lo que la IA NO puede hacer</h2>
+          <div class="caja-warning" style="margin-top: 0.5em; font-size: 0.86em">
+            <h4 style="color: #c0392b; font-family: 'Crimson Pro', serif; margin: 0 0 0.3em 0">
+              Alucinaciones
+            </h4>
+            <p>
+              ChatGPT, Claude y Gemini <strong>inventan referencias</strong> con autores,
+              títulos y DOIs falsos pero plausibles. Toda cita generada por una IA
+              generalista debe ser <strong>verificada manualmente</strong>.
+            </p>
+          </div>
+          <div class="caja-crema" style="margin-top: 0.5em; font-size: 0.85em">
+            <h4 style="margin: 0 0 0.3em 0">Otras limitaciones</h4>
+            <ul>
+              <li>
+                <strong>Sesgo de fuentes:</strong> suelen indexar mejor lo anglo y reciente;
+                menos lo iberoamericano y clásico
+              </li>
+              <li>
+                <strong>Sin contexto teórico:</strong> no distinguen autores influyentes de
+                marginales
+              </li>
+              <li>
+                <strong>Resúmenes simplificadores:</strong> pierden matices,
+                condicionalidad, limitaciones del estudio
+              </li>
+              <li>
+                <strong>Sin juicio crítico:</strong> no detectan p-hacking, conflicto de
+                intereses, problemas metodológicos
+              </li>
+            </ul>
+          </div>
+          <div class="caja-ocre" style="margin-top: 0.5em; font-size: 0.85em">
+            <p>
+              <strong>Distinción clave:</strong> Elicit, Consensus y SciScpace
+              <strong>trabajan sobre papers reales</strong> (no inventan).
+              ChatGPT/Claude/Gemini, en cambio, <strong>pueden inventar</strong>. No son lo
+              mismo.
+            </p>
+          </div>
+        </section>
+
+        <section id="un-workflow-integrado-de-búsqueda-con-ia">
+          <h2>Un workflow integrado de búsqueda con IA</h2>
+          <pre class="mermaid">
+%%{init: {'theme':'base', 'themeVariables': {'primaryColor':'#a8c5d6','primaryTextColor':'#1d3557','lineColor':'#457b9d','tertiaryColor':'#ebe4d3'}}}%%
+flowchart LR
+  A[Pregunta de tesis] --&gt; B[Búsqueda exploratoria&lt;br/&gt;Elicit / Consensus]
+  B --&gt; C[Identificar 3-5 papers semilla]
+  C --&gt; D[Connected Papers /&lt;br/&gt;Research Rabbit]
+  D --&gt; E[Búsqueda formal en&lt;br/&gt;PsycInfo / Scopus]
+  E --&gt; F[Snowballing manual:&lt;br/&gt;citas y referencias]
+  F --&gt; G[Lectura crítica&lt;br/&gt;SciSpace si hace falta]
+          </pre>
+          <div class="caja-crema" style="margin-top: 0.4em; font-size: 0.83em">
+            <p>
+              La IA acelera <strong>fases</strong> del workflow, no lo reemplaza. La
+              búsqueda formal en bases curadas sigue siendo el corazón.
+            </p>
+          </div>
+        </section>
+
+        <section id="criterios-para-evaluar-una-publicación">
+          <h2>Criterios para evaluar una publicación</h2>
+          <div class="cols-2" style="margin-top: 0.5em; font-size: 0.84em">
+            <div class="tarjeta">
+              <h4>Sobre la revista</h4>
+              <ul>
+                <li>¿Tiene <strong>revisión por pares</strong>?</li>
+                <li>¿Está <strong>indexada</strong> en Scopus, WoS, PsycInfo?</li>
+                <li>¿Tiene <strong>factor de impacto</strong> o <strong>SJR</strong>?</li>
+                <li>
+                  ¿Pertenece a una <strong>editorial reconocida</strong>? (APA, Sage, Wiley,
+                  Elsevier, Springer)
+                </li>
+                <li>
+                  ¿Cuál es su <strong>historial</strong>? Antigüedad, regularidad de números
+                </li>
+              </ul>
+            </div>
+            <div class="tarjeta">
+              <h4>Sobre el artículo</h4>
+              <ul>
+                <li>¿Quién es el/la autor/a? ¿Tiene producción consistente?</li>
+                <li>
+                  ¿La metodología es <strong>replicable</strong>? ¿Reportan limitaciones?
+                </li>
+                <li>¿Cita literatura <strong>actualizada y diversa</strong>?</li>
+                <li>¿Hay <strong>conflictos de interés</strong> declarados?</li>
+                <li>¿Cuántas veces fue <strong>citado</strong> y por quiénes?</li>
+              </ul>
+            </div>
+          </div>
+          <div class="caja-crema" style="margin-top: 0.5em; font-size: 0.85em">
+            <p>
+              No todo lo indexado es bueno. No todo lo bueno está indexado. El
+              <strong>criterio se entrena</strong> leyendo críticamente.
+            </p>
+          </div>
+        </section>
+
+        <section id="revistas-predatorias-cómo-detectarlas">
+          <h2>Revistas predatorias: cómo detectarlas</h2>
+          <div class="caja-warning" style="margin-top: 0.4em; font-size: 0.85em">
+            <p>
+              <strong>Revistas predatorias:</strong> publicaciones que cobran por publicar
+              (APC) sin hacer una revisión por pares real. Aceptan casi cualquier cosa.
+              Contaminan la literatura.
+            </p>
+          </div>
+          <div class="cols-2" style="margin-top: 0.5em; font-size: 0.82em">
+            <div style="font-size: 0.95em">
+              <h4 style="color: #c0392b; font-family: 'Crimson Pro', serif">
+                Señales de alarma
+              </h4>
+              <div class="lista-cross">
+                <ul>
+                  <li>Mails masivos invitando a publicar</li>
+                  <li>Promesas de revisión y publicación en pocos días</li>
+                  <li>“Factor de impacto” inventado o de fuentes oscuras</li>
+                  <li>Sitio web descuidado, errores de ortografía</li>
+                  <li>Editores con afiliaciones poco verificables</li>
+                  <li>Cobro de APC sin transparencia</li>
+                </ul>
+              </div>
+            </div>
+            <div style="font-size: 0.95em">
+              <h4 style="color: #1d3557; font-family: 'Crimson Pro', serif">
+                Cómo verificar
+              </h4>
+              <div class="lista-check">
+                <ul>
+                  <li>
+                    Buscar la revista en <strong>Scopus</strong> y <strong>WoS</strong>
+                  </li>
+                  <li>
+                    Consultar <strong>DOAJ</strong> (Directory of Open Access Journals)
+                  </li>
+                  <li>Verificar en <strong>Latindex</strong> (Iberoamérica)</li>
+                  <li>Buscar el ISSN en bases oficiales</li>
+                  <li>Revisar <strong>Think.Check.Submit.org</strong></li>
+                  <li>Preguntar a directorxs y profesorxs</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="la-lectura-en-tres-fases">
+          <h2>La lectura en tres fases</h2>
+          <div class="cols-3" style="margin-top: 0.5em; font-size: 0.8em">
+            <div class="tarjeta">
+              <h4>1ª fase · 5 min</h4>
+              <p><strong>Decidir si vale la pena.</strong></p>
+              <ul>
+                <li>Título y resumen</li>
+                <li>Introducción (primeros y últimos párrafos)</li>
+                <li>Subtítulos</li>
+                <li>Conclusiones</li>
+              </ul>
+              <p>→ ¿Es relevante para mi tesis? Si no, descartar.</p>
+            </div>
+            <div class="tarjeta tarjeta-ocre">
+              <h4>2ª fase · 30 min</h4>
+              <p><strong>Captar la idea principal.</strong></p>
+              <ul>
+                <li>Leer en orden, sin detenerse en detalles técnicos</li>
+                <li>Marcar argumentos clave</li>
+                <li>Mirar tablas y figuras</li>
+                <li>Anotar dudas</li>
+              </ul>
+              <p>→ ¿Puedo reconstruir el argumento general?</p>
+            </div>
+            <div class="tarjeta">
+              <h4>3ª fase · 1–2 h</h4>
+              <p><strong>Solo si es central.</strong></p>
+              <ul>
+                <li>Reproducir mentalmente cada paso</li>
+                <li>Cuestionar supuestos y método</li>
+                <li>Comparar con otros trabajos</li>
+                <li>Tomar notas para citar</li>
+              </ul>
+              <p>→ ¿Lo voy a usar en mi tesis?</p>
+            </div>
+          </div>
+          <div class="caja-crema" style="margin-top: 0.5em; font-size: 0.85em">
+            <p>
+              Adaptado de Keshav (2007), <em>How to Read a Paper</em>. La mayoría de los
+              papers solo merecen la <strong>primera fase</strong>.
+            </p>
+          </div>
+        </section>
+
+        <section id="lectura-activa-anotar-con-sistema">
+          <h2>Lectura activa: anotar con sistema</h2>
+          <div class="cols-2" style="margin-top: 0.5em; font-size: 0.85em">
+            <div class="tarjeta">
+              <h4>Qué anotar de cada paper</h4>
+              <ul>
+                <li><strong>Pregunta</strong> que se hace</li>
+                <li><strong>Diseño</strong> y muestra</li>
+                <li><strong>Hallazgo principal</strong> en una oración</li>
+                <li><strong>Limitaciones</strong> declaradas y no declaradas</li>
+                <li><strong>Cómo se conecta</strong> con mi tesis</li>
+                <li><strong>Cita textual</strong> (si la hay) con número de página</li>
+              </ul>
+            </div>
+            <div class="tarjeta">
+              <h4>Dónde anotar</h4>
+              <ul>
+                <li><strong>Zotero</strong> (notas + tags por paper)</li>
+                <li>Documento maestro de lectura (Word/Notion/Obsidian)</li>
+                <li>Sistema de fichas si prefieren analógico</li>
+              </ul>
+              <p>Lo importante: que sea <strong>buscable</strong> dentro de seis meses.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="por-qué-zotero">
+          <h2>¿Por qué Zotero?</h2>
+          <div class="cols-2" style="margin-top: 0.5em; font-size: 0.85em">
+            <div class="tarjeta">
+              <h4>Lo que hace</h4>
+              <ul>
+                <li>Guarda referencias con un click desde el navegador</li>
+                <li>Adjunta el PDF automáticamente</li>
+                <li>
+                  Genera citas y bibliografía en cualquier formato (APA 7, Vancouver, etc.)
+                </li>
+                <li>Sincroniza entre dispositivos</li>
+                <li>Permite tags, carpetas y notas</li>
+                <li>Plugin para Word/LibreOffice/Google Docs</li>
+              </ul>
+            </div>
+            <div class="tarjeta tarjeta-ocre">
+              <h4>Por qué importa</h4>
+              <ul>
+                <li><strong>Gratis</strong> y de código abierto</li>
+                <li>Estándar académico internacional</li>
+                <li>Reformatear citas en otra norma = <strong>un click</strong></li>
+                <li>
+                  Recuperar la cita exacta de algo que leyeron hace ocho meses =
+                  <strong>trivial</strong>
+                </li>
+                <li>
+                  La inversión inicial (1 hora) ahorra <strong>decenas de horas</strong>
+                  después
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="caja-crema" style="margin-top: 0.5em; font-size: 0.85em">
+            <p>
+              Alternativas: Mendeley (Elsevier, gratuito pero con cuenta), EndNote (paga),
+              Citavi.
+              <strong>Zotero es la más usada en investigación académica abierta.</strong>
+            </p>
+          </div>
+        </section>
+
+        <section id="por-qué-se-cita">
+          <h2>Por qué se cita</h2>
+          <div class="cols-2" style="margin-top: 0.5em; font-size: 0.85em">
+            <div class="tarjeta">
+              <h4>Funciones de la cita</h4>
+              <ul>
+                <li><strong>Reconocer</strong> ideas ajenas (honestidad intelectual)</li>
+                <li>
+                  <strong>Permitir verificar</strong> las afirmaciones (transparencia)
+                </li>
+                <li>
+                  <strong>Inscribir el trabajo en una conversación</strong> (situarlo en el
+                  campo)
+                </li>
+                <li><strong>Permitir que otros sigan la pista</strong> de las fuentes</li>
+              </ul>
+            </div>
+            <div class="tarjeta">
+              <h4>Qué citar</h4>
+              <ul>
+                <li>Toda <strong>idea</strong>, dato o argumento que no sea propio</li>
+                <li>Toda <strong>definición</strong> específica de un autor</li>
+                <li>
+                  Toda <strong>cita textual</strong> (con comillas y número de página)
+                </li>
+                <li>
+                  Toda <strong>figura, tabla o instrumento</strong> tomado de otra fuente
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="plagio-las-formas-que-toma">
+          <h2>Plagio: las formas que toma</h2>
+          <div class="caja-warning" style="margin-top: 0.4em; font-size: 0.85em">
+            <p>
+              El plagio no es solo copiar y pegar. Hay formas más sutiles que también lo
+              son.
+            </p>
+          </div>
+          <div class="caja-crema" style="margin-top: 0.4em; font-size: 0.84em">
+            <ul>
+              <li><strong>Plagio directo</strong>: copiar texto sin comillas ni cita</li>
+              <li>
+                <strong>Mosaico</strong>: combinar fragmentos de varias fuentes sin citar
+              </li>
+              <li>
+                <strong>Parafraseo encubierto</strong>: reescribir con sinónimos pero
+                conservando estructura, sin citar
+              </li>
+              <li>
+                <strong>Autoplagio</strong>: reutilizar texto propio publicado sin indicarlo
+              </li>
+              <li>
+                <strong>Plagio de ideas</strong>: presentar como propia una idea ajena, aun
+                si está reformulada
+              </li>
+              <li>
+                <strong>Plagio por IA</strong>: pegar texto generado por IA sin
+                transparentarlo
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="uso-ético-de-ia-en-la-tesis">
+          <h2>Uso ético de IA en la tesis</h2>
+          <div class="cols-2" style="margin-top: 0.5em; font-size: 0.83em">
+            <div class="tarjeta">
+              <h4>Usos razonables</h4>
+              <div class="lista-check">
+                <ul>
+                  <li>Brainstorm inicial de ideas</li>
+                  <li>Mapear un campo desconocido</li>
+                  <li>Revisar gramática y estilo</li>
+                  <li>Generar versiones alternativas de un párrafo propio</li>
+                  <li>Explicar un concepto que no terminan de entender</li>
+                  <li>Identificar literatura relevante (luego verificada)</li>
+                </ul>
+              </div>
+            </div>
+            <div class="tarjeta">
+              <h4>Usos problemáticos</h4>
+              <div class="lista-cross">
+                <ul>
+                  <li>Generar texto y pegarlo como propio</li>
+                  <li>Citar referencias generadas por IA sin verificar</li>
+                  <li>Reemplazar la lectura crítica por resúmenes de IA</li>
+                  <li>Generar resultados o datos</li>
+                  <li>Hacer pasar análisis de IA por análisis propio</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="caja-ocre" style="margin-top: 0.5em; font-size: 0.85em">
+            <p>
+              <strong>Principio:</strong> la IA puede ser un <strong>asistente</strong> del
+              pensamiento, no un <strong>sustituto</strong>. Lo que firman como propio tiene
+              que haber pasado por su cabeza.
+            </p>
+          </div>
+        </section>
+
+        <section id="errores-frecuentes-que-conviene-evitar">
+          <h2>Errores frecuentes que conviene evitar</h2>
+          <div class="caja-crema" style="margin-top: 0.4em; font-size: 0.85em">
+            <ul>
+              <li>
+                <strong>Buscar solo en castellano</strong> y perderse el grueso del campo
+              </li>
+              <li>
+                <strong>Buscar solo en Google Scholar</strong> y no usar bases curadas
+              </li>
+              <li>
+                <strong>No registrar</strong> las búsquedas que se hacen (después no saben
+                qué probaron)
+              </li>
+              <li><strong>Aceptar la primera tanda de resultados</strong> sin refinar</li>
+              <li>
+                <strong>Citar sin haber leído</strong> el paper completo (o al menos la 2ª
+                pasada)
+              </li>
+              <li>
+                <strong>Confiar en referencias generadas por IA</strong> sin verificarlas
+              </li>
+              <li>
+                <strong>Posponer Zotero</strong> “para cuando tenga tiempo”: no lo van a
+                tener
+              </li>
+              <li><strong>No releer</strong> lo subrayado seis meses después</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="section" data-background-color="#1e293b">
+          <h2></h2>
+          <div class="cierre-container">
+            <h2>Suerte con su búsqueda!</h2>
+          </div>
+        </section>
+      </div>
+    </div>
+    <script src="../../recursos/clase/clase.js"></script>
+  </body>
+</html>
