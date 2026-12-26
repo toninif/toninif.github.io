@@ -1,8 +1,7 @@
-name: Publicar el sitio
+name: Probar la preparación (temporal, no publica)
 on:
   push:
-    branches: [main]
-  workflow_dispatch:
+    branches: [claude/probar-publicacion]
 permissions:
   contents: read
   pages: write
@@ -13,16 +12,10 @@ concurrency:
 jobs:
   publicar:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - name: Preparar la carpeta del sitio
         run: node scripts/preparar-sitio.mjs
-      - uses: actions/configure-pages@v4
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _sitio
-      - uses: actions/deploy-pages@v4
-        id: deployment
