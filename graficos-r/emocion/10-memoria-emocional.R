@@ -10,7 +10,7 @@ datos_recuerdos <- data.frame(
   prop  = c(0.35, 0.71, 0.55, 0.62)
 )
 
-ggplot(datos_recuerdos, aes(x = tarea, y = prop, fill = grupo)) +
+grafico <- ggplot(datos_recuerdos, aes(x = tarea, y = prop, fill = grupo)) +
   geom_col(position = position_dodge(width = 0.75), width = 0.65) +
   scale_fill_manual(values = c("Amnésico" = "#a09585", "Normal" = "#c9a96e")) +
   scale_y_continuous(
@@ -38,7 +38,7 @@ ggplot(datos_recuerdos, aes(x = tarea, y = prop, fill = grupo)) +
     legend.text = element_text(color = "#2a2a2a")
   )
 
-ggsave("presentaciones/emocion/img/graficos/10-recuerdos-amnesia.png",
+ggsave("presentaciones/emocion/img/graficos/10-recuerdos-amnesia.png", grafico,
        width = 8, height = 4, dpi = 192, device = png, bg = "white")
 
 # Datos: errores por intento, en tres días sucesivos
@@ -53,7 +53,7 @@ datos_espejo <- data.frame(
   )
 )
 
-ggplot(datos_espejo, aes(x = intento, y = errores, color = dia, group = dia)) +
+grafico <- ggplot(datos_espejo, aes(x = intento, y = errores, color = dia, group = dia)) +
   geom_line(linewidth = 0.9) +
   geom_point(size = 2.4) +
   scale_color_manual(values = c("1" = "#a09585",
@@ -80,5 +80,5 @@ ggplot(datos_espejo, aes(x = intento, y = errores, color = dia, group = dia)) +
     legend.text = element_text(color = "#2a2a2a")
   )
 
-ggsave("presentaciones/emocion/img/graficos/10-dibujo-en-espejo.png",
+ggsave("presentaciones/emocion/img/graficos/10-dibujo-en-espejo.png", grafico,
        width = 8, height = 4.2, dpi = 192, device = png, bg = "white")

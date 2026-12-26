@@ -8,7 +8,7 @@ vocab <- 10 / (1 + exp(-0.45 * (edad - 19)))
 vocab <- vocab^2 * 6
 df <- data.frame(edad = edad, vocab = vocab)
 
-ggplot(df, aes(x = edad, y = vocab)) +
+grafico <- ggplot(df, aes(x = edad, y = vocab)) +
   geom_line(linewidth = 1.8, color = "#2d6a4f") +
   geom_vline(xintercept = 18, linetype = "dashed",
              color = "#b5651d", linewidth = 0.7) +
@@ -26,5 +26,5 @@ ggplot(df, aes(x = edad, y = vocab)) +
     panel.background = element_rect(fill = "#f5f0e8", color = NA)
   )
 
-ggsave("presentaciones/psico_general/img/graficos/10-explosion-lexica.png",
+ggsave("presentaciones/psico_general/img/graficos/10-explosion-lexica.png", grafico,
        width = 9, height = 3.6, dpi = 192, device = png, bg = "white")

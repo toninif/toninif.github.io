@@ -46,7 +46,7 @@ lineas  <- c("G1 · Siempre reforzada"        = "solid",
              "G2 · Nunca reforzada"          = "solid",
              "G3 · Reforzada desde día 11"   = "22")
 
-ggplot(datos_tolman, aes(x = dia, y = tiempo, color = grupo,
+grafico <- ggplot(datos_tolman, aes(x = dia, y = tiempo, color = grupo,
                          shape = grupo, linetype = grupo)) +
   # Línea vertical marcando el inicio del reforzamiento en G3
   geom_vline(xintercept = 11, linetype = "dashed",
@@ -84,5 +84,5 @@ ggplot(datos_tolman, aes(x = dia, y = tiempo, color = grupo,
     axis.text = element_text(color = "#3d5247")
   )
 
-ggsave("presentaciones/psico_general/img/graficos/06-tolman.png",
+ggsave("presentaciones/psico_general/img/graficos/06-tolman.png", grafico,
        width = 9, height = 5, dpi = 192, device = png, bg = "white")

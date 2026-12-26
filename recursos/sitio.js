@@ -130,6 +130,7 @@ async function abrirBuscador() {
       else if (e.key === "ArrowUp") (enlaces[lugar - 1] ?? campo).focus();
       else if (e.key === "Enter" && document.activeElement === campo)
         enlaces[0]?.click();
+      else if (e.key === "Escape") buscador.close();
       else return;
       e.preventDefault();
     });
@@ -144,6 +145,7 @@ async function abrirBuscador() {
       indice = (await respuesta.json()).map((parte) => ({
         ...parte,
         titulos: sinTildes(`${parte.titulo} ${parte.seccion}`),
+        propio: sinTildes(`${parte.seccion} ${parte.texto}`),
         todo: sinTildes(`${parte.titulo} ${parte.seccion} ${parte.texto}`),
       }));
       mostrarResultados(buscador.querySelector("input").value);
@@ -168,6 +170,12 @@ function mostrarResultados(consulta) {
   const paginas = new Map();
   for (const parte of indice) {
     if (!palabras.every((p) => parte.todo.includes(p))) continue;
+    // Si solo coincide el título de la página, alcanza con un resultado.
+    if (
+      paginas.has(parte.pagina) &&
+      !palabras.some((p) => parte.propio.includes(p))
+    )
+      continue;
     const enTitulo = palabras.every((p) => parte.titulos.includes(p));
     const pagina = paginas.get(parte.pagina) ?? {
       titulo: parte.titulo,

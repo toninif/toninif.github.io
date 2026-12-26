@@ -24,7 +24,7 @@ datos <- data.frame(
   )
 )
 
-ggplot(datos, aes(x = hora, y = puntuacion,
+grafico <- ggplot(datos, aes(x = hora, y = puntuacion,
                   color = afecto, linetype = estudio, group = interaction(afecto, estudio))) +
   geom_line(linewidth = 0.9) +
   geom_point(size = 2.4) +
@@ -44,7 +44,7 @@ ggplot(datos, aes(x = hora, y = puntuacion,
     axis.title.y = element_text(margin = margin(r = 10))
   )
 
-ggsave("presentaciones/emocion/img/graficos/07-afecto-por-hora.png",
+ggsave("presentaciones/emocion/img/graficos/07-afecto-por-hora.png", grafico,
        width = 9, height = 4.2, dpi = 192, device = png, bg = "white")
 
 library(tidyr)
@@ -72,7 +72,7 @@ datos_long <- datos |>
          afecto = factor(afecto, levels = c("Afecto positivo", "Afecto negativo")))
 
 # Gráfico
-ggplot(datos_long, aes(x = edad, y = puntaje, color = afecto, fill = afecto)) +
+grafico <- ggplot(datos_long, aes(x = edad, y = puntaje, color = afecto, fill = afecto)) +
   geom_point(alpha = 0.6, size = 2.5) +
   geom_smooth(method = "lm", se = TRUE, alpha = 0.15, linewidth = 1) +
   scale_color_manual(values = c("Afecto positivo" = "#2E86AB",
@@ -92,5 +92,5 @@ ggplot(datos_long, aes(x = edad, y = puntaje, color = afecto, fill = afecto)) +
     plot.title = element_text(face = "bold")
   )
 
-ggsave("presentaciones/emocion/img/graficos/07-afecto-por-edad.png",
+ggsave("presentaciones/emocion/img/graficos/07-afecto-por-edad.png", grafico,
        width = 9, height = 4.2, dpi = 192, device = png, bg = "white")
