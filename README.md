@@ -24,6 +24,10 @@ El menú y el pie se escriben una sola vez. Cada página los muestra con `<sitio
 3. Poné las imágenes en la carpeta `img` del curso.
 4. En el `index.html` de esa carpeta, copiá uno de los bloques `pub-item` y cambiale el enlace y el texto.
 
+### Clases que están en otros repositorios
+
+Las clases de `clases-favaloro`, `presentaciones_uai` y `presentaciones_PI2026` se editan en su repositorio. Acá solo está el enlace, en el `index.html` de su curso: `pensamiento`, `seminario_I`, `seminario_III`, `taller-tesis-uai` y `practicas-investigacion`. Para sumar una, agregá su enlace en esa página. No traen el botón Aa.
+
 ## Dislexia y daltonismo en las clases
 
 Todas las clases traen el botón **Aa** abajo a la izquierda, que también se abre con la tecla A. Con las opciones apagadas la clase se ve como siempre. Quien enciende una la conserva en las demás clases.
