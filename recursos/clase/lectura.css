@@ -60,10 +60,15 @@
     line-height: 1.2;
   }
 }
-/* En los celulares anchos la filmina lleva número abajo a la derecha. */
-@media screen and (min-width: 436px) and (max-width: 600px) {
-  .reveal .lectura-boton {
+/* Sin la tira del celular hay número abajo a la derecha, y en lo más angosto también flechas. */
+@media screen and (max-width: 600px) {
+  .reveal-viewport:not(.reveal-scroll) .lectura-boton {
     bottom: 28px;
+  }
+}
+@media screen and (max-width: 499px) {
+  .reveal-viewport:not(.reveal-scroll) .lectura-boton {
+    bottom: 68px;
   }
 }
 html.print-pdf .lectura-boton,
