@@ -21,7 +21,7 @@
 .reveal .lectura-boton {
   position: absolute; /* no mueve los otros botones */
   left: 100%;
-  bottom: 0;
+  bottom: 5px;
   margin: 0;
   padding: 0 2px;
   border: 0;
@@ -183,7 +183,7 @@ html.reveal-print .lectura-sigue {
   letter-spacing: var(--lectura-letras) !important;
   word-spacing: var(--lectura-palabras) !important;
 }
-/* El :not(#_) sólo sirve para ganarles a los estilos de cada curso. */
+/* El :not(#_) solo sirve para ganarles a los estilos de cada curso. */
 .lectura-dislexia
   .reveal
   :is(.slides, .footer)

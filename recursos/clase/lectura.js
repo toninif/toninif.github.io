@@ -9,7 +9,7 @@
 //   <img src="img/grafico.png" data-daltonismo="img/grafico-daltonismo.png">
 //       con la opción encendida se muestra la segunda imagen
 //   <span class="solo-daltonismo" hidden>Las tildes son azules.</span>
-//       texto que aparece sólo con la opción encendida, dentro de un párrafo que ya existe
+//       texto que aparece solo con la opción encendida, dentro de un párrafo que ya existe
 
 window.Lectura = (() => {
   const raiz = document.documentElement;
@@ -32,7 +32,7 @@ window.Lectura = (() => {
       const guardado = JSON.parse(localStorage.getItem(GUARDADO)) ?? {};
       for (const opcion of OPCIONES) estado[opcion] = guardado[opcion] === true;
     } catch {
-      // Sin permiso para guardar, la elección vale sólo para esta clase.
+      // Sin permiso para guardar, la elección vale solo para esta clase.
     }
   }
 
@@ -209,7 +209,7 @@ window.Lectura = (() => {
     }
     return true;
   }
-  // Un bloque que pasa el borde sólo con su margen interno no cuenta.
+  // Un bloque que pasa el borde solo con su margen interno no cuenta.
   const soloAire = (nodo, abajo) =>
     nodo.children.length > 0 &&
     ![...nodo.childNodes].some(
@@ -306,6 +306,37 @@ window.Lectura = (() => {
     porFilmina.clear();
     for (const filmina of filminas())
       filmina.classList.remove("lectura-compacta", "lectura-desplaza");
+  }
+
+  // ── Portadas con una franja clara debajo ──
+
+  // En algunos cursos la portada es oscura, con una franja clara de alto fijo para el
+  // autor. Con otro tamaño de letra, el corte tiene que seguir justo encima del autor.
+  let franja;
+  function acomodarPortada() {
+    const portada = deck.querySelector("#title-slide");
+    const autor = portada?.querySelector(":scope > .autor");
+    franja = undefined;
+    if (!autor) return;
+    const [, color] =
+      getComputedStyle(portada).boxShadow.match(/^(rgba?\([^)]*\)).* inset$/) ??
+      [];
+    if (enPagina()) {
+      // En la página no hay franja: el autor va del color del título.
+      if (luminosidad(leerColor(getComputedStyle(portada).backgroundColor)) < 0.2)
+        general.estilo(autor, "color", getComputedStyle(portada.querySelector("h1")).color);
+      return;
+    }
+    if (!color) return;
+    franja = { autor, color: leerColor(color) };
+    const previo = autor.previousElementSibling;
+    const corte = (previo.offsetTop + previo.offsetHeight + autor.offsetTop) / 2;
+    if (portada.offsetHeight)
+      general.estilo(
+        portada,
+        "box-shadow",
+        `inset 0 ${Math.round(corte - portada.offsetHeight)}px 0 0 ${color}`,
+      );
   }
 
   // ── Dislexia en el celular: la clase como página ──
@@ -539,7 +570,10 @@ window.Lectura = (() => {
       if (!nodo || nodo === document.documentElement)
         return lienzo[3] ? mezclar(lienzo, blanco) : blanco;
       if (fondos.has(nodo)) return fondos.get(nodo);
-      let color = leerColor(getComputedStyle(nodo).backgroundColor);
+      let color =
+        nodo === franja?.autor
+          ? franja.color
+          : leerColor(getComputedStyle(nodo).backgroundColor);
       if (nodo.matches(".slides section") && !color[3]) {
         const propio = nodo.dataset.backgroundColor;
         if (propio) color = leerFondo(propio);
@@ -700,6 +734,7 @@ window.Lectura = (() => {
         if (!seguirEnPagina) actual?.scrollIntoView();
       } else ajustarTodas();
     } else if (iniciada && !IMPRIMIR) Reveal.layout();
+    if (estado.dislexia || estado.daltonismo) acomodarPortada();
     if (estado.daltonismo) encenderColores();
     if (iniciada) avisarDesplazamiento();
     pintarPanel();
@@ -752,7 +787,7 @@ window.Lectura = (() => {
     <label>
       <input type="checkbox" name="daltonismo">
       <strong>Daltonismo</strong>
-      <small>Más contraste, y etiquetas o formas donde había sólo color.</small>
+      <small>Más contraste, y etiquetas o formas donde había solo color.</small>
     </label>
     <button type="button" class="lectura-copiar">Copiar el enlace con estas opciones</button>
     <p role="status"></p>`;
