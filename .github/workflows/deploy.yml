@@ -1,42 +1,36 @@
-name: Deploy to GitHub Pages
+# TEMPORAL, solo en esta rama: genera el sitio actual con Quarto y guarda la salida
+# en otra rama, para compararla con la versión nueva. No publica nada.
+name: Base Quarto (temporal)
 on:
   push:
-    branches: [main]
-  workflow_dispatch:
+    branches: [claude/base-quarto]
 permissions:
-  contents: read
-  pages: write
-  id-token: write
-concurrency:
-  group: "pages"
-  cancel-in-progress: false
+  contents: write
 jobs:
-  build-deploy:
+  render:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-      - name: Setup Quarto
-        uses: quarto-dev/quarto-actions/setup@v2
-      - name: Setup R
-        uses: r-lib/actions/setup-r@v2
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.10.19
+      - uses: r-lib/actions/setup-r@v2
         with:
           use-public-rspm: true
-      - name: Install R packages
-        uses: r-lib/actions/setup-r-dependencies@v2
+      - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           packages: |
             any::tidyverse
             any::knitr
             any::rmarkdown
           cache-version: 1
-      - name: Render
-        run: quarto render
-      - uses: actions/configure-pages@v4
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: docs
-      - uses: actions/deploy-pages@v4
-        id: deployment
+      - run: quarto render
+      - name: Guardar la salida
+        run: |
+          cd docs
+          git init -q -b salida
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "Salida de Quarto del sitio actual (temporal)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" salida:claude/base-quarto-salida
