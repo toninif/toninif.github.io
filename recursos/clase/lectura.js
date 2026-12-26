@@ -379,6 +379,9 @@ window.Lectura = (() => {
       mobileViewDistance,
     });
     raiz.classList.add("lectura-pagina");
+    // Cada imagen se descarga recién al acercarse, para no gastar datos del celular.
+    for (const imagen of deck.querySelectorAll(".slides img"))
+      general.atributo(imagen, "loading", "lazy");
     Reveal.configure({
       scrollActivationWidth: null,
       keyboard: false,
