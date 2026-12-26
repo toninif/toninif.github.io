@@ -331,3 +331,8 @@
   justify-content: flex-start;
   padding-top: 140px;
 }
+
+/* Imágenes: mismo renglón que los párrafos */
+.reveal figure {
+  line-height: 1.6;
+}

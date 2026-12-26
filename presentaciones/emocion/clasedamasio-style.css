@@ -346,3 +346,64 @@
   line-height: 1.2;
   border-bottom: none;
 }
+
+/* ── Tapa de la clase ── */
+.tapa {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 75vh;
+  padding-left: 1em;
+}
+.tapa-triangulo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 0;
+  width: 0;
+  height: 0;
+  border-top: 550px solid #3d3229;
+  border-left: 500px solid transparent;
+}
+.tapa-materia {
+  color: #c9a96e;
+  font-size: 0.55em;
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.tapa-titulo {
+  display: block;
+  color: #3d3229;
+  font-family: "Libre Baskerville", serif;
+  font-size: 1.4em;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* ── Filmina que separa dos temas ── */
+.separador {
+  display: flex;
+  align-items: center;
+  height: 70vh;
+  padding-left: 0.5em;
+}
+.separador-tema {
+  margin-bottom: 0.5em;
+  color: #c9a96e;
+  font-size: 0.45em;
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.separador-titulo {
+  padding-left: 0.5em;
+  border-left: 4px solid #c9a96e;
+  color: #3d3229;
+  font-family: "Libre Baskerville", serif;
+  font-size: 1.4em;
+  font-weight: 700;
+  line-height: 1.3;
+}
