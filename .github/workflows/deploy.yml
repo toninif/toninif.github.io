@@ -1,42 +1,29 @@
-name: Deploy to GitHub Pages
+name: Probar gráficos (temporal)
 on:
   push:
-    branches: [main]
-  workflow_dispatch:
+    branches: [claude/probar-graficos]
 permissions:
-  contents: read
-  pages: write
-  id-token: write
-concurrency:
-  group: "pages"
-  cancel-in-progress: false
+  contents: write
 jobs:
-  build-deploy:
+  probar:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Setup Quarto
-        uses: quarto-dev/quarto-actions/setup@v2
-      - name: Setup R
-        uses: r-lib/actions/setup-r@v2
+      - uses: r-lib/actions/setup-r@v2
         with:
           use-public-rspm: true
-      - name: Install R packages
-        uses: r-lib/actions/setup-r-dependencies@v2
+      - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           packages: |
             any::tidyverse
             any::knitr
             any::rmarkdown
           cache-version: 1
-      - name: Render
-        run: quarto render
-      - uses: actions/configure-pages@v4
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: docs
-      - uses: actions/deploy-pages@v4
-        id: deployment
+      - run: |
+          rm presentaciones/*/img/graficos/*.png
+          for f in graficos-r/*/*.R; do echo "$f"; Rscript "$f"; done
+          git checkout --orphan salida-graficos
+          git rm -rq --cached .
+          git add -f presentaciones/*/img/graficos/*.png
+          git -c user.name=ci -c user.email=ci@example.com commit -qm "Gráficos de prueba"
+          git push -f origin HEAD:claude/probar-graficos-salida
