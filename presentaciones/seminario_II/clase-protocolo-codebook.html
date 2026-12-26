@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.10.19">
+
+  <meta name="author" content="">
+  <title>Fernando Tonini – clase-protocolo-codebook</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="../../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../../site_libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-0427d8d92a431aa6a6430e53ec02a470.css">
+  <link rel="stylesheet" href="seminario-uai-style.css">
+  <link href="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../../site_libs/revealjs/plugin/reveal-chalkboard/font-awesome/css/all.css" rel="stylesheet">
+  <link href="../../site_libs/revealjs/plugin/reveal-chalkboard/style.css" rel="stylesheet">
+  <link href="../../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <script src="../../site_libs/quarto-diagram/mermaid.min.js"></script>
+  <script src="../../site_libs/quarto-diagram/mermaid-init.js"></script>
+  <link href="../../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+<meta property="og:title" content="– Fernando Tonini">
+<meta property="og:description" content="Sitio profesional de Fernando Tonini, psicólogo, investigador y docente. Atención psicológica online, publicaciones y recursos académicos.">
+<meta property="og:site_name" content="Fernando Tonini">
+<meta name="twitter:title" content="– Fernando Tonini">
+<meta name="twitter:description" content="Sitio profesional de Fernando Tonini, psicólogo, investigador y docente. Atención psicológica online, publicaciones y recursos académicos.">
+<meta name="twitter:card" content="summary">
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+
+<section id="section" class="slide level2" data-state="portada">
+<h2></h2>
+<div class="portada-container">
+<div class="portada-materia">
+<p>Seminario Taller de Integración II</p>
+</div>
+<div class="portada-titulo">
+<p>Del protocolo de recolección al diccionario de datos</p>
+</div>
+<div class="portada-subtitulo">
+<p>Cómo documentar el instrumento para que los datos sean analizables y la investigación reproducible</p>
+</div>
+<div class="portada-autor">
+<p><strong>Dr.&nbsp;Fernando Tonini</strong><br>
+Universidad Abierta Interamericana</p>
+</div>
+</div>
+</section>
+<section id="la-consigna-que-vamos-a-desarmar" class="slide level2">
+<h2>La consigna que vamos a desarmar</h2>
+<div class="highlight-box">
+<p>“Se deberá presentar una versión del protocolo de recolección de datos que incluya: los <strong>reactivos o ítems</strong> utilizados, la <strong>modalidad de administración/recolección</strong> de la información, y la <strong>descripción de cada una de las variables</strong> relevadas. Este documento deberá cumplir la función de <strong>codebook</strong> o <strong>diccionario de datos</strong>, permitiendo identificar claramente qué mide cada variable, cómo fue registrada y cómo debe interpretarse.”</p>
+</div>
+<p>La consigna pide, en realidad, <strong>dos documentos que se complementan</strong>: el protocolo (el instrumento) y el diccionario de datos (la documentación de las variables).</p>
+</section>
+<section id="qué-vamos-a-ver-hoy" class="slide level2">
+<h2>Qué vamos a ver hoy</h2>
+<ol type="1">
+<li>Por qué el instrumento no termina en “las preguntas”</li>
+<li><strong>El protocolo de recolección</strong>: armarlo en un procesador de texto</li>
+<li>Su <strong>pasaje a una versión virtual</strong> (formularios online), cuando hace falta</li>
+<li><strong>El diccionario de datos (codebook)</strong>: qué mide cada variable y cómo se interpreta</li>
+<li>Errores frecuentes y checklist final</li>
+</ol>
+<div class="example-box">
+<p>Vamos a seguir <strong>un único caso</strong> de punta a punta para ver cómo las tres capas se conectan.</p>
+</div>
+</section>
+<section id="el-malentendido-más-común" class="slide level2">
+<h2>El malentendido más común</h2>
+<p>Muchos creen que el “instrumento” es solo la lista de preguntas. En la práctica, una recolección bien documentada tiene <strong>tres capas distintas</strong>:</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 26%">
+<col style="width: 53%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Capa</th>
+<th>Qué es</th>
+<th>Formato típico</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Protocolo / instrumento</td>
+<td>Lo que ve y responde el participante</td>
+<td>Word, PDF, formulario</td>
+</tr>
+<tr class="even">
+<td>Datos crudos</td>
+<td>Lo que queda registrado</td>
+<td>Planilla, base de datos</td>
+</tr>
+<tr class="odd">
+<td>Diccionario de datos</td>
+<td>La traducción entre ambos</td>
+<td>Tabla / codebook</td>
+</tr>
+</tbody>
+</table>
+<p>Sin la tercera capa, <strong>nadie puede leer la segunda</strong> —ni siquiera ustedes dentro de seis meses.</p>
+</section>
+<section id="section-1" class="slide level2 transition-slide">
+<h2></h2>
+<div class="section-label">
+<p>Primera capa</p>
+</div>
+<div class="section-title">
+<p>El protocolo de recolección de datos</p>
+</div>
+</section>
+<section id="qué-es-el-protocolo-de-recolección" class="slide level2">
+<h2>Qué es el protocolo de recolección</h2>
+<p>Es el <strong>documento completo del instrumento</strong>: todo lo que se le presenta al participante, en el orden en que se le presenta.</p>
+<p>No es solo el listado de ítems. Incluye:</p>
+<ul>
+<li>La <strong>presentación</strong> del estudio y el <strong>consentimiento informado</strong></li>
+<li>Las <strong>instrucciones</strong> de respuesta</li>
+<li>Los <strong>reactivos o ítems</strong>, con sus opciones de respuesta</li>
+<li>La <strong>modalidad</strong> de administración (cómo y dónde se recolecta)</li>
+<li>El <strong>cierre</strong> y agradecimiento</li>
+</ul>
+</section>
+<section id="nuestro-caso-de-estudio" class="slide level2">
+<h2>Nuestro caso de estudio</h2>
+<div class="example-box">
+<p><strong>Tema:</strong> Procrastinación académica y bienestar en estudiantes universitarios.</p>
+<p><strong>Objetivo:</strong> Describir la relación entre el nivel de procrastinación académica y el bienestar subjetivo percibido en estudiantes de grado.</p>
+<p><strong>Diseño:</strong> Estudio descriptivo-correlacional, transversal. Encuesta autoadministrada.</p>
+</div>
+<p>Vamos a construir su protocolo, pasarlo a formulario y luego documentarlo en un diccionario de datos.</p>
+</section>
+<section id="anatomía-del-protocolo-12" class="slide level2">
+<h2>Anatomía del protocolo (1/2)</h2>
+<p><strong>Encabezado e identificación</strong></p>
+<ul>
+<li>Título del estudio, investigador responsable, institución</li>
+<li>Versión y fecha del protocolo (sí: el protocolo se versiona)</li>
+</ul>
+<p><strong>Presentación y consentimiento</strong></p>
+<ul>
+<li>Breve descripción del estudio, voluntariedad, anonimato/confidencialidad, uso de los datos</li>
+<li>Casilla o ítem de aceptación del consentimiento</li>
+</ul>
+</section>
+<section id="anatomía-del-protocolo-22" class="slide level2">
+<h2>Anatomía del protocolo (2/2)</h2>
+<p><strong>Instrucciones generales</strong></p>
+<ul>
+<li>Cómo responder, tiempo estimado, que no hay respuestas correctas o incorrectas</li>
+</ul>
+<p><strong>Secciones de ítems</strong></p>
+<ul>
+<li>Datos sociodemográficos</li>
+<li>Escalas e ítems principales (organizados por constructo)</li>
+</ul>
+<p><strong>Cierre</strong></p>
+<ul>
+<li>Agradecimiento, datos de contacto, recursos de ayuda si el tema lo amerita</li>
+</ul>
+</section>
+<section id="los-reactivos-tipos-de-ítem" class="slide level2">
+<h2>Los reactivos: tipos de ítem</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Tipo de ítem</th>
+<th>Ejemplo en nuestro caso</th>
+<th>Cómo se responde</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cerrado nominal</td>
+<td>Carrera que cursa</td>
+<td>Selección de lista</td>
+</tr>
+<tr class="even">
+<td>Cerrado ordinal</td>
+<td>Año de cursada</td>
+<td>Selección ordenada</td>
+</tr>
+<tr class="odd">
+<td>Likert</td>
+<td>“Suelo postergar tareas hasta último momento”</td>
+<td>1 a 5</td>
+</tr>
+<tr class="even">
+<td>Numérico</td>
+<td>Edad</td>
+<td>Número</td>
+</tr>
+<tr class="odd">
+<td>Abierto</td>
+<td>“¿Qué te ayuda a no procrastinar?”</td>
+<td>Texto libre</td>
+</tr>
+</tbody>
+</table>
+<p>Cada tipo de ítem condiciona <strong>cómo se va a registrar</strong> y <strong>cómo se podrá analizar</strong> después.</p>
+</section>
+<section id="la-modalidad-de-administración" class="slide level2">
+<h2>La modalidad de administración</h2>
+<p>No alcanza con tener los ítems: hay que documentar <strong>cómo llega el instrumento al participante</strong>.</p>
+<div class="columns">
+<div class="column">
+<p><strong>Decisiones a registrar</strong></p>
+<ul>
+<li>Autoadministrado vs.&nbsp;administrado por encuestador</li>
+<li>Presencial vs.&nbsp;virtual</li>
+<li>Individual vs.&nbsp;grupal</li>
+<li>Soporte: papel, formulario online, entrevista</li>
+</ul>
+</div><div class="column">
+<p><strong>Por qué importa</strong></p>
+<ul>
+<li>Afecta la tasa de respuesta y los sesgos</li>
+<li>Define cómo se cargan los datos</li>
+<li>Es parte de la <strong>replicabilidad</strong>: otro equipo debería poder repetirlo</li>
+</ul>
+</div></div>
+</section>
+<section id="ejemplo-ítems-sociodemográficos-del-caso" class="slide level2">
+<h2>Ejemplo: ítems sociodemográficos del caso</h2>
+<div class="example-box">
+<p><strong>S1.</strong> Edad (en años cumplidos): ____</p>
+<p><strong>S2.</strong> Género: ☐ Mujer ☐ Varón ☐ No binario ☐ Prefiero no responder</p>
+<p><strong>S3.</strong> Carrera: ________________</p>
+<p><strong>S4.</strong> Año de cursada: ☐ 1° ☐ 2° ☐ 3° ☐ 4° ☐ 5° o más</p>
+<p><strong>S5.</strong> ¿Trabajás actualmente? ☐ Sí ☐ No</p>
+</div>
+<p>Cada ítem ya tiene un <strong>código</strong> (S1, S2…). Eso no es decorativo: va a ser la llave que conecte el protocolo con el diccionario de datos.</p>
+</section>
+<section id="ejemplo-escala-de-procrastinación-likert" class="slide level2">
+<h2>Ejemplo: escala de procrastinación (Likert)</h2>
+<div class="example-box">
+<p><strong>Instrucción:</strong> Indicá tu grado de acuerdo (1 = Totalmente en desacuerdo, 5 = Totalmente de acuerdo).</p>
+<p><strong>P1.</strong> Suelo dejar las tareas académicas para último momento.</p>
+<p><strong>P2.</strong> Empiezo a estudiar con suficiente anticipación. <em>(ítem inverso)</em></p>
+<p><strong>P3.</strong> Posterga el estudio aunque sé que me va a perjudicar.</p>
+<p><strong>P4.</strong> Cumplo con los plazos de entrega sin apurarme. <em>(ítem inverso)</em></p>
+</div>
+<div class="warning-box">
+<p>Los <strong>ítems inversos</strong> (P2, P4) se redactan al revés a propósito, pero <strong>deben recodificarse</strong> antes de calcular el puntaje total. Esto tiene que quedar documentado.</p>
+</div>
+</section>
+<section id="buenas-prácticas-al-redactar-ítems" class="slide level2">
+<h2>Buenas prácticas al redactar ítems</h2>
+<ul>
+<li><strong>Un solo concepto por ítem</strong> (evitar preguntas dobles: “¿procrastinás y te estresás?”)</li>
+<li>Lenguaje claro y sin tecnicismos</li>
+<li>Evitar la doble negación</li>
+<li>Opciones de respuesta <strong>exhaustivas y mutuamente excluyentes</strong></li>
+<li>Escalas con el mismo sentido y cantidad de puntos dentro de una misma sección</li>
+<li>Incluir, donde corresponda, “Prefiero no responder” / “No aplica”</li>
+</ul>
+<div class="highlight-box">
+<p>Una buena regla: si un ítem se puede interpretar de dos maneras, <strong>se va a responder de dos maneras</strong>, y el dato pierde valor.</p>
+</div>
+</section>
+<section id="por-qué-empezar-en-un-procesador-de-texto" class="slide level2">
+<h2>Por qué empezar en un procesador de texto</h2>
+<p>Antes de tocar cualquier herramienta online, conviene tener el protocolo completo en <strong>Word (o similar)</strong>:</p>
+<ul>
+<li>Permite <strong>revisar la redacción</strong> y el orden con el equipo y la cátedra</li>
+<li>Es la <strong>versión oficial y citable</strong> del instrumento (la que va al anexo del trabajo)</li>
+<li>Funciona como <strong>fuente única de verdad</strong>: el formulario online es una <em>copia</em> de este documento</li>
+<li>Queda registro de <strong>versiones</strong> (v1, v2…) con control de cambios</li>
+</ul>
+<div class="warning-box">
+<p>Si armás directamente el formulario sin pasar por el documento, perdés trazabilidad y suele aparecer el caos de “¿cuál era la versión final?”.</p>
+</div>
+</section>
+<section id="section-2" class="slide level2 transition-slide">
+<h2></h2>
+<div class="section-label">
+<p>Segunda capa</p>
+</div>
+<div class="section-title">
+<p>El pasaje a una versión virtual</p>
+</div>
+</section>
+<section id="cuándo-conviene-un-formulario-online" class="slide level2">
+<h2>¿Cuándo conviene un formulario online?</h2>
+<div class="columns">
+<div class="column">
+<p><strong>Tiene sentido cuando…</strong></p>
+<ul>
+<li>La muestra es grande o dispersa geográficamente</li>
+<li>Se busca rapidez y carga automática de datos</li>
+<li>El instrumento es autoadministrado</li>
+<li>Se quiere reducir el error de transcripción manual</li>
+</ul>
+</div><div class="column">
+<p><strong>Quizás no, cuando…</strong></p>
+<ul>
+<li>La población tiene baja alfabetización digital</li>
+<li>Hay que asegurar el control del contexto de respuesta</li>
+<li>Se necesita acompañamiento del encuestador</li>
+<li>El instrumento requiere materiales físicos</li>
+</ul>
+</div></div>
+</section>
+<section id="herramientas-habituales" class="slide level2">
+<h2>Herramientas habituales</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 32%">
+<col style="width: 20%">
+<col style="width: 47%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Herramienta</th>
+<th>Fuerte</th>
+<th>A tener en cuenta</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Google Forms</td>
+<td>Gratuito, simple, exporta a planilla</td>
+<td>Control limitado de la lógica</td>
+</tr>
+<tr class="even">
+<td>Microsoft Forms</td>
+<td>Integrado a Office/UAI</td>
+<td>Similar a Google</td>
+</tr>
+<tr class="odd">
+<td>LimeSurvey</td>
+<td>Lógica compleja, autoalojable</td>
+<td>Curva de aprendizaje</td>
+</tr>
+<tr class="even">
+<td>Qualtrics / REDCap</td>
+<td>Estándar en investigación</td>
+<td>Acceso institucional / pago</td>
+</tr>
+</tbody>
+</table>
+<p>Para la mayoría de los trabajos de seminario, <strong>Google Forms o Microsoft Forms</strong> alcanzan perfectamente.</p>
+</section>
+<section id="del-documento-al-formulario-la-traducción" class="slide level2">
+<h2>Del documento al formulario: la traducción</h2>
+<p>El formulario debe ser una <strong>traducción fiel</strong> del protocolo en Word. Cada decisión del documento se mapea a una opción del formulario:</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>En el protocolo (Word)</th>
+<th>En el formulario</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ítem cerrado de una opción</td>
+<td>Opción múltiple / desplegable</td>
+</tr>
+<tr class="even">
+<td>Ítem cerrado de varias opciones</td>
+<td>Casillas de verificación</td>
+</tr>
+<tr class="odd">
+<td>Likert</td>
+<td>Escala lineal o cuadrícula</td>
+</tr>
+<tr class="even">
+<td>Numérico</td>
+<td>Respuesta corta con validación numérica</td>
+</tr>
+<tr class="odd">
+<td>Abierto</td>
+<td>Párrafo</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="configuración-que-no-hay-que-olvidar" class="slide level2">
+<h2>Configuración que no hay que olvidar</h2>
+<ul>
+<li><strong>Consentimiento como primera sección obligatoria</strong> (sin aceptar, no continúa)</li>
+<li>Marcar ítems como <strong>obligatorios</strong> solo cuando corresponda (cuidado con forzar respuestas sensibles)</li>
+<li><strong>Validación de datos</strong>: edad como número en un rango razonable, etc.</li>
+<li><strong>Secciones</strong> que reproduzcan la estructura del documento</li>
+<li>Activar <strong>una respuesta por persona</strong> si aplica</li>
+<li>Revisar el <strong>nombre de cada pregunta</strong>: será el encabezado de columna en la planilla</li>
+</ul>
+<div class="highlight-box">
+<p>Truco clave: que el <strong>texto de cada pregunta del formulario</strong> sea claro y único, porque se convierte automáticamente en el nombre de la variable al exportar.</p>
+</div>
+</section>
+<section id="qué-genera-el-formulario-al-exportar" class="slide level2">
+<h2>Qué genera el formulario al exportar</h2>
+<p>Cuando los participantes responden, el formulario produce una <strong>planilla</strong> (Google Sheets / Excel):</p>
+<ul>
+<li><strong>Una fila por participante</strong> (cada respuesta completa = un caso)</li>
+<li><strong>Una columna por ítem</strong> (cada pregunta = una variable)</li>
+<li>Una columna de <strong>marca temporal</strong> automática</li>
+</ul>
+<div class="example-box">
+<p>Esa planilla son los <strong>datos crudos</strong>. Pero las columnas suelen quedar con nombres largos o ambiguos, y las respuestas como texto (“Totalmente de acuerdo”) en vez de números. Ahí entra la tercera capa.</p>
+</div>
+</section>
+<section id="section-3" class="slide level2 transition-slide">
+<h2></h2>
+<div class="section-label">
+<p>Tercera capa</p>
+</div>
+<div class="section-title">
+<p>El diccionario de datos (codebook)</p>
+</div>
+</section>
+<section id="qué-es-un-diccionario-de-datos" class="slide level2">
+<h2>Qué es un diccionario de datos</h2>
+<p>Es el documento que <strong>describe cada variable</strong> de la base de datos: qué mide, cómo fue registrada y cómo debe interpretarse.</p>
+<div class="highlight-box">
+<p>Es el <strong>manual de instrucciones de la base de datos</strong>. Cualquier persona —incluido tu yo del futuro— debería poder abrir la planilla y, con el diccionario al lado, entender exactamente qué significa cada número.</p>
+</div>
+<p>También se lo llama <strong>codebook</strong>, <strong>libro de códigos</strong> o <strong>data dictionary</strong>. Es lo que vuelve la investigación <strong>reproducible</strong>.</p>
+</section>
+<section id="por-qué-es-imprescindible" class="slide level2">
+<h2>Por qué es imprescindible</h2>
+<ul>
+<li>Sin él, una columna con valores <code>1, 2, 3</code> <strong>no significa nada</strong></li>
+<li>Permite que <strong>otra persona analice</strong> los datos sin preguntarte</li>
+<li>Documenta las <strong>recodificaciones</strong> (ítems inversos, agrupamientos)</li>
+<li>Es exigencia de <strong>ciencia abierta</strong> y de muchas revistas y comités de ética</li>
+<li>Te obliga a <strong>pensar las variables antes de analizar</strong>, no después</li>
+</ul>
+<div class="warning-box">
+<p>Regla práctica: si tuvieras que entregar <strong>solo la planilla</strong> y nadie pudiera entenderla, te falta el diccionario.</p>
+</div>
+</section>
+<section id="qué-columnas-tiene-un-buen-codebook" class="slide level2">
+<h2>Qué columnas tiene un buen codebook</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Campo</th>
+<th>Qué contiene</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Nombre de variable</td>
+<td>Código corto, sin espacios (<code>edad</code>, <code>proc_p1</code>)</td>
+</tr>
+<tr class="even">
+<td>Etiqueta</td>
+<td>Descripción legible de qué mide</td>
+</tr>
+<tr class="odd">
+<td>Ítem original</td>
+<td>El texto exacto de la pregunta</td>
+</tr>
+<tr class="even">
+<td>Tipo</td>
+<td>Nominal, ordinal, escala, numérica, texto</td>
+</tr>
+<tr class="odd">
+<td>Valores / códigos</td>
+<td><code>1 = Mujer; 2 = Varón…</code></td>
+</tr>
+<tr class="even">
+<td>Rango / unidad</td>
+<td>Años, 1–5, etc.</td>
+</tr>
+<tr class="odd">
+<td>Tratamiento</td>
+<td>Inverso, recodificado, calculado</td>
+</tr>
+<tr class="even">
+<td>Faltantes</td>
+<td>Cómo se codifica un dato ausente</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="convenciones-para-nombrar-variables" class="slide level2">
+<h2>Convenciones para nombrar variables</h2>
+<ul>
+<li><strong>Cortas y sin espacios</strong>: <code>proc_p1</code>, no “Procrastinación pregunta 1”</li>
+<li><strong>Sin tildes ni caracteres especiales</strong> (evitan problemas en el software)</li>
+<li><strong>Consistentes</strong>: prefijo por constructo (<code>proc_</code>, <code>bien_</code>)</li>
+<li><strong>Minúsculas</strong> y separación con guión bajo</li>
+<li>Que el <strong>mismo nombre</strong> aparezca en la planilla y en el diccionario</li>
+</ul>
+<div class="example-box">
+<p><code>proc_p1</code>, <code>proc_p2</code>, <code>proc_p3</code>, <code>proc_p4</code> → ítems de procrastinación<br>
+<code>bien_1</code>, <code>bien_2</code>… → ítems de bienestar<br>
+<code>proc_total</code>, <code>bien_total</code> → puntajes calculados</p>
+</div>
+</section>
+<section id="codebook-de-nuestro-caso-sociodemográficas" class="slide level2">
+<h2>Codebook de nuestro caso (sociodemográficas)</h2>
+<table style="font-size:0.62em; margin-top:0.3em">
+<thead>
+<tr>
+<th>
+Variable
+</th>
+<th>
+Etiqueta
+</th>
+<th>
+Tipo
+</th>
+<th>
+Valores / Rango
+</th>
+<th>
+Faltante
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<strong>edad</strong>
+</td>
+<td>
+Edad en años cumplidos
+</td>
+<td>
+Numérica
+</td>
+<td>
+17–80
+</td>
+<td>
+vacío
+</td>
+</tr>
+<tr>
+<td>
+<strong>genero</strong>
+</td>
+<td>
+Género autopercibido
+</td>
+<td>
+Nominal
+</td>
+<td>
+1=Mujer; 2=Varón; 3=No binario; 9=Prefiere no responder
+</td>
+<td>
+9
+</td>
+</tr>
+<tr>
+<td>
+<strong>carrera</strong>
+</td>
+<td>
+Carrera que cursa
+</td>
+<td>
+Nominal
+</td>
+<td>
+texto
+</td>
+<td>
+vacío
+</td>
+</tr>
+<tr>
+<td>
+<strong>anio</strong>
+</td>
+<td>
+Año de cursada
+</td>
+<td>
+Ordinal
+</td>
+<td>
+1; 2; 3; 4; 5 (5° o más)
+</td>
+<td>
+vacío
+</td>
+</tr>
+<tr>
+<td>
+<strong>trabaja</strong>
+</td>
+<td>
+Trabaja actualmente
+</td>
+<td>
+Nominal
+</td>
+<td>
+0=No; 1=Sí
+</td>
+<td>
+vacío
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="codebook-de-nuestro-caso-escala" class="slide level2">
+<h2>Codebook de nuestro caso (escala)</h2>
+<table style="font-size:0.62em; margin-top:0.3em">
+<thead>
+<tr>
+<th>
+Variable
+</th>
+<th>
+Ítem original
+</th>
+<th>
+Tipo
+</th>
+<th>
+Valores
+</th>
+<th>
+Tratamiento
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<strong>proc_p1</strong>
+</td>
+<td>
+Suelo dejar las tareas para último momento
+</td>
+<td>
+Escala Likert
+</td>
+<td>
+1–5
+</td>
+<td>
+directo
+</td>
+</tr>
+<tr>
+<td>
+<strong>proc_p2</strong>
+</td>
+<td>
+Empiezo a estudiar con anticipación
+</td>
+<td>
+Escala Likert
+</td>
+<td>
+1–5
+</td>
+<td>
+<strong>inverso</strong> → recodificar
+</td>
+</tr>
+<tr>
+<td>
+<strong>proc_p3</strong>
+</td>
+<td>
+Posterga el estudio aunque me perjudica
+</td>
+<td>
+Escala Likert
+</td>
+<td>
+1–5
+</td>
+<td>
+directo
+</td>
+</tr>
+<tr>
+<td>
+<strong>proc_p4</strong>
+</td>
+<td>
+Cumplo los plazos sin apurarme
+</td>
+<td>
+Escala Likert
+</td>
+<td>
+1–5
+</td>
+<td>
+<strong>inverso</strong> → recodificar
+</td>
+</tr>
+<tr>
+<td>
+<strong>proc_total</strong>
+</td>
+<td>
+Puntaje total de procrastinación
+</td>
+<td>
+Calculada
+</td>
+<td>
+4–20
+</td>
+<td>
+suma de p1–p4 (p2, p4 recodificados)
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="documentar-las-variables-calculadas" class="slide level2">
+<h2>Documentar las variables calculadas</h2>
+<p><code>proc_total</code> no se responde: <strong>se construye</strong>. Y eso tiene que estar escrito con la fórmula exacta.</p>
+<div class="example-box">
+<p><strong>proc_total</strong> = proc_p1 + (6 − proc_p2) + proc_p3 + (6 − proc_p4)</p>
+<p>Donde <code>(6 − x)</code> es la recodificación del ítem inverso en una escala de 1 a 5.</p>
+</div>
+<div class="warning-box">
+<p>Si no documentás la recodificación, alguien podría sumar los ítems “tal cual” y obtener un puntaje <strong>sin sentido</strong> (mezclando direcciones opuestas). Es uno de los errores más frecuentes y silenciosos.</p>
+</div>
+</section>
+<section id="cómo-se-conectan-las-tres-capas" class="slide level2">
+<h2>Cómo se conectan las tres capas</h2>
+<div class="cell" data-reveal="true" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class=""><p></p>
+<div>
+<pre class="mermaid mermaid-js">%%{init: {'theme':'base', 'themeVariables': {'primaryColor': '#FDF6EE', 'primaryBorderColor': '#8B1A2B', 'lineColor': '#D4A574', 'fontFamily': 'Nunito Sans'}}}%%
+flowchart LR
+  A[Protocolo en Word&lt;br/&gt;ítems + códigos] --&gt; B[Formulario online&lt;br/&gt;traducción fiel]
+  B --&gt; C[Planilla de datos&lt;br/&gt;una fila por caso]
+  C --&gt; D[Diccionario de datos&lt;br/&gt;qué significa cada columna]
+  A -.define.-&gt; D
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p>El código de cada ítem (S1, P1…) es el <strong>hilo</strong> que atraviesa las cuatro etapas.</p>
+</section>
+<section id="section-4" class="slide level2 transition-slide">
+<h2></h2>
+<div class="section-label">
+<p>Para la entrega</p>
+</div>
+<div class="section-title">
+<p>Errores frecuentes y checklist</p>
+</div>
+</section>
+<section id="errores-frecuentes" class="slide level2">
+<h2>Errores frecuentes</h2>
+<ul>
+<li>Entregar el formulario <strong>sin</strong> el documento fuente en Word</li>
+<li>Nombres de variables con <strong>espacios, tildes o mayúsculas</strong> inconsistentes</li>
+<li><strong>No documentar</strong> los ítems inversos ni las recodificaciones</li>
+<li>Codificar faltantes de forma ambigua (¿<code>0</code> es “No” o es “sin dato”?)</li>
+<li>Escalas que <strong>cambian de sentido</strong> entre secciones sin avisar</li>
+<li>Diccionario que describe variables que <strong>no están</strong> en la planilla (o viceversa)</li>
+<li>Olvidar la <strong>modalidad de administración</strong> en el protocolo</li>
+</ul>
+</section>
+<section id="checklist-de-la-entrega" class="slide level2">
+<h2>Checklist de la entrega</h2>
+<p><strong>Protocolo de recolección</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">Encabezado, consentimiento, instrucciones, cierre</label></li>
+<li><label><input type="checkbox">Todos los ítems con su código</label></li>
+<li><label><input type="checkbox">Modalidad de administración explicitada</label></li>
+<li><label><input type="checkbox">Versión y fecha</label></li>
+</ul>
+<p><strong>Diccionario de datos</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">Una entrada por variable de la planilla</label></li>
+<li><label><input type="checkbox">Nombre, etiqueta, tipo, valores, faltantes, tratamiento</label></li>
+<li><label><input type="checkbox">Variables calculadas con su fórmula</label></li>
+<li><label><input type="checkbox">Coincide exactamente con las columnas de los datos</label></li>
+</ul>
+</section>
+<section id="síntesis" class="slide level2">
+<h2>Síntesis</h2>
+<div class="highlight-box">
+<p>El <strong>protocolo</strong> es lo que ve el participante.<br>
+La <strong>planilla</strong> es lo que queda registrado.<br>
+El <strong>diccionario de datos</strong> es lo que vuelve a la planilla <strong>legible e interpretable</strong>.</p>
+</div>
+<p>Las tres capas tienen que ser <strong>coherentes entre sí</strong>. Esa coherencia es, en gran parte, lo que se evalúa: no que el instrumento sea “lindo”, sino que cualquiera pueda <strong>reconstruir qué hicieron y qué significan los datos</strong>.</p>
+</section>
+<section id="section-5" class="slide level2 transition-slide">
+<h2></h2>
+<div class="section-label">
+<p>Próxima entrega</p>
+</div>
+<div class="section-title">
+<p>Armen el protocolo y el diccionario de su propia investigación</p>
+</div>
+<div class="ref">
+<p>Hernández Sampieri, R., Fernández Collado, C. y Baptista Lucio, P. (2014). <em>Metodología de la investigación</em> (6.ª ed.). McGraw-Hill.</p>
+</div>
+
+
+</section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+<p>Seminario Taller de Integración II · UAI</p>
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="../../site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../../site_libs/revealjs/plugin/reveal-chalkboard/plugin.js"></script>
+  <script src="../../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="../../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="../../site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleChalkboard(event)\"><kbd>b</kbd> Toggle Chalkboard</a></li>\n<li class=\"slide-tool-item\" data-item=\"6\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleNotesCanvas(event)\"><kbd>c</kbd> Toggle Notes Canvas</a></li>\n<li class=\"slide-tool-item\" data-item=\"7\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.downloadDrawings(event)\"><kbd>d</kbd> Download Drawings</a></li>\n<li class=\"slide-tool-item\" data-item=\"8\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'chalkboard': {"buttons":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'fade',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+
+        height: 720,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, RevealChalkboard, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copiado");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copiado");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp("https:\/\/fernandotonini\.com\.ar");
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explorá seis teorías de la emoción: compará sus secuencias causales y recorré las estructuras cerebrales relacionadas.">
+  <meta name="author" content="Fernando Tonini">
+  <meta name="color-scheme" content="light dark">
+  <title>Teorías de la emoción · Explorador interactivo</title>
+  <link rel="stylesheet" href="css/style.css?v=20260907-explorador-1">
+  <script src="js/data.js?v=20260907-explorador-1" defer></script>
+  <script src="js/lessons.js?v=20260907-explorador-1" defer></script>
+  <script src="js/app.js?v=20260907-explorador-1" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Saltar al explorador</a>
+  <header class="masthead wrap">
+    <a class="wordmark" href="#"><span class="brand-mark" aria-hidden="true">ψ</span> Psicología de la emoción</a>
+    <div class="masthead-tools"><span class="course-label">Fernando Tonini · Universidad de Palermo</span><button id="theme-toggle" class="icon-button" aria-label="Cambiar tema de color" title="Cambiar tema">◐</button></div>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <div><p class="eyebrow">SEIS TEORÍAS · UNA PREGUNTA</p><h1>¿Qué ocurre primero<br>cuando <em>sentimos?</em></h1></div>
+      <div class="intro-copy"><p>El cuerpo cambia. Interpretamos lo que pasa. Sentimos una emoción. Pero, ¿en qué orden?</p><p>Recorré cada explicación y descubrí dónde está la diferencia.</p></div>
+    </section>
+    <div class="workspace" id="workspace" tabindex="-1">
+      <aside class="theory-sidebar">
+        <p class="eyebrow">EXPLORAR LAS TEORÍAS</p>
+        <nav id="theory-nav" aria-label="Teorías de la emoción"></nav>
+        <button id="compare-open" class="compare-open"><span aria-hidden="true">⇄</span> Comparar teorías</button>
+        <a class="resource-link" href="#resources">Glosario y referencias <span aria-hidden="true">↗</span></a>
+        <p class="sidebar-note">Un mismo ejemplo.<br>Seis formas de explicarlo.</p>
+      </aside>
+      <section id="explore-view" class="explore-view" aria-labelledby="theory-name">
+        <header class="theory-heading"><div><p class="eyebrow" id="theory-tag"></p><h2 id="theory-name"></h2></div><span id="theory-year" class="date-tag"></span></header>
+        <p id="theory-claim" class="theory-claim"></p>
+        <div class="scenario"><span class="sound-symbol" aria-hidden="true">)))</span><div><span class="eyebrow">IMAGINÁ ESTA SITUACIÓN</span><p>Escuchás un ruido fuerte detrás tuyo.</p></div></div>
+        <section class="sequence-panel" aria-labelledby="sequence-title">
+          <div class="section-heading"><h3 id="sequence-title">La explicación, paso a paso</h3><button id="overview-btn" class="text-button" aria-pressed="false">Ver secuencia completa ↗</button></div>
+          <div id="sequence" class="sequence"></div>
+          <div class="playback"><div class="playback-buttons"><button id="prev-btn" class="small-button" aria-label="Paso anterior">←</button><button id="play-btn" class="play-button">▶ Reproducir</button><button id="next-btn" class="small-button" aria-label="Paso siguiente">→</button><button id="reset-btn" class="text-button">Reiniciar</button></div><span id="step-counter" class="step-counter" aria-live="polite"></span></div>
+        </section>
+        <div class="exploration-grid">
+          <section class="atlas" aria-labelledby="atlas-title">
+            <div class="atlas-heading"><div><p class="eyebrow">MAPA NEUROANATÓMICO</p><h3 id="atlas-title">Estructuras relacionadas</h3></div><span class="atlas-index" aria-hidden="true">01 / 02</span></div>
+            <div class="atlas-toolbar"><div class="segmented" role="group" aria-label="Vista del cerebro"><button data-map-view="medial" aria-pressed="true">Corte medial</button><button data-map-view="lateral" aria-pressed="false">Vista lateral</button></div><label class="connections-control"><input id="connections-toggle" type="checkbox"> Conexiones</label></div>
+            <div id="brain-map" class="brain-map"></div>
+            <div class="atlas-legend"><span><i class="legend-dot current"></i> En este paso</span><span><i class="legend-dot"></i> Otras estructuras</span></div>
+            <p id="map-caption" class="map-caption"></p>
+          </section>
+          <section class="step-detail" aria-labelledby="step-title">
+            <div class="step-copy" aria-live="polite" aria-atomic="true"><p class="eyebrow" id="step-kicker"></p><h3 id="step-title"></h3><p id="step-description"></p><blockquote id="step-example"></blockquote></div>
+            <div class="region-section"><p class="eyebrow">EXPLORÁ LAS ESTRUCTURAS</p><div id="region-chips" class="region-chips"></div></div>
+            <div id="region-info" class="region-info" aria-live="polite"></div>
+          </section>
+        </div>
+        <details class="reading-note"><summary>Cómo leer este mapa</summary><p>La secuencia resume la propuesta psicológica de cada autor. El mapa ofrece asociaciones neuroanatómicas para estudiar los procesos involucrados: no representa un circuito demostrado y exclusivo de cada teoría ni atribuye a sus autores conocimientos posteriores.</p><p>Las posiciones son esquemáticas. Las estructuras profundas se proyectan sobre el corte medial; la ínsula se muestra como si la corteza que la cubre fuera transparente. Las líneas indican relaciones simplificadas, no conexiones directas en todos los casos. El ritmo de reproducción es de lectura, no una medida de velocidad neural.</p></details>
+        <div class="takeaway"><span class="eyebrow">PARA RECORDAR</span><p id="takeaway"></p></div>
+      </section>
+      <section id="compare-view" class="compare-view" aria-labelledby="compare-title" hidden>
+        <header class="theory-heading"><div><p class="eyebrow">DOS EXPLICACIONES, FRENTE A FRENTE</p><h2 id="compare-title">¿Dónde está la diferencia?</h2></div><button id="compare-close" class="text-button">Volver al recorrido ↗</button></header>
+        <p class="theory-claim">El mismo ruido. Compará qué papel tienen el cuerpo, la evaluación y la experiencia emocional.</p>
+        <div class="comparison-grid"><article class="comparison-card"><label for="compare-a">TEORÍA A</label><select id="compare-a"></select><div id="compare-panel-a"></div></article><article class="comparison-card"><label for="compare-b">TEORÍA B</label><select id="compare-b"></select><div id="compare-panel-b"></div></article></div>
+        <div class="comparison-table-wrap"><table><caption>Claves para comparar</caption><thead id="compare-table-head"></thead><tbody id="compare-table-body"></tbody></table></div>
+        <p class="comparison-note">Las secuencias representan relaciones explicativas. No son una cronología rígida de todos los procesos cerebrales.</p>
+      </section>
+    </div>
+    <section id="resources" class="resources" aria-labelledby="resources-title"><div class="section-heading"><div><p class="eyebrow">PARA SEGUIR EXPLORANDO</p><h2 id="resources-title">Conceptos y fuentes</h2></div></div>
+      <details class="resource-details"><summary>Glosario de estructuras <span>11 estructuras</span></summary><label class="search-label" for="glossary-search">Buscar una estructura o función</label><input id="glossary-search" type="search" placeholder="Por ejemplo: ínsula, memoria, cuerpo…"><div id="glossary-content" class="glossary-grid"></div><p id="glossary-empty" hidden>No hay coincidencias. Probá con otro término.</p></details>
+      <details class="resource-details"><summary>Referencias y alcance del modelo <span>Bibliografía</span></summary><div class="references-content"><p>Las teorías históricas y las asociaciones neuroanatómicas se presentan en niveles distintos. Para estudiar las propuestas originales:</p>
+        <p>James, W. (1884). <em>What is an emotion?</em> Mind, 9(34), 188–205.</p><p>Cannon, W. B. (1927). <em>The James-Lange theory of emotions: A critical examination and an alternative theory.</em> The American Journal of Psychology, 39(1/4), 106–124.</p><p>Bard, P. (1928). <em>A diencephalic mechanism for the expression of rage with special reference to the sympathetic nervous system.</em> American Journal of Physiology, 84(3), 490–515.</p><p>Arnold, M. B. (1960). <em>Emotion and personality.</em> Columbia University Press.</p>
+        <p>Schachter, S., &amp; Singer, J. E. (1962). <a href="https://doi.org/10.1037/h0046234">Cognitive, social, and physiological determinants of emotional state.</a> Psychological Review, 69(5), 379–399.</p><p>Zajonc, R. B. (1980). <a href="https://gruberpeplab.com/3131/Zajonc_1980.pdf">Feeling and thinking: Preferences need no inferences.</a> American Psychologist, 35(2), 151–175.</p><p>Lazarus, R. S. (1982). <a href="https://gruberpeplab.com/3131/Lazarus_1982.pdf">Thoughts on the relations between emotion and cognition.</a> American Psychologist, 37(9), 1019–1024.</p>
+        <p>Para las asociaciones posteriores: LeDoux, J. E. (1996). <em>The emotional brain.</em> Simon &amp; Schuster. Damasio, A. R. (1996). <em>The somatic marker hypothesis and the possible functions of the prefrontal cortex.</em> Philosophical Transactions of the Royal Society B, 351, 1413–1420. Scherer, K. R. (2009). <em>The dynamic architecture of emotion.</em> Cognition and Emotion, 23(7), 1307–1351. Las fuentes específicas de cada estructura se incluyen en el glosario.</p>
+      </div></details>
+    </section>
+    <noscript><p>Activá JavaScript para recorrer las teorías y explorar el mapa. Las referencias están disponibles al final de la página.</p></noscript>
+  </main>
+  <footer class="wrap site-footer"><span>Fernando Tonini · Universidad de Palermo</span><span>Un recurso para pensar la emoción · 2026</span></footer>
+</body>
+</html>

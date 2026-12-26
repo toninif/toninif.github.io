@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.10.19">
+
+  <meta name="author" content="">
+  <title>Fernando Tonini – metodos</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="../../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../../site_libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-0427d8d92a431aa6a6430e53ec02a470.css">
+  <link rel="stylesheet" href="seminario-uai-style.css">
+  <link href="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../../site_libs/revealjs/plugin/reveal-chalkboard/font-awesome/css/all.css" rel="stylesheet">
+  <link href="../../site_libs/revealjs/plugin/reveal-chalkboard/style.css" rel="stylesheet">
+  <link href="../../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+<meta property="og:title" content="– Fernando Tonini">
+<meta property="og:description" content="Sitio profesional de Fernando Tonini, psicólogo, investigador y docente. Atención psicológica online, publicaciones y recursos académicos.">
+<meta property="og:site_name" content="Fernando Tonini">
+<meta name="twitter:title" content="– Fernando Tonini">
+<meta name="twitter:description" content="Sitio profesional de Fernando Tonini, psicólogo, investigador y docente. Atención psicológica online, publicaciones y recursos académicos.">
+<meta name="twitter:card" content="summary">
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+
+<section id="section" class="slide level2 portada">
+<h2></h2>
+<div class="portada-container">
+<div class="portada-materia">
+<p>Seminario Taller de Integración II</p>
+</div>
+<div class="portada-titulo">
+<p>Métodos cuantitativos</p>
+</div>
+<div class="portada-subtitulo">
+<p>Diseño - Tipo de Estudio - Participantes</p>
+</div>
+<div class="portada-autor">
+<p><strong>Dr.&nbsp;Fernando Tonini</strong></p>
+</div>
+</div>
+</section>
+<section id="section-1" class="slide level2 no-title" data-background-color="#FFFFFF">
+<h2></h2>
+<div class="transition-slide">
+<div class="section-title">
+<p>De la pregunta al diseño y en ese orden…</p>
+</div>
+</div>
+</section>
+<section id="el-lugar-del-diseño-en-el-proceso" class="slide level2 smaller">
+<h2>El lugar del diseño en el proceso</h2>
+<p>Hasta ahora venimos trabajando con el <span class="accent">planteamiento del problema, los objetivos y las hipótesis</span>. El <strong>diseño</strong> es el paso siguiente: la estrategia concreta para responderlos.</p>
+<p><br></p>
+<div class="highlight-box">
+<p>
+Una vez que se precisó el planteamiento del problema, se definió el alcance inicial y se formularon las hipótesis, el investigador debe visualizar la <strong>manera práctica y concreta</strong> de contestar las preguntas de investigación.
+</p>
+<p style="text-align:right; font-size:0.85em; font-style:italic; margin-top:0.5em">
+— Hernández-Sampieri et al.&nbsp;(2014)
+</p>
+</div>
+<p><br></p>
+<p>El diseño no es un capricho técnico: es lo que conecta una pregunta con datos que efectivamente puedan responderla.</p>
+</section>
+<section id="qué-decisiones-implica-el-diseño" class="slide level2 smaller">
+<h2>¿Qué decisiones implica el diseño?</h2>
+<div class="cols-3">
+<div class="tarjeta">
+<h4>
+Alcance
+</h4>
+<p>
+¿Hasta dónde llega el estudio?
+</p>
+<p>
+Exploratorio · Descriptivo · Correlacional · Explicativo
+</p>
+</div>
+<div class="tarjeta">
+<h4>
+Tipo de diseño
+</h4>
+<p>
+¿Manipulamos variables?
+</p>
+<p>
+Experimental · No experimental
+</p>
+</div>
+<div class="tarjeta">
+<h4>
+Enfoque
+</h4>
+<p>
+¿Cómo trabajamos los datos?
+</p>
+<p>
+Cuantitativo · Cualitativo · Mixto
+</p>
+</div>
+</div>
+<p><br></p>
+<div class="example-box">
+<p>Estas tres decisiones <span class="accent">no son independientes</span>: el alcance condiciona el tipo de diseño, y el enfoque atraviesa todo. Hoy nos enfocamos en el camino cuantitativo.</p>
+</div>
+</section>
+<section id="section-2" class="slide level2 no-title" data-background-color="#FFFFFF">
+<h2></h2>
+<div class="transition-slide">
+<div class="section-title">
+<p>Diseño de la investigación</p>
+</div>
+</div>
+</section>
+<section id="alcance-del-estudio" class="slide level2 smaller">
+<h2>Alcance del estudio</h2>
+<p>Repasamos brevemente los cuatro alcances (ya trabajados en clases previas). <span class="accent">No son excluyentes:</span> una investigación puede tener más de uno.</p>
+<div class="cols-2">
+<div class="tarjeta">
+<h4>
+Exploratorio
+</h4>
+<p>
+Examinar un problema poco estudiado. Familiarizarse con un fenómeno relativamente desconocido.
+</p>
+</div>
+<div class="tarjeta">
+<h4>
+Descriptivo
+</h4>
+<p>
+Especificar propiedades, características y perfiles de personas, grupos o fenómenos.
+</p>
+</div>
+</div>
+<p><br></p>
+<div class="cols-2">
+<div class="tarjeta">
+<h4>
+Correlacional
+</h4>
+<p>
+Conocer la relación o grado de asociación entre dos o más variables en una muestra o contexto.
+</p>
+</div>
+<div class="tarjeta">
+<h4>
+Explicativo
+</h4>
+<p>
+Establecer las causas de eventos, sucesos o fenómenos. Ir más allá de describir o relacionar.
+</p>
+</div>
+</div>
+</section>
+<section id="la-gran-divisoria-experimental-o-no-experimental" class="slide level2 smaller">
+<h2>La gran divisoria: experimental o no experimental</h2>
+<p>La pregunta clave es: <span class="accent">¿el investigador manipula intencionalmente alguna variable?</span></p>
+<div class="cols-2">
+<div class="tarjeta">
+<h4>
+Experimental
+</h4>
+<p>
+Se manipula intencionalmente una o más <strong>variables independientes</strong> para analizar sus efectos sobre variables dependientes, en una situación de control.
+</p>
+<p style="margin-top:0.4em; font-style:italic; font-size:0.9em">
+“Construye” una realidad.
+</p>
+</div>
+<div class="tarjeta">
+<h4>
+No experimental
+</h4>
+<p>
+Se observan los fenómenos <strong>tal como se dan en su contexto natural</strong>. Las variables independientes ya ocurrieron y no es posible manipularlas.
+</p>
+<p style="margin-top:0.4em; font-style:italic; font-size:0.9em">
+“Fotografía” lo que ya existe.
+</p>
+</div>
+</div>
+<p><br></p>
+<div class="example-box">
+<p><strong>Un ejemplo coloquial:</strong> hacer enojar intencionalmente a una persona y ver sus reacciones (experimento) vs.&nbsp;observar las reacciones de una persona cuando llega enojada (no experimento).</p>
+</div>
+</section>
+<section id="cuándo-conviene-cada-uno" class="slide level2 smaller">
+<h2>¿Cuándo conviene cada uno?</h2>
+<p>Ninguno es “mejor” que el otro. La elección depende del problema, el alcance y la viabilidad.</p>
+<p><br></p>
+<div class="warning-box">
+<strong>Hay variables que no se pueden o no se deben manipular:</strong>
+<ul style="margin-top:0.4em; margin-bottom:0">
+<li>
+<strong>Por razones éticas:</strong> consumo de alcohol o tabaco en menores, agresiones físicas, separación parental.
+</li>
+<li>
+<strong>Porque son inherentes:</strong> rasgos de personalidad, género, edad, nacionalidad.
+</li>
+<li>
+<strong>Porque ya ocurrieron:</strong> hechos históricos, exposición a un trauma, enfermedades previas.
+</li>
+</ul>
+</div>
+<p><br></p>
+<p>En psicología, esta restricción explica por qué <span class="accent">una porción muy grande de la investigación es no experimental</span>, especialmente en clínica, social y del desarrollo.</p>
+</section>
+<section id="diseños-experimentales-tres-variantes" class="slide level2 smaller">
+<h2>Diseños experimentales: tres variantes</h2>
+<div class="cols-3">
+<div class="tarjeta">
+<h4>
+Preexperimento
+</h4>
+<p>
+Un solo grupo, grado de control mínimo. Útil como aproximación inicial.
+</p>
+<p style="font-size:0.85em; font-style:italic; margin-top:0.4em">
+Ej.: medir antes y después sin grupo control.
+</p>
+</div>
+<div class="tarjeta">
+<h4>
+Cuasiexperimento
+</h4>
+<p>
+Hay grupos de comparación, pero <strong>no</strong> hay asignación aleatoria: se trabaja con grupos intactos.
+</p>
+<p style="font-size:0.85em; font-style:italic; margin-top:0.4em">
+Ej.: comparar dos cursos completos.
+</p>
+</div>
+<div class="tarjeta">
+<h4>
+Experimento “puro”
+</h4>
+<p>
+Asignación aleatoria a los grupos + grupo control + manipulación de la VI.
+</p>
+<p style="font-size:0.85em; font-style:italic; margin-top:0.4em">
+Ej.: ensayo clínico aleatorizado.
+</p>
+</div>
+</div>
+<p><br></p>
+<div class="highlight-box">
+<p>La diferencia central es el <span class="accent">grado de control</span> que el investigador logra ejercer sobre las variables extrañas. A mayor control, mayor confianza para inferir relaciones causales.</p>
+</div>
+</section>
+<section id="diseños-no-experimentales-la-dimensión-temporal" class="slide level2 smaller">
+<h2>Diseños no experimentales: la dimensión temporal</h2>
+<p>La pregunta clave para clasificarlos: <span class="accent">¿en cuántos momentos recolectamos datos?</span></p>
+<div class="cols-2">
+<div class="tarjeta">
+<h4>
+Transversal (transeccional)
+</h4>
+<p>
+Recolección de datos en <strong>un solo momento</strong>, un tiempo único.
+</p>
+<p style="font-size:0.9em; margin-top:0.4em">
+Es como tomar una fotografía de algo que sucede.
+</p>
+</div>
+<div class="tarjeta">
+<h4>
+Longitudinal
+</h4>
+<p>
+Recolección de datos en <strong>varios momentos</strong> para analizar cambios a través del tiempo.
+</p>
+<p style="font-size:0.9em; margin-top:0.4em">
+Es un estudio de seguimiento.
+</p>
+</div>
+</div>
+<p><br></p>
+<div class="example-box">
+<p>La mayoría de las tesis de grado en psicología son <span class="accent">transversales</span>, simplemente por viabilidad temporal. Los longitudinales son más costosos y requieren seguimiento prolongado.</p>
+</div>
+</section>
+<section id="diseños-transversales-tres-subtipos" class="slide level2 smaller">
+<h2>Diseños transversales: tres subtipos</h2>
+<div class="cols-3">
+<div class="tarjeta">
+<h4>
+Exploratorio
+</h4>
+<p>
+Aproximación inicial a una variable, comunidad o contexto poco conocido.
+</p>
+<p style="font-size:0.85em; font-style:italic; margin-top:0.4em">
+Sondeo de un problema nuevo.
+</p>
+</div>
+<div class="tarjeta">
+<h4>
+Descriptivo
+</h4>
+<p>
+Indagar la incidencia o nivel de una o más variables en una población.
+</p>
+<p style="font-size:0.85em; font-style:italic; margin-top:0.4em">
+Describe variables, no las vincula.
+</p>
+</div>
+<div class="tarjeta">
+<h4>
+Correlacional-causal
+</h4>
+<p>
+Describir relaciones entre dos o más variables en un momento determinado.
+</p>
+<p style="font-size:0.85em; font-style:italic; margin-top:0.4em">
+A veces solo correlación; a veces causalidad.
+</p>
+</div>
+</div>
+<p><br></p>
+<div class="warning-box">
+<p><strong>Cuidado con “correlacional-causal”:</strong> aun cuando el diseño busque relaciones causales, <span class="accent">no hay manipulación</span>. La causalidad la infiere el investigador desde la teoría, no la prueba el diseño. La causalidad implica correlación, pero no toda correlación es causal.</p>
+</div>
+</section>
+<section id="diseños-longitudinales-tres-subtipos" class="slide level2 smaller">
+<h2>Diseños longitudinales: tres subtipos</h2>
+<div class="cols-3">
+<div class="tarjeta">
+<h4>
+De tendencia
+</h4>
+<p>
+Se sigue a una <strong>población</strong> a través del tiempo. Las personas cambian, la población se mantiene.
+</p>
+<p style="font-size:0.85em; font-style:italic; margin-top:0.4em">
+Ej.: actitudes de universitarios cada 5 años.
+</p>
+</div>
+<div class="tarjeta">
+<h4>
+De cohorte
+</h4>
+<p>
+Se sigue a una <strong>subpoblación</strong> definida por una característica común (edad, evento).
+</p>
+<p style="font-size:0.85em; font-style:italic; margin-top:0.4em">
+Ej.: nacidos en 2000 en Argentina.
+</p>
+</div>
+<div class="tarjeta">
+<h4>
+Panel
+</h4>
+<p>
+Se sigue a <strong>los mismos individuos</strong> en todas las mediciones.
+</p>
+<p style="font-size:0.85em; font-style:italic; margin-top:0.4em">
+Ej.: 50 pacientes evaluados cada 6 meses.
+</p>
+</div>
+</div>
+<p><br></p>
+<div class="highlight-box">
+<p>Solo el diseño <span class="accent">panel</span> permite analizar trayectorias individuales. Los otros dos describen el cambio agregado pero no quién cambió.</p>
+</div>
+</section>
+<section id="section-3" class="slide level2 no-title" data-background-color="#FFFFFF">
+<h2></h2>
+<div class="transition-slide">
+<div class="section-title">
+<p>Participantes</p>
+</div>
+</div>
+</section>
+<section id="tres-conceptos-para-no-confundir" class="slide level2 smaller">
+<h2>Tres conceptos para no confundir</h2>
+<div class="cols-3">
+<div class="tarjeta">
+<h4>
+Población
+</h4>
+<p>
+Conjunto de <strong>todos</strong> los casos que concuerdan con determinadas especificaciones (contenido, lugar, tiempo).
+</p>
+</div>
+<div class="tarjeta">
+<h4>
+Muestra
+</h4>
+<p>
+Subgrupo de la población del cual se recolectan datos. Debe ser representativo (en el enfoque cuantitativo).
+</p>
+</div>
+<div class="tarjeta">
+<h4>
+Unidad de análisis
+</h4>
+<p>
+El tipo de caso que estudiamos: individuos, parejas, organizaciones, episodios, etc.
+</p>
+</div>
+</div>
+<p><br></p>
+<div class="example-box">
+<p><strong>Ejemplo:</strong> en una tesis sobre satisfacción laboral en empleados de empresas tecnológicas de CABA en 2026, la <strong>unidad de análisis</strong> es el empleado, la <strong>población</strong> son todos los empleados de ese sector y la <strong>muestra</strong> es el subconjunto que efectivamente responde el cuestionario.</p>
+</div>
+</section>
+<section id="delimitar-la-población-contenido-lugar-y-tiempo" class="slide level2 smaller">
+<h2>Delimitar la población: contenido, lugar y tiempo</h2>
+<p>Una población mal delimitada hace inviable el estudio. La delimitación debe ser <span class="accent">específica y coherente con la pregunta</span>.</p>
+<p><br></p>
+<div class="warning-box">
+<strong>Tres errores frecuentes:</strong>
+<ul style="margin-top:0.4em; margin-bottom:0">
+<li>
+<strong>Población demasiado amplia:</strong> “todos los adolescentes” → imposible de generalizar y de muestrear.
+</li>
+<li>
+<strong>Unidad de análisis incoherente con la pregunta:</strong> preguntar por la comunicación entre médico y paciente y entrevistar solo a pacientes.
+</li>
+<li>
+<strong>Confundir muestra con población:</strong> describir solo a quienes respondieron como si fueran “todos”.
+</li>
+</ul>
+</div>
+<p><br></p>
+<div class="highlight-box">
+<p><strong>Un estudio no es mejor por tener una población más grande.</strong> La calidad está en delimitar con precisión sobre la base del planteamiento del problema.</p>
+</div>
+</section>
+<section id="dos-grandes-familias-de-muestreo" class="slide level2 smaller">
+<h2>Dos grandes familias de muestreo</h2>
+<div class="cols-2">
+<div class="tarjeta">
+<h4>
+Probabilístico
+</h4>
+<p>
+Todos los elementos de la población tienen la <strong>misma probabilidad</strong> de ser elegidos.
+</p>
+<p style="font-size:0.9em; margin-top:0.4em">
+Selección aleatoria o mecánica.
+</p>
+<p style="font-size:0.85em; margin-top:0.4em; font-style:italic">
+Permite calcular error de estimación y generalizar.
+</p>
+</div>
+<div class="tarjeta">
+<h4>
+No probabilístico (dirigido)
+</h4>
+<p>
+La elección depende de <strong>criterios del investigador</strong>, no del azar.
+</p>
+<p style="font-size:0.9em; margin-top:0.4em">
+Selección intencional.
+</p>
+<p style="font-size:0.85em; margin-top:0.4em; font-style:italic">
+No permite calcular error con precisión, generaliza con cautela.
+</p>
+</div>
+</div>
+<p><br></p>
+<div class="example-box">
+<p>En tesis de grado y posgrado en psicología, <span class="accent">predomina el muestreo no probabilístico</span>, principalmente por accesibilidad. Esto no invalida el estudio, pero condiciona el alcance de las conclusiones.</p>
+</div>
+</section>
+<section id="muestreo-probabilístico-cuatro-técnicas" class="slide level2 smaller">
+<h2>Muestreo probabilístico: cuatro técnicas</h2>
+<div class="cols-2">
+<div class="tarjeta">
+<h4>
+Aleatorio simple
+</h4>
+<p>
+Cada caso tiene idéntica probabilidad. Requiere listado completo de la población.
+</p>
+</div>
+<div class="tarjeta">
+<h4>
+Sistemático
+</h4>
+<p>
+Se elige cada k-ésimo caso de un listado ordenado, partiendo de un punto aleatorio.
+</p>
+</div>
+</div>
+<p><br></p>
+<div class="cols-2">
+<div class="tarjeta">
+<h4>
+Estratificado
+</h4>
+<p>
+Se divide la población en estratos (edad, sexo, NSE…) y se muestrea dentro de cada uno.
+</p>
+<p style="font-size:0.85em; font-style:italic; margin-top:0.4em">
+Mejora representatividad por variables clave.
+</p>
+</div>
+<div class="tarjeta">
+<h4>
+Por conglomerados
+</h4>
+<p>
+Se eligen unidades agrupadas (escuelas, barrios, hospitales) y se mide a todos sus integrantes.
+</p>
+<p style="font-size:0.85em; font-style:italic; margin-top:0.4em">
+Eficiente en poblaciones grandes y dispersas.
+</p>
+</div>
+</div>
+<p class="ref">
+Otzen y Manterola (2017); Hernández-Sampieri et al.&nbsp;(2014)
+</p>
+</section>
+<section id="muestreo-no-probabilístico-tres-técnicas" class="slide level2 smaller">
+<h2>Muestreo no probabilístico: tres técnicas</h2>
+<div class="cols-3">
+<div class="tarjeta">
+<h4>
+Intencional
+</h4>
+<p>
+Se eligen casos <strong>característicos</strong> o “típicos” según criterios del investigador.
+</p>
+<p style="font-size:0.85em; font-style:italic; margin-top:0.4em">
+Útil en estudios cualitativos o muy específicos.
+</p>
+</div>
+<div class="tarjeta">
+<h4>
+Por conveniencia
+</h4>
+<p>
+Se eligen los casos <strong>accesibles</strong> que aceptan participar.
+</p>
+<p style="font-size:0.85em; font-style:italic; margin-top:0.4em">
+El más común en tesis. Económico y rápido, pero con sesgo.
+</p>
+</div>
+<div class="tarjeta">
+<h4>
+Accidental / consecutivo
+</h4>
+<p>
+Se reclutan casos hasta completar la muestra deseada, en un lugar y tiempo definidos.
+</p>
+<p style="font-size:0.85em; font-style:italic; margin-top:0.4em">
+Frecuente en investigación clínica.
+</p>
+</div>
+</div>
+<p><br></p>
+<div class="warning-box">
+<p>Si su muestreo es no probabilístico (y es muy probable que lo sea), <span class="accent">hay que decirlo y justificarlo</span>. No alcanza con “se seleccionaron 80 participantes”: hay que explicar cómo y por qué.</p>
+</div>
+</section>
+<section id="criterios-de-inclusión-y-exclusión" class="slide level2 smaller">
+<h2>Criterios de inclusión y exclusión</h2>
+<p>Ningún estudio reúne “a cualquiera”. Los criterios delimitan <span class="accent">quién entra y quién no</span>, y deben fundamentarse.</p>
+<p><br></p>
+<div class="cols-2">
+<div class="tarjeta">
+<h4>
+Inclusión
+</h4>
+<p>
+Características clínicas, demográficas, temporales y geográficas que <strong>deben</strong> cumplir los participantes.
+</p>
+<p style="font-size:0.85em; font-style:italic; margin-top:0.4em">
+Ej.: mujeres de 18 a 35 años, residentes en CABA, estudiantes universitarias activas.
+</p>
+</div>
+<div class="tarjeta">
+<h4>
+Exclusión
+</h4>
+<p>
+Características que <strong>impedirían</strong> participar, por interferir con la calidad de los datos o la interpretación.
+</p>
+<p style="font-size:0.85em; font-style:italic; margin-top:0.4em">
+Ej.: diagnóstico psiquiátrico activo, consumo de psicofármacos, embarazo.
+</p>
+</div>
+</div>
+<p><br></p>
+<div class="example-box">
+<p>Los criterios de exclusión <span class="accent">no son lo opuesto</span> a los de inclusión. La exclusión opera <strong>sobre</strong> quienes ya cumplen los de inclusión: son un segundo filtro.</p>
+</div>
+</section>
+<section id="section-4" class="slide level2 no-title" data-background-color="#FFFFFF">
+<h2></h2>
+<div class="transition-slide">
+<div class="section-title">
+<p>¿Cuántos participantes? El tamaño muestral…</p>
+</div>
+</div>
+</section>
+<section id="no-hay-una-sola-respuesta" class="slide level2 smaller">
+<h2>No hay una sola respuesta</h2>
+<p>La pregunta “¿cuántos participantes necesito?” admite <span class="accent">varias respuestas legítimas</span>, según el criterio que se adopte. Las repasamos.</p>
+<p><br></p>
+<div class="highlight-box">
+<p><strong>Lo que no hay que hacer:</strong> elegir un número sin justificarlo, o ponerlo después de recolectar los datos. La justificación del N va <strong>en el anteproyecto</strong>, antes de empezar.</p>
+</div>
+</section>
+<section id="criterio-1-fórmula-clásica-para-poblaciones-finitas" class="slide level2 smaller">
+<h2>Criterio 1: fórmula clásica para poblaciones finitas</h2>
+<p>Se calcula el N a partir del tamaño poblacional, el error admisible y el nivel de confianza.</p>
+<p><br></p>
+<div class="example-box">
+<p>
+Para una población de 50.000 estudiantes universitarios, con 95% de confianza y 5% de error, la fórmula sugiere alrededor de <strong>n = 381</strong>.
+</p>
+<p style="margin-top:0.4em; font-size:0.9em">
+Hay calculadoras online (Raosoft, SurveyMonkey) que aplican esta lógica.
+</p>
+</div>
+<p><br></p>
+<div class="cols-2">
+<div class="tarjeta">
+<h4>
+Ventaja
+</h4>
+<p>
+Da un número defendible cuando se conoce el tamaño poblacional.
+</p>
+</div>
+<div class="tarjeta">
+<h4>
+Limitación
+</h4>
+<p>
+Asume muestreo probabilístico. Aplicada a muestreo por conveniencia, el cálculo pierde su sentido estadístico estricto.
+</p>
+</div>
+</div>
+</section>
+<section id="criterio-2-tamaños-mínimos-según-el-análisis-previsto" class="slide level2 smaller">
+<h2>Criterio 2: tamaños mínimos según el análisis previsto</h2>
+<p>Hernández-Sampieri retoma a Cohen y propone N mínimos según la prueba estadística que se va a usar.</p>
+<p><br></p>
+<div class="highlight-box">
+<table style="font-size:0.85em">
+<thead>
+<tr>
+<th>
+Tipo de análisis
+</th>
+<th>
+N mínimo recomendado
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+Análisis de correlación
+</td>
+<td>
+64 (una cola) · 82 (dos colas)
+</td>
+</tr>
+<tr>
+<td>
+Comparación entre grupos (no experimental)
+</td>
+<td>
+51 por grupo (una cola) · 64 (dos colas)
+</td>
+</tr>
+<tr>
+<td>
+Comparación en diseños experimentales
+</td>
+<td>
+21 por grupo (una cola) · 27 (dos colas)
+</td>
+</tr>
+</tbody>
+</table>
+<p style="font-size:0.8em; margin-top:0.5em">
+Basado en tamaño del efecto mediano, potencia .80, α = .05
+</p>
+</div>
+<p><br></p>
+<p>Para muchas tesis cuantitativas en psicología, esta tabla resulta <span class="accent">un punto de partida razonable</span> y defendible.</p>
+</section>
+<section id="criterio-3-análisis-de-potencia-a-priori" class="slide level2 smaller">
+<h2>Criterio 3: análisis de potencia <em>a priori</em></h2>
+<p>El estándar actual en publicación científica en psicología: calcular el N necesario con <span class="accent">software especializado</span> (G*Power, simr en R).</p>
+<p><br></p>
+<div class="cols-2">
+<div class="tarjeta">
+<h4>
+Qué se especifica
+</h4>
+<p>
+Prueba estadística, tamaño del efecto esperado, potencia deseada (1−β, usualmente .80), nivel α.
+</p>
+</div>
+<div class="tarjeta">
+<h4>
+Qué devuelve
+</h4>
+<p>
+El N mínimo para detectar ese efecto con esa potencia.
+</p>
+</div>
+</div>
+<p><br></p>
+<div class="example-box">
+<p>Para una correlación esperada de r = .30, con α = .05 y potencia .80, G*Power devuelve <span class="accent">n = 84</span>. Si esperamos r = .20, sube a <span class="accent">n = 193</span>. El N depende fuertemente de qué efecto se considera “detectable”.</p>
+</div>
+</section>
+<section id="criterio-4-pragmático" class="slide level2 smaller">
+<h2>Criterio 4: pragmático</h2>
+<p>A veces el N se decide por <span class="accent">factores que no son estadísticos</span>: accesibilidad, presupuesto, tiempo, características de la población.</p>
+<p><br></p>
+<div class="cols-2">
+<div class="tarjeta">
+<h4>
+Por costumbre disciplinar
+</h4>
+<p>
+“En este tipo de estudios suele usarse entre 100 y 200 participantes.” Frecuente y no necesariamente incorrecto, pero conviene reconocerlo.
+</p>
+</div>
+<div class="tarjeta">
+<h4>
+Por accesibilidad
+</h4>
+<p>
+“Trabajaremos con todos los pacientes que asistan al servicio durante 3 meses.” Muestreo consecutivo: el N es el que da el período.
+</p>
+</div>
+</div>
+<p><br></p>
+<div class="warning-box">
+<p>Decir “se eligieron 100 participantes” sin explicar de dónde salió ese número es la situación más frecuente y también <span class="accent">la más débil</span>. Si el criterio es pragmático, hay que decirlo: es preferible a inventar una justificación estadística.</p>
+</div>
+</section>
+<section id="recomendación-práctica-para-proyectos" class="slide level2 smaller">
+<h2>Recomendación práctica para proyectos</h2>
+<div class="highlight-box">
+<p>
+Justifiquen el N con un <strong>criterio explícito</strong>. Cualquiera de los cuatro es defendible si está fundamentado.
+</p>
+</div>
+<p><br></p>
+<p>Un párrafo de método con tamaño muestral bien justificado dice algo así:</p>
+<div class="example-box">
+<p style="font-style:italic">
+“Se trabajó con una muestra de 84 participantes. Este tamaño fue estimado mediante análisis de potencia a priori (G*Power 3.1) para detectar correlaciones de magnitud media (r = .30) con una potencia de .80 y un nivel de significación α = .05 (Cohen, 1992).”
+</p>
+</div>
+<p><br></p>
+<p>O, en el caso pragmático:</p>
+<div class="example-box">
+<p style="font-style:italic">
+“Se trabajó con una muestra por conveniencia de 120 estudiantes, conformada por la totalidad de quienes aceptaron participar durante el período de recolección (marzo a junio de 2026).”
+</p>
+</div>
+</section>
+<section id="section-5" class="slide level2 no-title" data-background-color="#FFFFFF">
+<h2></h2>
+<div class="transition-slide">
+<div class="section-title">
+<p>Del diseño al manuscrito</p>
+</div>
+</div>
+</section>
+<section id="la-sección-método-en-apa-7" class="slide level2 smaller">
+<h2>La sección “Método” en APA 7</h2>
+<p>Toda la planificación que vimos debe quedar reflejada en una sección del anteproyecto (y luego del manuscrito) llamada <span class="accent">Método</span>. Su función es permitir que un colega <span class="accent">replique el estudio</span>.</p>
+<p><br></p>
+<div class="highlight-box">
+<strong>Estructura estándar (cuatro subsecciones):</strong>
+<ol style="margin-top:0.4em; margin-bottom:0">
+<li>
+Diseño
+</li>
+<li>
+Participantes
+</li>
+<li>
+Instrumentos (o Materiales / Medidas)
+</li>
+<li>
+Procedimiento
+</li>
+</ol>
+<p style="margin-top:0.5em">
+Suele agregarse una quinta: <strong>Análisis de datos</strong>.
+</p>
+</div>
+<p><br></p>
+<div class="warning-box">
+<p>El método implica un descripción técnica, precisa, clara y redactada de modo que otro investigador pueda reproducir el estudio.</p>
+</div>
+</section>
+<section id="subsección-diseño" class="slide level2 smaller">
+<h2>Subsección: Diseño</h2>
+<div class="highlight-box">
+<strong>Qué reportar:</strong>
+<ul style="margin-top:0.4em; margin-bottom:0">
+<li>
+Alcance del estudio (exploratorio / descriptivo / correlacional / explicativo)
+</li>
+<li>
+Tipo de diseño (experimental / no experimental)
+</li>
+<li>
+Si es no experimental: transversal o longitudinal, y subtipo
+</li>
+<li>
+Enfoque (cuantitativo, en este caso)
+</li>
+</ul>
+</div>
+<p><br></p>
+<div class="example-box">
+<p>Suele resolverse en <span class="accent">un único párrafo breve</span>, no requiere extensión. Lo importante es que esté correctamente nombrado y justificado por la naturaleza del problema, no como una decisión arbitraria.</p>
+</div>
+</section>
+<section id="subsección-participantes" class="slide level2 smaller">
+<h2>Subsección: Participantes</h2>
+<div class="highlight-box">
+<strong>Qué reportar:</strong>
+<ul style="margin-top:0.4em; margin-bottom:0">
+<li>
+Población de la que proviene la muestra
+</li>
+<li>
+Tipo de muestreo (probabilístico o no, y técnica específica)
+</li>
+<li>
+Tamaño muestral (N) y su justificación
+</li>
+<li>
+Criterios de inclusión y exclusión
+</li>
+<li>
+Características demográficas relevantes (edad, sexo, nivel educativo, etc.)
+</li>
+<li>
+Procedimiento de reclutamiento
+</li>
+</ul>
+</div>
+<p><br></p>
+<div class="warning-box">
+<p>Los datos demográficos se reportan <span class="accent">una vez recolectados</span>, no en el anteproyecto. En el anteproyecto va el criterio para incluirlos, no los valores observados.</p>
+</div>
+</section>
+<section id="subsección-instrumentos" class="slide level2 smaller">
+<h2>Subsección: Instrumentos</h2>
+<div class="highlight-box">
+<strong>Qué reportar para cada instrumento:</strong>
+<ul style="margin-top:0.4em; margin-bottom:0">
+<li>
+Nombre completo y autor(es) originales
+</li>
+<li>
+Adaptación local (si la hay) y autores de la adaptación
+</li>
+<li>
+Constructo que mide
+</li>
+<li>
+Estructura: número de ítems, dimensiones o subescalas
+</li>
+<li>
+Formato de respuesta (escala Likert, dicotómica, etc.)
+</li>
+<li>
+Propiedades psicométricas reportadas (confiabilidad y validez)
+</li>
+<li>
+Cómo se obtiene el puntaje
+</li>
+</ul>
+</div>
+<p><br></p>
+<div class="example-box">
+<p>Si el instrumento es un <span class="accent">cuestionario propio</span> construido para el estudio, también hay que describirlo con el mismo nivel de detalle y aclarar que se trata de un instrumento ad hoc.</p>
+</div>
+</section>
+<section id="subsección-procedimiento" class="slide level2 smaller">
+<h2>Subsección: Procedimiento</h2>
+<div class="highlight-box">
+<strong>Qué reportar:</strong>
+<ul style="margin-top:0.4em; margin-bottom:0">
+<li>
+Paso a paso de la recolección de datos
+</li>
+<li>
+Modalidad (presencial, online, autoadministrado, entrevista)
+</li>
+<li>
+Tiempo aproximado de aplicación
+</li>
+<li>
+Consentimiento informado y resguardo de la confidencialidad
+</li>
+<li>
+Aprobación por comité de ética (si corresponde)
+</li>
+<li>
+Período en que se desarrolla el trabajo de campo
+</li>
+</ul>
+</div>
+<p><br></p>
+<div class="warning-box">
+<p>El procedimiento es el lugar donde se hacen visibles los <span class="accent">aspectos éticos</span> del estudio. No basta con “se respetaron principios éticos”: hay que indicar cuáles y cómo.</p>
+</div>
+</section>
+<section id="subsección-análisis-de-datos" class="slide level2 smaller">
+<h2>Subsección: Análisis de datos</h2>
+<div class="highlight-box">
+<strong>Qué reportar:</strong>
+<ul style="margin-top:0.4em; margin-bottom:0">
+<li>
+Pruebas estadísticas previstas para cada objetivo / hipótesis
+</li>
+<li>
+Software a utilizar (SPSS, R, Jamovi, JASP…)
+</li>
+<li>
+Nivel de significación adoptado
+</li>
+<li>
+Estrategia para datos perdidos o casos atípicos, si aplica
+</li>
+</ul>
+</div>
+<p><br></p>
+<div class="example-box">
+<p>En el anteproyecto este apartado suele ser breve, pero conviene que esté: muestra que las pruebas elegidas son <span class="accent">coherentes con las hipótesis</span> y con el nivel de medición de las variables.</p>
+</div>
+</section>
+<section id="section-6" class="slide level2 no-title" data-background-color="#FFFFFF">
+<h2></h2>
+<div class="transition-slide">
+<div class="section-title">
+<p>Para la próxima clase… La presentación parcial 😱</p>
+</div>
+</div>
+</section>
+<section id="consigna" class="slide level2 smaller">
+<h2>Consigna</h2>
+<div class="highlight-box">
+<p>
+Avanzar en el anteproyecto incorporando la sección <strong>Método</strong>, con foco en:
+</p>
+<ol style="margin-top:0.5em; margin-bottom:0">
+<li>
+<strong>Diseño:</strong> alcance, tipo, enfoque (justificado).
+</li>
+<li>
+<strong>Participantes:</strong> población, tipo de muestreo, tamaño muestral (con criterio explícito), criterios de inclusión y exclusión.
+</li>
+<li>
+<strong>Instrumentos:</strong> si ya los tienen identificados.
+</li>
+<li>
+<strong>Procedimiento:</strong> si se animan al menos un borrador de esta sección.
+</li>
+</ol>
+</div>
+<p><br></p>
+<div class="example-box">
+<p>Recuerden: estas decisiones <span class="accent">no son posteriores a la pregunta y los objetivos</span>, sino una continuación natural de ellos. Si la pregunta cambia, el método tiene que ajustarse; si el método no es viable, conviene revisar la pregunta.</p>
+</div>
+<p><br></p>
+<p class="ref">
+Lecturas: Hernández-Sampieri et al.&nbsp;(2014), capítulos 7 y 8 (selección). Otzen y Manterola (2017).
+</p>
+
+
+</section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+<p>Seminario Taller de Integración II · UAI</p>
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="../../site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../../site_libs/revealjs/plugin/reveal-chalkboard/plugin.js"></script>
+  <script src="../../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="../../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="../../site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleChalkboard(event)\"><kbd>b</kbd> Toggle Chalkboard</a></li>\n<li class=\"slide-tool-item\" data-item=\"6\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleNotesCanvas(event)\"><kbd>c</kbd> Toggle Notes Canvas</a></li>\n<li class=\"slide-tool-item\" data-item=\"7\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.downloadDrawings(event)\"><kbd>d</kbd> Download Drawings</a></li>\n<li class=\"slide-tool-item\" data-item=\"8\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'chalkboard': {"buttons":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'fade',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+
+        height: 720,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, RevealChalkboard, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copiado");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copiado");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp("https:\/\/fernandotonini\.com\.ar");
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>
