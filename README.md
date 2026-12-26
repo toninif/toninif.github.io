@@ -30,7 +30,7 @@ Las clases de `clases-favaloro`, `presentaciones_uai` y `presentaciones_PI2026` 
 
 ## Dislexia y daltonismo en las clases
 
-Todas las clases traen el botón **Aa** abajo a la izquierda, que también se abre con la tecla A. Con las opciones apagadas la clase se ve como siempre. Quien enciende una la conserva en las demás clases.
+Todas las clases de este repositorio traen el botón **Aa** abajo a la izquierda, que también se abre con la tecla A. Con las opciones apagadas la clase se ve como siempre. Quien enciende una la conserva en las demás clases.
 
 Para mandar una clase con la opción encendida, agregá al final del enlace `?dislexia`, `?daltonismo` o `?dislexia&daltonismo`.
 
