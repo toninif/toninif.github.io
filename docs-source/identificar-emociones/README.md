@@ -49,13 +49,12 @@ El JSON conserva configuración, semilla, forma, exposición previa, orden, inte
 
 El tiempo se cuenta desde la disponibilidad del estímulo. Pausa y pestaña oculta lo detienen; recargar no suma el tiempo fuera de la actividad. Es descriptivo, sin precisión experimental prometida. Las respuestas confirmadas no se modifican; los errores previos del módulo de pistas se conservan.
 
-## Integración y render
+## Integración
 
-Enlaces fuente en `docencia/index.qmd` y `presentaciones/emocion/index.qmd`. El recurso ya está cubierto por `project.resources: herramientas/**` en `_quarto.yml`, por lo que no requiere una segunda regla.
+La herramienta se enlaza desde `docencia/index.html` y `presentaciones/emocion/index.html`. Se publica con el resto del sitio, como toda la carpeta `herramientas/`. Para revisar la copia que se publica:
 
 ```powershell
-quarto render docencia/index.qmd
-quarto render presentaciones/emocion/index.qmd
+node scripts/preparar-sitio.mjs
 ```
 
-Estos comandos regeneran `docs/`; no se edita manualmente. Antes de una futura publicación se deberá revisar la aprobación del contenido y verificar que la salida no contenga insumos, documentación de autoría ni pruebas. El workflow publica al hacer push a `main`: esta entrega no ejecuta ese paso.
+Ese comando arma `_sitio/`, que no se edita a mano. Antes de una futura publicación se deberá revisar la aprobación del contenido y verificar que la copia no contenga insumos, documentación de autoría ni pruebas. El workflow publica al hacer push a `main`.

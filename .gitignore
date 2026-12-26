@@ -1,13 +1,10 @@
-/.quarto/
-/docs/
+# Carpeta que se arma al publicar.
+/_sitio/
+
 .Rproj.user
 .Rhistory
 .RData
 .Ruserdata
-*_cache/
-*_files/
-
-**/*.quarto_ipynb
 
 # Extracciones, OCR y capturas locales de la herramienta de emociones.
 /tmp/identificar-emociones/

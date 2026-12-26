@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Publicar el sitio
 on:
   push:
     branches: [main]
@@ -11,32 +11,18 @@ concurrency:
   group: "pages"
   cancel-in-progress: false
 jobs:
-  build-deploy:
+  publicar:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Setup Quarto
-        uses: quarto-dev/quarto-actions/setup@v2
-      - name: Setup R
-        uses: r-lib/actions/setup-r@v2
-        with:
-          use-public-rspm: true
-      - name: Install R packages
-        uses: r-lib/actions/setup-r-dependencies@v2
-        with:
-          packages: |
-            any::tidyverse
-            any::knitr
-            any::rmarkdown
-          cache-version: 1
-      - name: Render
-        run: quarto render
+      - name: Preparar la carpeta del sitio
+        run: node scripts/preparar-sitio.mjs
       - uses: actions/configure-pages@v4
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: docs
+          path: _sitio
       - uses: actions/deploy-pages@v4
         id: deployment

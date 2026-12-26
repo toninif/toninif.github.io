@@ -1,6 +1,6 @@
 # Contingencia operante
 
-Herramienta interactiva para trabajar como actividad de clase la unidad de **condicionamiento operante** de *Psicología General* (UP), en particular la definición de contingencia como diferencia de probabilidades. Acompaña a `presentaciones/psico_general/aprendizaje-memoria.qmd` (diapositivas «Contingencia» a «Releyendo un caso»), pero no depende de ella.
+Herramienta interactiva para trabajar como actividad de clase la unidad de **condicionamiento operante** de *Psicología General* (UP), en particular la definición de contingencia como diferencia de probabilidades. Acompaña a `presentaciones/psico_general/aprendizaje-memoria.html` (diapositivas «Contingencia» a «Releyendo un caso»), pero no depende de ella.
 
 ## ¿Qué hace?
 
@@ -28,7 +28,7 @@ contingencia-operante/
 └── tests/logic.test.cjs
 ```
 
-Sin compilación ni servidor: se abre `index.html`. Quarto la publica porque `herramientas/**` está en `project.resources` de `_quarto.yml`.
+Sin compilación ni servidor: se abre `index.html`. Se publica con el resto del sitio, como toda la carpeta `herramientas/`.
 
 ## Decisiones de diseño
 
