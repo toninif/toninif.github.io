@@ -11,7 +11,7 @@ Sitio personal en HTML, CSS y JavaScript. No hace falta instalar nada para edita
 | Una página | Su propio `.html`: `index.html`, `about.html`, `docencia/index.html` y así |
 | Una clase | `presentaciones/<curso>/<clase>.html` |
 | El diseño de las clases de un curso | El `.css` que está en la carpeta del curso |
-| Las opciones para dislexia y daltonismo de las clases | `recursos/clase/lectura.js` y `recursos/clase/lectura.css` |
+| Las opciones para dislexia y daltonismo de las clases | `recursos/clase/lectura.js` y `recursos/clase/lectura.css`, y `lectura-otras.js` y `lectura-otras.css` para las clases de otros repositorios |
 | Las herramientas interactivas | `herramientas/` |
 | La aplicación de evaluaciones | `evaluaciones/` |
 
@@ -26,11 +26,24 @@ El menú y el pie se escriben una sola vez. Cada página los muestra con `<sitio
 
 ### Clases que están en otros repositorios
 
-Las clases de `clases-favaloro`, `presentaciones_uai` y `presentaciones_PI2026` se editan en su repositorio. Acá solo está el enlace, en el `index.html` de su curso: `pensamiento`, `seminario_I`, `seminario_III`, `taller-tesis-uai` y `practicas-investigacion`. Para sumar una, agregá su enlace en esa página. No traen el botón Aa.
+Las clases de `clases-favaloro`, `presentaciones_uai` y `presentaciones_PI2026` se editan en su repositorio. Acá solo está el enlace, en el `index.html` de su curso: `pensamiento`, `seminario_I`, `seminario_III`, `taller-tesis-uai` y `practicas-investigacion`. Para sumar una, agregá su enlace en esa página.
+
+También llevan el botón **Aa**. Como cada una tiene su propio diseño, usan `recursos/clase/lectura-otras.js` y `recursos/clase/lectura-otras.css`, que están en este repositorio. En la clase hay una sola línea, antes de `</body>`:
+
+```html
+<script src="https://fernandotonini.com.ar/recursos/clase/lectura-otras.js" defer></script>
+```
+
+El botón recién aparece cuando este sitio está publicado con esos dos archivos. Si faltan, la clase se ve como siempre, sin el botón. La línea acepta estos datos, todos opcionales:
+
+- `data-filminas`: cómo se encuentran las filminas, si no llevan la clase `slide`.
+- `data-barra`: la barra de abajo donde se ubica el botón.
+- `data-ancho`: el ancho del diseño, si la filmina tiene un tamaño fijo y se achica para entrar en la pantalla.
+- `data-celular`: hasta qué ancho de pantalla la clase usa su diseño para celular.
 
 ## Dislexia y daltonismo en las clases
 
-Todas las clases de este repositorio traen el botón **Aa** abajo a la izquierda, que también se abre con la tecla A. Con las opciones apagadas la clase se ve como siempre. Quien enciende una la conserva en las demás clases.
+Todas las clases traen el botón **Aa** abajo, que también se abre con la tecla A. Con las opciones apagadas la clase se ve como siempre. Quien enciende una la conserva en las demás clases.
 
 Para mandar una clase con la opción encendida, agregá al final del enlace `?dislexia`, `?daltonismo` o `?dislexia&daltonismo`.
 
