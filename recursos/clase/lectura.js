@@ -190,7 +190,8 @@ window.Lectura = (() => {
     const caja = filmina.getBoundingClientRect();
     if (!caja.width) return true;
     const escala = caja.width / filmina.offsetWidth;
-    const abajo = caja.top + ALTO * escala + 2;
+    const alto = IMPRIMIR ? ALTO - 50 : ALTO; // en papel, el pie va más arriba
+    const abajo = caja.top + alto * escala + 2;
     const derecha = caja.right + 2;
     for (const nodo of filmina.querySelectorAll("*")) {
       if (nodo.closest("aside.notes, svg, .MathJax_Preview, .tapa-triangulo"))
@@ -250,17 +251,27 @@ window.Lectura = (() => {
 
     const probar = (escala) => {
       filmina.style.setProperty("font-size", `${base * escala}px`, "important");
+      const minimo = MINIMO_FILMINA * Math.min(1, escala);
       for (const [nodo, medida] of textos) {
-        if (medida * escala < MINIMO_FILMINA)
-          nodo.style.setProperty(
-            "font-size",
-            `${MINIMO_FILMINA}px`,
-            "important",
-          );
+        if (medida * escala < minimo)
+          nodo.style.setProperty("font-size", `${minimo}px`, "important");
         else if (medida < MINIMO_FILMINA)
           nodo.style.setProperty("font-size", `${medida * escala}px`, "important");
       }
       return entra(filmina);
+    };
+    // En papel no se puede desplazar: se achica todo, también las imágenes.
+    const achicar = () => {
+      const dibujos = [...filmina.querySelectorAll("img, .diagrama svg")].map(
+        (dibujo) => [dibujo, dibujo.getBoundingClientRect().height],
+      );
+      for (let parte = 0.95; parte > 0.5; parte -= 0.05) {
+        for (const [dibujo, alto] of dibujos) {
+          dibujo.style.setProperty("max-height", `${alto * parte}px`, "important");
+          dibujo.style.objectFit = "contain";
+        }
+        if (probar(parte)) return;
+      }
     };
     // Registrar los valores de antes, para poder volver.
     cambios.estilo(filmina, "font-size", `${base}px`);
@@ -273,9 +284,12 @@ window.Lectura = (() => {
     if (escala <= 1 && !probar(1)) {
       filmina.classList.add("lectura-compacta");
       if (!probar(1)) {
-        filmina.classList.remove("lectura-compacta");
-        probar(1.1);
-        filmina.classList.add("lectura-desplaza");
+        if (IMPRIMIR) achicar();
+        else {
+          filmina.classList.remove("lectura-compacta");
+          probar(1.1);
+          filmina.classList.add("lectura-desplaza");
+        }
       }
     }
     imagenes.forEach((imagen, i) => (imagen.style.height = alturas[i]));
@@ -862,15 +876,27 @@ window.Lectura = (() => {
   // Para imprimir, el tamaño tiene que estar decidido antes de armar las páginas.
   async function antes() {
     if (!IMPRIMIR || !(estado.dislexia || estado.daltonismo)) return;
-    await Promise.all([estiloListo, document.fonts?.ready]);
+    if (estado.daltonismo) cambiarImagenes(true);
+    const imagenes = [...deck.querySelectorAll("img[data-src]")].map((imagen) => {
+      imagen.src = imagen.dataset.src;
+      imagen.removeAttribute("data-src");
+      return imagen.decode().catch(() => {}); // si falta una, seguir igual
+    });
+    await Promise.all([estiloListo, document.fonts?.ready, ...imagenes]);
     const caja = deck.querySelector(".slides");
-    caja.style.width = `${ANCHO}px`;
-    caja.style.height = `${ALTO}px`;
-    for (const filmina of filminas()) filmina.style.display = "block";
+    caja.style.setProperty("width", `${ANCHO}px`, "important");
+    caja.style.setProperty("height", `${ALTO}px`, "important");
+    caja.style.setProperty("position", "relative", "important");
+    raiz.classList.add("reveal-print", "print-pdf");
+    // Los diagramas todavía son texto: se les guarda el lugar.
+    const diagramas = [...deck.querySelectorAll("pre.mermaid")];
+    for (const { style } of diagramas)
+      Object.assign(style, { height: `${ALTO * 0.4}px`, overflow: "hidden" });
     aplicar();
-    for (const filmina of filminas()) filmina.style.display = "";
-    caja.style.width = "";
-    caja.style.height = "";
+    for (const { style } of diagramas)
+      Object.assign(style, { height: "", overflow: "" });
+    raiz.classList.remove("reveal-print", "print-pdf");
+    caja.removeAttribute("style");
   }
 
   async function iniciar() {
