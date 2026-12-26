@@ -289,6 +289,13 @@ window.Lectura = (() => {
           filmina.classList.remove("lectura-compacta");
           probar(1.1);
           filmina.classList.add("lectura-desplaza");
+          // Hacia abajo se puede seguir, hacia el costado no.
+          for (const fila of filmina.querySelectorAll("div"))
+            if (
+              fila.scrollWidth > fila.clientWidth + 2 &&
+              getComputedStyle(fila).display === "flex"
+            )
+              cambios.estilo(fila, "flex-wrap", "wrap");
         }
       }
     }
@@ -732,10 +739,10 @@ window.Lectura = (() => {
     if (enPagina() && !seguirEnPagina) cerrarPagina(vista);
 
     raiz.classList.toggle("lectura-dislexia", estado.dislexia);
-    raiz.classList.toggle(
-      "lectura-opendyslexic",
-      estado.dislexia && estado.opendyslexic,
-    );
+    raiz.classList.toggle("lectura-opendyslexic", pideOpenDyslexic());
+    // Si se acaba de elegir, puede faltar que llegue: medir de nuevo cuando esté.
+    if (pideOpenDyslexic() && !document.fonts.check("20px OpenDyslexic"))
+      pedirOpenDyslexic().then((letras) => letras?.flat().length && repasar());
     raiz.classList.toggle("lectura-daltonismo", estado.daltonismo);
     if (estado.daltonismo !== cambiadas) cambiarImagenes(estado.daltonismo);
     if (estado.dislexia) {
@@ -873,6 +880,18 @@ window.Lectura = (() => {
   });
   document.head.append(estilo);
 
+  // El tamaño se decide midiendo: la tipografía tiene que haber llegado antes.
+  const pideOpenDyslexic = () => estado.dislexia && estado.opendyslexic;
+  const pedirOpenDyslexic = () =>
+    Promise.all(
+      [400, 700].map((peso) => document.fonts.load(`${peso} 20px OpenDyslexic`)),
+    ).catch(() => {}); // sin conexión queda la otra letra
+  async function letrasListas() {
+    await estiloListo;
+    if (pideOpenDyslexic()) await pedirOpenDyslexic();
+    await document.fonts?.ready;
+  }
+
   // Para imprimir, el tamaño tiene que estar decidido antes de armar las páginas.
   async function antes() {
     if (!IMPRIMIR || !(estado.dislexia || estado.daltonismo)) return;
@@ -882,7 +901,7 @@ window.Lectura = (() => {
       imagen.removeAttribute("data-src");
       return imagen.decode().catch(() => {}); // si falta una, seguir igual
     });
-    await Promise.all([estiloListo, document.fonts?.ready, ...imagenes]);
+    await Promise.all([letrasListas(), ...imagenes]);
     const caja = deck.querySelector(".slides");
     caja.style.setProperty("width", `${ANCHO}px`, "important");
     caja.style.setProperty("height", `${ALTO}px`, "important");
@@ -968,7 +987,7 @@ window.Lectura = (() => {
       repasar();
       return;
     }
-    await Promise.all([estiloListo, document.fonts?.ready]);
+    await letrasListas();
     aplicar();
   }
 
@@ -979,6 +998,7 @@ window.Lectura = (() => {
 
   // Marca las clases antes de dibujar, así la clase no aparece un instante sin ellas.
   raiz.classList.toggle("lectura-dislexia", estado.dislexia);
+  raiz.classList.toggle("lectura-opendyslexic", pideOpenDyslexic());
   raiz.classList.toggle("lectura-daltonismo", estado.daltonismo);
 
   return {

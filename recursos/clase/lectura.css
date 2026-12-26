@@ -169,11 +169,11 @@ html.reveal-print .lectura-sigue {
   --lectura-palabras: 0.14em;
   --lectura-fondo: #fbf3e2;
 }
-/* OpenDyslexic ya viene con las letras separadas. */
+/* OpenDyslexic ya viene con las letras y las palabras separadas. */
 .lectura-dislexia.lectura-opendyslexic {
   --lectura-letra: "OpenDyslexic", Arial, sans-serif;
   --lectura-letras: 0;
-  --lectura-palabras: 0.08em;
+  --lectura-palabras: 0;
 }
 
 .lectura-dislexia .reveal .slides,
