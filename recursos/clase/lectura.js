@@ -8,8 +8,8 @@
 // En una clase nueva no hay que hacer nada, salvo con lo que depende del color:
 //   <img src="img/grafico.png" data-daltonismo="img/grafico-daltonismo.png">
 //       con la opción encendida se muestra la segunda imagen
-//   <p class="solo-daltonismo" hidden>Las tildes azules indican que se leyó.</p>
-//       texto que aparece sólo con la opción encendida
+//   <span class="solo-daltonismo" hidden>Las tildes son azules.</span>
+//       texto que aparece sólo con la opción encendida, dentro de un párrafo que ya existe
 
 window.Lectura = (() => {
   const raiz = document.documentElement;
@@ -17,6 +17,7 @@ window.Lectura = (() => {
   const OPCIONES = ["dislexia", "opendyslexic", "daltonismo"];
   const GUARDADO = "clase-lectura";
   const IMPRIMIR = /print-pdf|view=print/i.test(location.search);
+  const EN_VISTA_DEL_ORADOR = /[?&]receiver\b/.test(location.search);
   const ANCHO = Number(deck.dataset.ancho ?? 1280);
   const ALTO = Number(deck.dataset.alto ?? 720);
 
@@ -38,8 +39,9 @@ window.Lectura = (() => {
   function guardar() {
     try {
       localStorage.setItem(GUARDADO, JSON.stringify(estado));
+      return true;
     } catch {
-      // Ver leerGuardado.
+      return false;
     }
   }
 
@@ -73,8 +75,11 @@ window.Lectura = (() => {
       estilo(nodo, propiedad, valor) {
         const antes = nodo.style.getPropertyValue(propiedad);
         const importancia = nodo.style.getPropertyPriority(propiedad);
+        const todo = nodo.getAttribute("style");
         cambios.push(() => {
-          nodo.style.setProperty(propiedad, antes, importancia);
+          // Un estilo con var() no se puede leer de a partes: se repone entero.
+          if (todo?.includes("var(")) nodo.setAttribute("style", todo);
+          else nodo.style.setProperty(propiedad, antes, importancia);
           if (!nodo.getAttribute("style")) nodo.removeAttribute("style");
         });
         nodo.style.setProperty(propiedad, valor, "important");
@@ -128,6 +133,7 @@ window.Lectura = (() => {
   const esPagina = () =>
     estado.dislexia &&
     !IMPRIMIR &&
+    !EN_VISTA_DEL_ORADOR &&
     Math.min(innerWidth / 1280, innerHeight / 720) < 0.65;
 
   const luminosidad = ([r, g, b]) => {
@@ -214,9 +220,11 @@ window.Lectura = (() => {
     );
 
   // Los fragmentos cambian de a poco: para medir, el cambio tiene que ser inmediato.
-  function sinTransiciones(medir) {
+  function sinTransiciones(hacer) {
+    if (raiz.classList.contains("lectura-midiendo")) return hacer();
     raiz.classList.add("lectura-midiendo");
-    medir();
+    hacer();
+    deck.getBoundingClientRect(); // que los cambios queden hechos antes de seguir
     raiz.classList.remove("lectura-midiendo");
   }
 
@@ -305,13 +313,14 @@ window.Lectura = (() => {
   const VISTA = document.querySelector('meta[name="viewport"]');
   const CONFIGURACION = {};
 
+  const enPagina = () => raiz.classList.contains("lectura-pagina");
+
   function abrirPagina() {
-    const actual = Reveal.getCurrentSlide();
     const { scrollActivationWidth, keyboard, touch, viewDistance } =
       Reveal.getConfig();
     const { mobileViewDistance } = Reveal.getConfig();
     Object.assign(CONFIGURACION, {
-      scrollActivationWidth,
+      scrollActivationWidth: scrollActivationWidth ?? ANCHO_DE_LA_TIRA,
       keyboard,
       touch,
       viewDistance,
@@ -325,7 +334,9 @@ window.Lectura = (() => {
       viewDistance: Infinity,
       mobileViewDistance: Infinity,
     });
-    if (Reveal.isScrollView()) Reveal.toggleScrollView(false);
+  }
+
+  function prepararPagina() {
     general.atributo(VISTA, "content", "width=device-width, initial-scale=1.0");
     let numero = 0;
     filminas().forEach((filmina) => {
@@ -340,8 +351,16 @@ window.Lectura = (() => {
     });
     for (const tabla of deck.querySelectorAll(".slides table")) apilar(tabla);
     mostrarOcultas();
-    actual?.scrollIntoView();
   }
+
+  // En el celular reveal.js muestra la clase como una tira de filminas, y al salir de esa
+  // vista las escribe de nuevo. Para no perder nada, la clase se vuelve a cargar.
+  const ANCHO_DE_LA_TIRA = 435;
+  let primera;
+  const hayQueRecargar = (opcion) =>
+    !primera.isConnected ||
+    (opcion === "dislexia" &&
+      (Reveal.isScrollView() || innerWidth <= ANCHO_DE_LA_TIRA));
 
   const leerFondo = (color) => {
     const muestra = document.createElement("i");
@@ -362,16 +381,21 @@ window.Lectura = (() => {
 
   // Tablas de tres columnas o más: una fila debajo de la otra.
   function apilar(tabla) {
-    const titulos = [...tabla.querySelectorAll("thead th")].map((celda) =>
+    let filas = [...tabla.querySelectorAll("tbody tr")];
+    let encabezado = tabla.querySelector("thead tr");
+    if (!encabezado && [...filas[0].children].every((c) => c.matches("th"))) {
+      encabezado = filas.shift();
+      general.clase(encabezado, "lectura-encabezado");
+    }
+    const titulos = [...(encabezado?.children ?? [])].map((celda) =>
       celda.textContent.trim(),
     );
-    const filas = [...tabla.querySelectorAll("tbody tr")];
     const pareja =
       titulos.length > 1 &&
       !tabla.querySelector("[colspan], [rowspan]") &&
       filas.every((fila) => fila.children.length === titulos.length);
     if (!pareja) {
-      general.clase(tabla.parentElement, "lectura-tabla");
+      general.clase(tabla, "lectura-tabla");
       return;
     }
     general.clase(tabla, "lectura-filas");
@@ -390,8 +414,7 @@ window.Lectura = (() => {
         filmina.dataset.visibility !== "hidden",
     );
 
-  function cerrarPagina() {
-    const actual = filminaALaVista();
+  function cerrarPagina(actual) {
     raiz.classList.remove("lectura-pagina");
     Reveal.configure(CONFIGURACION);
     scrollTo(0, 0);
@@ -412,7 +435,7 @@ window.Lectura = (() => {
   sigue.hidden = true;
 
   const actualDesplaza = () => {
-    if (!iniciada || raiz.classList.contains("lectura-pagina")) return null;
+    if (!iniciada || enPagina()) return null;
     const filmina = Reveal.getCurrentSlide();
     return filmina?.classList.contains("lectura-desplaza") ? filmina : null;
   };
@@ -625,7 +648,9 @@ window.Lectura = (() => {
   // Reveal pasa las imágenes de data-src a src y al revés, según qué filmina se ve.
   // Por eso se cambia el que esté puesto, y lo mismo para volver a la original.
   const originales = new Map();
+  let cambiadas = false;
   function cambiarImagenes(prendida) {
+    cambiadas = prendida;
     for (const imagen of deck.querySelectorAll("img[data-daltonismo]")) {
       if (!originales.has(imagen))
         originales.set(imagen, imagen.getAttribute("src") ?? imagen.dataset.src);
@@ -646,33 +671,34 @@ window.Lectura = (() => {
 
   // ── Encender y apagar ──
 
-  function apagarTodo() {
-    colores.deshacer();
-    if (raiz.classList.contains("lectura-pagina")) {
-      const vista = filminaALaVista();
-      general.deshacer();
-      soltarFilminas();
-      cerrarPagina(vista);
-    } else {
-      general.deshacer();
-      soltarFilminas();
-    }
-  }
+  const aplicar = () => sinTransiciones(cambiarModo);
 
-  function aplicar() {
-    apagarTodo();
+  function cambiarModo() {
+    // La filmina que se está leyendo, para volver a ella si cambia el modo.
+    const vista = enPagina() ? filminaALaVista() : null;
+    const seguirEnPagina = enPagina() && esPagina();
+
+    colores.deshacer();
+    general.deshacer();
+    soltarFilminas();
+    if (enPagina() && !seguirEnPagina) cerrarPagina(vista);
+
     raiz.classList.toggle("lectura-dislexia", estado.dislexia);
     raiz.classList.toggle(
       "lectura-opendyslexic",
       estado.dislexia && estado.opendyslexic,
     );
     raiz.classList.toggle("lectura-daltonismo", estado.daltonismo);
-    if (estado.daltonismo || originales.size) cambiarImagenes(estado.daltonismo);
+    if (estado.daltonismo !== cambiadas) cambiarImagenes(estado.daltonismo);
     if (estado.dislexia) {
       prepararTexto();
       pintarCrema();
-      if (iniciada && esPagina()) abrirPagina();
-      else ajustarTodas();
+      if (iniciada && esPagina()) {
+        const actual = Reveal.getCurrentSlide();
+        if (!seguirEnPagina) abrirPagina();
+        prepararPagina();
+        if (!seguirEnPagina) actual?.scrollIntoView();
+      } else ajustarTodas();
     } else if (iniciada && !IMPRIMIR) Reveal.layout();
     if (estado.daltonismo) encenderColores();
     if (iniciada) avisarDesplazamiento();
@@ -748,11 +774,12 @@ window.Lectura = (() => {
 
   panel.addEventListener("change", ({ target }) => {
     estado[target.name] = target.checked;
-    guardar();
-    // Si las opciones venían en la dirección, que no vuelvan al recargar.
-    if (OPCIONES.some((o) => new URL(location.href).searchParams.has(o)))
+    // Si las opciones venían en la dirección, o no se pueden guardar, van ahí.
+    const enDireccion = new URL(location.href).searchParams;
+    if (!guardar() || OPCIONES.some((opcion) => enDireccion.has(opcion)))
       history.replaceState(history.state, "", enlace());
-    aplicar();
+    if (hayQueRecargar(target.name)) location.reload();
+    else aplicar();
   });
   panel.addEventListener("click", async ({ target }) => {
     if (target.closest(".lectura-cerrar")) {
@@ -813,6 +840,7 @@ window.Lectura = (() => {
 
   async function iniciar() {
     iniciada = true;
+    primera = filminas()[0];
     (deck.querySelector(".slide-chalkboard-buttons") ?? deck).append(boton);
     deck.append(sigue);
     document.body.append(panel);
@@ -834,7 +862,7 @@ window.Lectura = (() => {
       if (actualDesplaza()) fragment.scrollIntoView({ block: "nearest" });
     });
     Reveal.on("slidechanged", ({ currentSlide }) => {
-      if (raiz.classList.contains("lectura-pagina")) {
+      if (enPagina()) {
         mostrarOcultas();
         currentSlide.scrollIntoView();
       } else avisarDesplazamiento();
@@ -845,13 +873,17 @@ window.Lectura = (() => {
     addEventListener("resize", () => {
       if (esPagina() === pagina) return;
       pagina = esPagina();
-      if (estado.dislexia) aplicar();
+      if (pagina && Reveal.isScrollView()) location.reload();
+      else if (estado.dislexia) aplicar();
     });
     // La vista del orador y otras pestañas siguen el cambio.
     addEventListener("storage", ({ key }) => {
       if (key !== GUARDADO) return;
+      const { dislexia } = estado;
       leerGuardado();
-      aplicar();
+      if (estado.dislexia !== dislexia && hayQueRecargar("dislexia"))
+        location.reload();
+      else aplicar();
     });
     // Una imagen que carga cambia el lugar que queda en su filmina.
     deck.addEventListener(
@@ -859,8 +891,9 @@ window.Lectura = (() => {
       ({ target }) => {
         const filmina = target.closest?.(".slides section");
         if (!filmina || target.tagName !== "IMG") return;
-        if (!estado.dislexia || esPagina() || IMPRIMIR) return;
-        sinTransiciones(() => ajustar(filmina));
+        if (esPagina() || IMPRIMIR) return;
+        if (estado.dislexia) sinTransiciones(() => ajustar(filmina));
+        else if (!originales.has(target)) return;
         Reveal.layout();
         avisarDesplazamiento();
       },
@@ -889,6 +922,8 @@ window.Lectura = (() => {
 
   return {
     antes,
+    // Lo que cambia al arrancar reveal.js.
+    configuracion: () => (esPagina() ? { scrollActivationWidth: null } : {}),
     iniciar,
     repasar,
     set galeria(nueva) {

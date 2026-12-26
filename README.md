@@ -34,7 +34,7 @@ Una clase nueva ya las tiene. La letra, los espacios y los contrastes se ajustan
 
 - **Un gráfico o una imagen:** guardá una segunda versión con nombres, formas o trazos distintos y ponela en `data-daltonismo`:
   `<img data-src="img/graficos/13-grafico.png" data-daltonismo="img/graficos/13-grafico-daltonismo.png">`
-- **Una aclaración:** `<p class="solo-daltonismo" hidden>Las tildes son azules.</p>` aparece solo con esa opción.
+- **Una aclaración:** `<span class="solo-daltonismo" hidden>Las tildes son azules.</span>`, dentro de un párrafo, aparece solo con esa opción.
 
 ## Verlo antes de publicar
 

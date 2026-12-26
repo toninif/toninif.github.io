@@ -119,6 +119,7 @@
       transition: "fade",
       backgroundTransition: "none",
       navigationMode: "linear",
+      ...Lectura.configuracion(),
 
       controls: false,
       controlsAuto: true,

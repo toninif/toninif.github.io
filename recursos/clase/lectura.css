@@ -314,6 +314,7 @@ html.lectura-pagina body {
   width: auto;
   height: auto;
   overflow: visible;
+  overflow-x: clip;
   touch-action: auto;
   font-size: 18px !important;
 }
@@ -412,12 +413,23 @@ html.lectura-pagina body {
 .lectura-pagina .reveal .slides :is(.portada-container)::before {
   display: none;
 }
-.lectura-pagina .reveal .slides :is(.portada-titulo, .contenido-titulo, .caja-cita) {
-  max-width: none;
+.lectura-pagina .reveal .slides :is(.portada-titulo, .contenido-titulo, .caja-cita, .transicion-inner, .section-title) {
+  box-sizing: border-box;
+  max-width: 100%;
   width: auto;
 }
-.lectura-pagina .reveal .slides :is(h1, h2) {
+.lectura-pagina .reveal .slides :is(p, li, blockquote):not(:has(img, svg)) {
+  text-align: left !important;
+}
+.lectura-pagina .reveal .slides :is(h1, h2, .section-title, .section-title p) {
   font-size: 1.45em !important;
+  overflow-wrap: anywhere;
+}
+.lectura-pagina .reveal .slides .section-title p {
+  font-size: 1em !important;
+}
+.lectura-opendyslexic.lectura-pagina .reveal .slides :is(h1, h2, .section-title) {
+  font-size: 1.25em !important;
 }
 .lectura-pagina .reveal .slides :is(h2, h1):empty {
   display: none;
@@ -459,7 +471,7 @@ html.lectura-pagina body {
   max-width: none;
   max-height: none;
 }
-.lectura-pagina .reveal .slides :is(pre, .diagrama, .MathJax_Display, .lectura-tabla) {
+.lectura-pagina .reveal .slides :is(pre, .diagrama, .MathJax_Display, table.lectura-tabla) {
   max-width: 100%;
   overflow-x: auto;
 }
@@ -472,7 +484,10 @@ html.lectura-pagina body {
   display: block;
   width: auto !important;
 }
-.lectura-pagina .reveal .slides table.lectura-filas thead {
+.lectura-pagina .reveal .slides table.lectura-tabla {
+  display: block;
+}
+.lectura-pagina .reveal .slides table.lectura-filas :is(thead, .lectura-encabezado) {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -508,4 +523,10 @@ html.lectura-pagina body {
 }
 .lectura-daltonismo .reveal .slides :is(.lista-check, .lista-crisis, .lista-cross) li::before {
   color: inherit;
+}
+.reveal .slides .solo-daltonismo {
+  display: block;
+}
+.reveal .slides .solo-daltonismo[hidden] {
+  display: none !important;
 }
