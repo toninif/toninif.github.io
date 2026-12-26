@@ -1024,3 +1024,13 @@ blockquote {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ── Al imprimir ── */
+@media print {
+  :root {
+    font-size: 11pt;
+  }
+  sitio-menu {
+    position: static;
+  }
+}
