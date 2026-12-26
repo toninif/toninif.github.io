@@ -8,6 +8,8 @@
 //   <div class="callout callout-important">      recuadro con ícono (también note, tip, warning y caution)
 //   <pre class="mermaid">                        diagrama escrito como texto (mermaid.js.org)
 //   \( fórmula \)  y  \[ fórmula \]              fórmulas en LaTeX
+//
+// Las opciones para dislexia y daltonismo (el botón "Aa") están en lectura.js.
 
 (() => {
   const CARPETA = new URL("reveal/", document.currentScript.src).href;
@@ -75,6 +77,7 @@
 
   Promise.all(
     [
+      "../lectura.js",
       "reveal.js",
       "pdfexport.js",
       "menu.js",
@@ -107,6 +110,7 @@
         `<li class="slide-tool-item${i ? "" : " active"}" data-item="${i}"><a href="#" onclick="RevealMenuToolHandlers.${accion}(event)"><kbd>${tecla}</kbd> ${texto}</a></li>`,
     );
 
+    await Lectura.antes();
     await Reveal.initialize({
       width: Number(deck.dataset.ancho ?? 1280),
       height: Number(deck.dataset.alto ?? 720),
@@ -170,6 +174,7 @@
       ],
     });
 
+    Lectura.iniciar();
     if (ampliables.length) activarAmpliables();
     if (diagramas.length) dibujarDiagramas();
   }
@@ -182,7 +187,7 @@
     estilo.href = CARPETA + "glightbox.min.css";
     document.head.append(estilo);
     await cargar("glightbox.min.js");
-    GLightbox({
+    Lectura.galeria = GLightbox({
       selector: ".lightbox",
       openEffect: "zoom",
       closeEffect: "zoom",
@@ -212,6 +217,7 @@
       diagrama.replaceWith(marco);
     }
     Reveal.layout();
+    Lectura.repasar();
   }
 
   // Colores y tipografía de los diagramas: usan las variables --mermaid-* de base.css.

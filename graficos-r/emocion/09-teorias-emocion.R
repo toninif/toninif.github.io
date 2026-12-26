@@ -127,3 +127,40 @@ grafico <- ggplot() +
 
 ggsave("presentaciones/emocion/img/graficos/09-mera-exposicion.png", grafico,
        width = 10, height = 5, dpi = 192, device = png, bg = "white")
+
+# Segunda versión, para la opción de daltonismo de la clase (data-daltonismo)
+# Las tres curvas casi se tocan: va una al lado de la otra, cada una con su nombre.
+grafico_daltonismo <- ggplot(resumen, aes(x = frecuencia, y = media)) +
+  geom_point(
+    data = datos,
+    aes(y = evaluacion),
+    color = "#3d3229",
+    alpha = .13,
+    size = 1.4,
+    position = position_jitter(width = .25, height = 0)
+  ) +
+  geom_errorbar(aes(ymin = li, ymax = ls), width = .9, linewidth = .7, color = "#1f1f1f") +
+  geom_line(linewidth = 1.1, color = "#1f1f1f") +
+  geom_point(size = 3, color = "#1f1f1f") +
+  facet_wrap(~estimulo) +
+  scale_x_continuous(breaks = c(0, 5, 10, 25)) +
+  scale_y_continuous(
+    limits = c(1, 6),
+    breaks = 1:6
+  ) +
+  labs(
+    x = "Frecuencia de exposición",
+    y = "Preferencia"
+  ) +
+  theme_classic(base_size = 13) +
+  theme(
+    strip.background = element_blank(),
+    strip.text = element_text(size = 13, face = "bold"),
+    panel.grid.major.y = element_line(color = "#d9d9d9", linewidth = .3),
+    panel.spacing = unit(0.7, "cm"),
+    axis.title = element_text(size = 12),
+    axis.text = element_text(size = 11, color = "#1f1f1f")
+  )
+
+ggsave("presentaciones/emocion/img/graficos/09-mera-exposicion-daltonismo.png",
+       grafico_daltonismo, width = 10, height = 5, dpi = 192, device = png, bg = "white")

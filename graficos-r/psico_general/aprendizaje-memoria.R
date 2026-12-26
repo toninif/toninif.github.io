@@ -86,3 +86,22 @@ grafico <- ggplot(datos_tolman, aes(x = dia, y = tiempo, color = grupo,
 
 ggsave("presentaciones/psico_general/img/graficos/06-tolman.png", grafico,
        width = 9, height = 5, dpi = 192, device = png, bg = "white")
+
+# Segunda versión, para la opción de daltonismo de la clase (data-daltonismo)
+# Los mismos trazos, más oscuros y con el nombre al lado de cada línea.
+nombres <- data.frame(
+  dia = c(5.2, 3.2, 12.6),
+  tiempo = c(5.2, 23.6, 13.6),
+  grupo = c("G1 · Siempre reforzada", "G2 · Nunca reforzada", "G3 · Reforzada desde día 11"),
+  hjust = c(1, 0, 0)
+)
+
+grafico_daltonismo <- grafico +
+  geom_label(data = nombres, aes(label = grupo, hjust = hjust), size = 4, fontface = "bold",
+             color = "#1f1f1f", label.size = 0, fill = "white", show.legend = FALSE) +
+  scale_color_manual(values = c("G1 · Siempre reforzada"        = "#12291d",
+                                "G2 · Nunca reforzada"          = "#5f6863",
+                                "G3 · Reforzada desde día 11"   = "#0b5fa5"))
+
+ggsave("presentaciones/psico_general/img/graficos/06-tolman-daltonismo.png",
+       grafico_daltonismo, width = 9, height = 5, dpi = 192, device = png, bg = "white")

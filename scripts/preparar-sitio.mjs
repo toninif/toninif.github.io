@@ -53,6 +53,7 @@ const aTexto = (html) =>
   html
     .replace(/<!--.*?-->/gs, "")
     .replace(/<(script|style|svg|aside)\b.*?<\/\1>/gs, "")
+    .replace(/<(\w+) class="solo-daltonismo".*?<\/\1>/gs, "")
     .replace(/<\/?(a|b|code|em|i|mark|span|strong|sub|sup|u)\b[^>]*>/g, "")
     .replace(/<[^>]*>/g, " ")
     .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(n))

@@ -48,3 +48,30 @@ grafico <- ggplot(curva, aes(x, y)) +
 
 ggsave("presentaciones/emocion/img/graficos/12-adaptacion-general.png", grafico,
        width = 10.5, height = 4.6, dpi = 192, device = png, bg = "white")
+
+# Segunda versión, para la opción de daltonismo de la clase (data-daltonismo)
+# El mismo gráfico, con las líneas y los textos grises más oscuros.
+grafico_daltonismo <- ggplot(curva, aes(x, y)) +
+  annotate("rect", xmin = 7.2, xmax = 10, ymin = -Inf, ymax = Inf,
+           fill = marron, alpha = 0.09) +
+  geom_hline(yintercept = 1.0, linetype = "dashed", color = "#5f564a", linewidth = 0.8) +
+  geom_vline(xintercept = c(3.4, 7.2), color = "#7a6d5a", linewidth = 0.8) +
+  geom_vline(xintercept = 1.2, linetype = "dotted", color = "#5f564a", linewidth = 0.8) +
+  geom_line(color = marron, linewidth = 1.9, lineend = "round") +
+  annotate("text", x = c(1.7, 5.3, 8.6), y = 2.32,
+           label = c("ALARMA", "RESISTENCIA", "AGOTAMIENTO"),
+           fontface = "bold", color = marron, size = 4.4) +
+  annotate("text", x = 0.95, y = 0.28, label = "choque",
+           color = marron, size = 4, hjust = 1) +
+  annotate("text", x = 1.4, y = 0.28, label = "contra-choque",
+           color = marron, size = 4, hjust = 0) +
+  scale_y_continuous(breaks = c(0.45, 1.0, 1.85),
+                     labels = c("Baja", "Normal", "Alta"),
+                     limits = c(0.15, 2.45)) +
+  scale_x_continuous(breaks = NULL, limits = c(-0.1, 10.1),
+                     expand = expansion(mult = c(0.01, 0.01))) +
+  labs(x = "Tiempo  →", y = "Resistencia al estrés") +
+  grafico$theme
+
+ggsave("presentaciones/emocion/img/graficos/12-adaptacion-general-daltonismo.png",
+       grafico_daltonismo, width = 10.5, height = 4.6, dpi = 192, device = png, bg = "white")

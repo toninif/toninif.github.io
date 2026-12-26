@@ -47,6 +47,33 @@ grafico <- ggplot(datos, aes(x = hora, y = puntuacion,
 ggsave("presentaciones/emocion/img/graficos/07-afecto-por-hora.png", grafico,
        width = 9, height = 4.2, dpi = 192, device = png, bg = "white")
 
+# Segunda versión, para la opción de daltonismo de la clase (data-daltonismo)
+grafico_daltonismo <- ggplot(datos, aes(x = hora, y = puntuacion, color = afecto,
+                  shape = afecto, linetype = estudio, group = interaction(afecto, estudio))) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 3) +
+  annotate("text", x = 4.5, y = 28.8, label = "Afecto positivo", size = 4.6, fontface = "bold") +
+  annotate("text", x = 4.5, y = 17.6, label = "Afecto negativo", size = 4.6, fontface = "bold") +
+  scale_color_manual(values = c("Afecto positivo" = "#a8661a",
+                                "Afecto negativo" = "#3d3229")) +
+  scale_shape_manual(values = c("Afecto positivo" = 16, "Afecto negativo" = 17)) +
+  scale_y_continuous(limits = c(14, 30), breaks = seq(14, 30, 2)) +
+  labs(x = NULL, y = "Puntuación PANAS",
+       color = NULL, shape = NULL, linetype = NULL) +
+  theme_minimal(base_family = "sans", base_size = 13) +
+  theme(
+    legend.position = "right",
+    legend.box = "vertical",
+    legend.key.width = unit(1.3, "cm"),
+    panel.grid.minor = element_blank(),
+    panel.grid.major.x = element_blank(),
+    axis.text = element_text(color = "#1f1f1f"),
+    axis.title.y = element_text(margin = margin(r = 10))
+  )
+
+ggsave("presentaciones/emocion/img/graficos/07-afecto-por-hora-daltonismo.png",
+       grafico_daltonismo, width = 9, height = 4.2, dpi = 192, device = png, bg = "white")
+
 library(tidyr)
 
 datos <- tibble(
@@ -94,3 +121,35 @@ grafico <- ggplot(datos_long, aes(x = edad, y = puntaje, color = afecto, fill = 
 
 ggsave("presentaciones/emocion/img/graficos/07-afecto-por-edad.png", grafico,
        width = 9, height = 4.2, dpi = 192, device = png, bg = "white")
+
+# Segunda versión, para la opción de daltonismo de la clase (data-daltonismo)
+grafico_daltonismo <- ggplot(datos_long, aes(x = edad, y = puntaje, color = afecto,
+                             fill = afecto, shape = afecto, linetype = afecto)) +
+  geom_point(size = 2.5, stroke = 1) +
+  geom_smooth(method = "lm", se = TRUE, alpha = 0.15, linewidth = 1.2) +
+  annotate("text", x = 55.6, y = c(3.7, 1.75), hjust = 0, lineheight = 0.95,
+           label = c("Afecto\npositivo", "Afecto\nnegativo"), size = 4.4, fontface = "bold") +
+  scale_color_manual(values = c("Afecto positivo" = "#0b5fa5",
+                                "Afecto negativo" = "#a63f00")) +
+  scale_fill_manual(values = c("Afecto positivo" = "#0b5fa5",
+                               "Afecto negativo" = "#a63f00")) +
+  scale_shape_manual(values = c("Afecto positivo" = 16, "Afecto negativo" = 2)) +
+  scale_linetype_manual(values = c("Afecto positivo" = "solid", "Afecto negativo" = "42")) +
+  scale_x_continuous(limits = c(18, 61), breaks = seq(20, 50, 10)) +
+  labs(
+    title = "Afecto positivo y negativo por la tarde/noche",
+    x = "Edad",
+    y = "Puntaje promedio",
+    color = NULL, fill = NULL, shape = NULL, linetype = NULL
+  ) +
+  theme_minimal(base_size = 13) +
+  theme(
+    legend.position = "top",
+    legend.key.width = unit(1.4, "cm"),
+    panel.grid.minor = element_blank(),
+    axis.text = element_text(color = "#1f1f1f"),
+    plot.title = element_text(face = "bold")
+  )
+
+ggsave("presentaciones/emocion/img/graficos/07-afecto-por-edad-daltonismo.png",
+       grafico_daltonismo, width = 9, height = 4.2, dpi = 192, device = png, bg = "white")

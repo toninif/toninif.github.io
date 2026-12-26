@@ -11,6 +11,7 @@ Sitio personal en HTML, CSS y JavaScript. No hace falta instalar nada para edita
 | Una página | Su propio `.html`: `index.html`, `about.html`, `docencia/index.html` y así |
 | Una clase | `presentaciones/<curso>/<clase>.html` |
 | El diseño de las clases de un curso | El `.css` que está en la carpeta del curso |
+| Las opciones para dislexia y daltonismo de las clases | `recursos/clase/lectura.js` y `recursos/clase/lectura.css` |
 | Las herramientas interactivas | `herramientas/` |
 | La aplicación de evaluaciones | `evaluaciones/` |
 
@@ -22,6 +23,18 @@ El menú y el pie se escriben una sola vez. Cada página los muestra con `<sitio
 2. Cambiá el título y las filminas. Cada `<section>` es una filmina.
 3. Poné las imágenes en la carpeta `img` del curso.
 4. En el `index.html` de esa carpeta, copiá uno de los bloques `pub-item` y cambiale el enlace y el texto.
+
+## Dislexia y daltonismo en las clases
+
+Todas las clases traen el botón **Aa** abajo a la izquierda, que también se abre con la tecla A. Con las opciones apagadas la clase se ve como siempre. Quien enciende una la conserva en las demás clases.
+
+Para mandar una clase con la opción encendida, agregá al final del enlace `?dislexia`, `?daltonismo` o `?dislexia&daltonismo`.
+
+Una clase nueva ya las tiene. La letra, los espacios y los contrastes se ajustan solos. Lo único que hay que agregar a mano es lo que se distingue nada más que por el color:
+
+- **Un gráfico o una imagen:** guardá una segunda versión con nombres, formas o trazos distintos y ponela en `data-daltonismo`:
+  `<img data-src="img/graficos/13-grafico.png" data-daltonismo="img/graficos/13-grafico-daltonismo.png">`
+- **Una aclaración:** `<p class="solo-daltonismo" hidden>Las tildes son azules.</p>` aparece solo con esa opción.
 
 ## Verlo antes de publicar
 
@@ -36,6 +49,8 @@ Lo que no se publica (este archivo, la plantilla, los gráficos en R, las prueba
 ## Gráficos hechos en R
 
 Las clases muestran los gráficos como imágenes, en `img/graficos` de cada curso. El código está en `graficos-r/`, con un archivo por clase. Para rehacer uno, abrí `toninif-site.Rproj` en RStudio, cambiá el código y ejecutá el archivo completo. La imagen se reemplaza sola y después se sube como cualquier otro cambio.
+
+Los archivos que terminan en `-daltonismo.png` son las segundas versiones. Salen del mismo código, así que si cambiás los datos se rehacen las dos.
 
 ## La versión anterior en Quarto
 
