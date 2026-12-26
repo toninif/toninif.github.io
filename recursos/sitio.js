@@ -80,6 +80,7 @@ class SitioMenu extends HTMLElement {
 
 class SitioPie extends HTMLElement {
   connectedCallback() {
+    this.setAttribute("role", "contentinfo"); // así lo encuentran los lectores de pantalla
     this.innerHTML = `<p>${PIE}</p>`;
   }
 }
