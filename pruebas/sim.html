@@ -1,3 +1,0 @@
-<!DOCTYPE html><html lang="es"><meta charset="utf-8"><title>Sim</title><style>body{margin:8px;background:#777;display:flex;gap:10px}iframe{border:0;background:#fff;width:390px;height:960px}</style><body><script>
-(async()=>{let t='';for(const s of['correlaciones','cuantos','cargas','ajuste','general']){const f=document.createElement('iframe');f.src='../herramientas/simulador-factorial/index.html';document.body.append(f);await new Promise(k=>f.onload=k);const d=f.contentDocument;d.querySelector('#solapa-'+s).click();await new Promise(k=>setTimeout(k,500));t+=s+' '+d.documentElement.scrollWidth+'/'+d.documentElement.clientWidth+' ';d.querySelector('.solapas').scrollIntoView()}document.title=t})()
-</script></html>

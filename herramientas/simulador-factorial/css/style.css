@@ -113,6 +113,7 @@ svg text { font-family: 'Source Sans 3', Arial, sans-serif; font-size: 15px; fil
   .solapas button { flex: 1 1 auto; padding: 4px 9px; }
   .correlaciones { width: 720px; }
   .cargas { min-width: 660px; }
+  .sedimentacion { width: 620px; }
   .cargas .area { display: none; }
   tbody th { position: sticky; left: 0; z-index: 1; }
   .arbol { grid-template-columns: 50px 34px minmax(0, 1fr); }
