@@ -218,8 +218,7 @@
     }
     const { hay, media, pesos } = jerarquia;
     const k = L[0].length;
-    const alto = 60;
-    const lineas = L[0].map((_, j) => `<line x1="0" y1="${k * alto / 2}" x2="100" y2="${(j + 0.5) * alto}" vector-effect="non-scaling-stroke" ${
+    const lineas = L[0].map((_, j) => `<line x1="0" y1="50" x2="100" y2="${(j + 0.5) / k * 100}" vector-effect="non-scaling-stroke" ${
       hay ? `stroke="#2d6a4f" stroke-width="${Math.max(1, Math.abs(pesos[j]) * 10).toFixed(1)}"` : 'stroke="#8b968f" stroke-width="1" stroke-dasharray="3 6"'}/>`).join('');
     const ramas = L[0].map((_, j) => {
       const f = describir(L, j);
@@ -228,7 +227,7 @@
     mostrar(hay ? 'Aparece un factor general' : 'No aparece un factor general',
       hay ? `Los ${cuantos(k)} se relacionan entre sí: ${numero(media)} en promedio. Eso que comparten se resume en g. El número dice cuánto depende de g cada factor.`
         : `Hay áreas, pero casi no se relacionan entre sí: ${numero(media)} en promedio. No queda nada general para resumir.`,
-      `<div class="arbol"><div class="g ${hay ? '' : 'ausente'}">g</div><svg viewBox="0 0 100 ${k * alto}" height="${k * alto}" preserveAspectRatio="none" aria-hidden="true">${lineas}</svg><div class="ramas" style="grid-auto-rows:${alto}px">${ramas}</div></div>
+      `<div class="arbol"><div class="g ${hay ? '' : 'ausente'}">g</div><div class="lineas"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lineas}</svg></div><div class="ramas">${ramas}</div></div>
       ${hay ? `<p class="nota">${inestable ? 'Esta solución es inestable, tomala con cuidado. ' : ''}Que aparezca g no prueba qué es ni que sea la única explicación. Otros modelos pueden dar las mismas correlaciones.</p>` : ''}`);
   }
 
