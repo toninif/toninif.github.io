@@ -174,6 +174,7 @@ function dibujarGrafico() {
         {
           label: 'Tu curva',
           data: proporciones,
+          clip: false,
           borderColor: '#3d3229',
           backgroundColor: '#3d3229',
           borderWidth: 3,
