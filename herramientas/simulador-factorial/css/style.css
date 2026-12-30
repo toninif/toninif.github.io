@@ -85,7 +85,7 @@ tr.corte > * { border-top: 4px solid #fff; }
 /* ── Gráficos ── */
 svg text { font-family: 'Source Sans 3', Arial, sans-serif; font-size: 15px; fill: var(--texto); }
 .sedimentacion { display: block; width: 100%; max-width: 760px; height: auto; }
-.ajustes { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; max-width: 860px; }
+.ajustes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); gap: 20px; max-width: 860px; }
 .ajustes h3 { margin: 0; font-size: 17px; }
 .ajustes p { margin: 0 0 4px; }
 .ajustes svg { display: block; width: 100%; height: auto; }
