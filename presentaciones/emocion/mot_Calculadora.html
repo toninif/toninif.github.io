@@ -1,118 +1,230 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculadora de Atkinson</title>
-    <style>
-        body {
-            font-family: 'Arial', sans-serif;
-            background-color: #f4f4f4;
-            color: #333;
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-        }
-        .container {
-            background-color: #fff;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            max-width: 400px;
-            width: 100%;
-        }
-        h1 {
-            font-size: 24px;
-            margin-bottom: 20px;
-            text-align: center;
-            color: #4CAF50;
-        }
-        label {
-            display: block;
-            margin-bottom: 10px;
-            font-weight: bold;
-        }
-        input[type=number] {
-            width: calc(100% - 22px);
-            padding: 10px;
-            margin-bottom: 20px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            font-size: 16px;
-        }
-        input[type=button] {
-            background-color: #4CAF50;
-            color: #fff;
-            padding: 10px 15px;
-            border: none;
-            border-radius: 5px;
-            font-size: 16px;
-            cursor: pointer;
-            width: 100%;
-        }
-        input[type=button]:hover {
-            background-color: #45a049;
-        }
-        #resultado {
-            margin-top: 20px;
-            font-size: 18px;
-            text-align: center;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Atkinson</title>
+  <style>
+    :root {
+      --marron: #3d3229;
+      --marron-claro: #5a4a3a;
+      --dorado: #c9a96e;
+      --dorado-oscuro: #85591f;
+      --crema: #faf7f2;
+      --borde: #d9c9a8;
+      --rojo: #a03d33;
+      --verde: #3f6f35;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: #fff;
+      color: var(--marron);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 17px;
+      line-height: 1.4;
+    }
+    main { max-width: 980px; margin: 0 auto; }
+    h1 { margin: 0 0 12px; font-family: Georgia, serif; font-size: 25px; }
+    .columnas { display: grid; grid-template-columns: 1fr 1.1fr; gap: 24px; align-items: stretch; }
+    .campo { display: grid; grid-template-columns: 1fr 96px; gap: 2px 14px; align-items: center; margin-bottom: 11px; }
+    .campo label { font-weight: bold; }
+    .campo small { grid-column: 1; color: var(--marron-claro); font-size: 15px; }
+    .campo input, .campo output { grid-column: 2; grid-row: 1 / span 2; }
+    input, output {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 10px;
+      border: 2px solid var(--dorado-oscuro);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--marron);
+      font: inherit;
+      font-size: 19px;
+    }
+    output { display: flex; align-items: center; border-color: transparent; background: var(--crema); }
+    input[aria-invalid="true"] { border-color: var(--rojo); }
+    .error { grid-column: 1 / -1; margin: 2px 0 0; color: var(--rojo); font-size: 15px; font-weight: bold; }
+    .error:empty { display: none; }
+    button {
+      width: 100%;
+      min-height: 46px;
+      border: 0;
+      border-radius: 6px;
+      background: var(--marron);
+      color: #fff;
+      font: inherit;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover { background: var(--marron-claro); }
+    input:focus-visible, button:focus-visible { outline: 3px solid var(--dorado); outline-offset: 2px; }
+    .resultado {
+      padding: 18px 20px;
+      border-top: 4px solid var(--dorado);
+      border-radius: 6px;
+      background: var(--crema);
+    }
+    .resultado p { margin: 0 0 10px; }
+    .valor { font-family: Georgia, serif; font-size: 42px; font-weight: bold; line-height: 1.1; }
+    .lectura { font-size: 20px; font-weight: bold; }
+    .lectura.acercarse { color: var(--verde); }
+    .lectura.evitar { color: var(--rojo); }
+    .cuenta { font-size: 16px; }
+    .escala { margin: 16px 0 12px; }
+    .barra { position: relative; height: 14px; border-radius: 7px; background: #e9dfcd; }
+    .barra::before { content: ""; position: absolute; left: 50%; top: -5px; width: 2px; height: 24px; background: var(--marron); }
+    .marca {
+      position: absolute;
+      top: 50%;
+      width: 22px;
+      height: 22px;
+      margin: -11px 0 0 -11px;
+      border: 3px solid #fff;
+      border-radius: 50%;
+      background: var(--marron);
+      transition: left .25s ease;
+    }
+    .marca.acercarse { background: var(--verde); }
+    .marca.evitar { background: var(--rojo); }
+    .extremos { display: flex; justify-content: space-between; margin-top: 8px; font-size: 15px; }
+    @media (max-width: 640px) {
+      .columnas { grid-template-columns: 1fr; gap: 16px; }
+      h1 { font-size: 22px; }
+      .valor { font-size: 36px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .marca { transition: none; } }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Calculadora Atkinsoniana :p </h1>
-        <form>
-            <label for="me">Me:</label>
-            <input type="number" id="me" name="me" min="1" max="10" required>
+  <main>
+    <h1>Calculadora Atkinsoniana :p</h1>
+    <div class="columnas">
+      <form id="formulario" novalidate>
+        <div class="campo">
+          <label for="me">Me · Motivo de éxito</label>
+          <small id="ayuda-me">De 1 a 10</small>
+          <input type="number" id="me" min="1" max="10" step="any" inputmode="decimal" aria-describedby="ayuda-me error-me">
+          <p class="error" id="error-me"></p>
+        </div>
+        <div class="campo">
+          <label for="mef">Mef · Motivo de evitar el fracaso</label>
+          <small id="ayuda-mef">De 1 a 10</small>
+          <input type="number" id="mef" min="1" max="10" step="any" inputmode="decimal" aria-describedby="ayuda-mef error-mef">
+          <p class="error" id="error-mef"></p>
+        </div>
+        <div class="campo">
+          <label for="pe">Pe · Probabilidad de éxito</label>
+          <small id="ayuda-pe">De 0 (imposible) a 1 (seguro)</small>
+          <input type="number" id="pe" min="0" max="1" step="any" inputmode="decimal" aria-describedby="ayuda-pe error-pe">
+          <p class="error" id="error-pe"></p>
+        </div>
+        <div class="campo">
+          <label for="ie">Ie · Incentivo del éxito</label>
+          <small>Se calcula solo: 1 − Pe</small>
+          <output id="ie" for="pe">–</output>
+        </div>
+        <button type="submit">Calcular</button>
+      </form>
 
-            <label for="mef">Mef:</label>
-            <input type="number" id="mef" name="mef" min="1" max="10" required>
-
-            <label for="pe">Pe:</label>
-            <input type="number" id="pe" name="pe" min="0" max="1" step="0.01" required>
-
-            <label for="ie">Ie:</label>
-            <input type="number" id="ie" name="ie" readonly>
-
-            <input type="button" value="Calcular" onclick="calcularMotivacion()">
-        </form>
-
-        <div id="resultado">Veamos cuál es tu nivel de motivación!</div>
+      <section class="resultado" aria-live="polite">
+        <p id="titulo-resultado">Motivación resultante</p>
+        <p class="valor" id="valor">–</p>
+        <p class="lectura" id="lectura">Veamos cuál es tu nivel de motivación!</p>
+        <div class="escala" aria-hidden="true">
+          <div class="barra"><span class="marca" id="marca" hidden></span></div>
+          <div class="extremos"><span>Evitar</span><span>Acercarse</span></div>
+        </div>
+        <p id="explicacion"></p>
+        <p class="cuenta" id="cuenta">(Me − Mef) × (Pe × Ie)</p>
+      </section>
     </div>
+  </main>
 
-    <script>
-        function calcularMotivacion() {
-            const me = parseFloat(document.getElementById('me').value);
-            const mef = parseFloat(document.getElementById('mef').value);
-            const pe = parseFloat(document.getElementById('pe').value);
+  <script>
+    const $ = id => document.getElementById(id);
+    const MAXIMO = (10 - 1) * 0.25; // mayor resultado posible con estos rangos
 
-            // Validaciones
-            if (me < 1 || me > 10) {
-                alert("Me debe estar entre 1 y 10.");
-                return;
-            }
-            if (mef < 1 || mef > 10) {
-                alert("Mef debe estar entre 1 y 10.");
-                return;
-            }
-            if (pe < 0 || pe > 1) {
-                alert("Pe debe ser una probabilidad entre 0 y 1.");
-                return;
-            }
+    // Escribe los números como en las filminas, con coma decimal y signo menos.
+    const numero = (n, minimo = 0) => n.toLocaleString('es-AR', {
+      minimumFractionDigits: minimo, maximumFractionDigits: 2, useGrouping: false
+    }).replace(/^-0(,0+)?$/, '0$1').replace('-', '−');
 
-            const ie = 1 - pe;
+    const CAMPOS = {
+      me: { min: 1, max: 10, error: 'Me va de 1 a 10.' },
+      mef: { min: 1, max: 10, error: 'Mef va de 1 a 10.' },
+      pe: { min: 0, max: 1, error: 'Pe es una probabilidad, va de 0 a 1.' }
+    };
 
-            document.getElementById('ie').value = ie.toFixed(2);
+    function leer(id) {
+      const campo = $(id);
+      const { min, max, error } = CAMPOS[id];
+      const valor = campo.value.trim() === '' ? NaN : Number(campo.value);
+      const valido = Number.isFinite(valor) && valor >= min && valor <= max;
+      const falta = campo.value.trim() === '' && !campo.validity.badInput;
+      $('error-' + id).textContent = valido ? '' : (falta ? 'Falta completar este valor.' : error);
+      campo.setAttribute('aria-invalid', String(!valido));
+      return valido ? valor : null;
+    }
 
-            const motivacion = (me * mef) * (pe * ie);
+    function calcularMotivacion(me, mef, pe) {
+      return (me - mef) * (pe * (1 - pe));
+    }
 
-            document.getElementById('resultado').textContent = 'Motivación de Logro: ' + motivacion.toFixed(2);
-        }
-    </script>
+    function interpretar(me, mef, pe) {
+      if (pe === 0 || pe === 1) {
+        return ['', 'Ninguna tendencia', pe === 1
+          ? 'Con el éxito asegurado no hay incentivo.'
+          : 'Si el éxito es imposible, no hay expectativa.'];
+      }
+      if (me === mef) return ['', 'Las dos tendencias se anulan', 'Me y Mef valen lo mismo.'];
+      return me > mef
+        ? ['acercarse', 'Tiende a acercarse a la tarea', 'Pesa más el motivo de éxito que el de evitar el fracaso.']
+        : ['evitar', 'Tiende a evitar la tarea', 'Pesa más el motivo de evitar el fracaso que el de éxito.'];
+    }
+
+    function limpiarResultado(mensaje) {
+      $('valor').textContent = '–';
+      $('lectura').textContent = mensaje;
+      $('lectura').className = 'lectura';
+      $('explicacion').textContent = '';
+      $('cuenta').textContent = '(Me − Mef) × (Pe × Ie)';
+      $('marca').hidden = true;
+    }
+
+    function mostrarIncentivo() {
+      const pe = $('pe').value.trim() === '' ? NaN : Number($('pe').value);
+      $('ie').textContent = pe >= 0 && pe <= 1 ? numero(1 - pe, 2) : '–';
+    }
+
+    $('formulario').addEventListener('submit', evento => {
+      evento.preventDefault();
+      const [me, mef, pe] = ['me', 'mef', 'pe'].map(leer);
+      if (me === null || mef === null || pe === null) {
+        limpiarResultado('Revisá los valores marcados');
+        document.querySelector('[aria-invalid="true"]').focus();
+        return;
+      }
+      const motivacion = calcularMotivacion(me, mef, pe);
+      const [tendencia, lectura, explicacion] = interpretar(me, mef, pe);
+      $('valor').textContent = numero(motivacion, 2);
+      $('lectura').textContent = lectura;
+      $('lectura').className = 'lectura ' + tendencia;
+      $('explicacion').textContent = explicacion;
+      $('cuenta').textContent =
+        `(${numero(me)} − ${numero(mef)}) × (${numero(pe)} × ${numero(1 - pe)}) = ${numero(motivacion, 2)}`;
+      $('marca').hidden = false;
+      $('marca').className = 'marca ' + tendencia;
+      $('marca').style.left = 50 + (motivacion / MAXIMO) * 48 + '%';
+    });
+
+    // Al cambiar un valor, el resultado anterior deja de valer.
+    $('formulario').addEventListener('input', evento => {
+      mostrarIncentivo();
+      if (evento.target.getAttribute('aria-invalid') === 'true') leer(evento.target.id);
+      if ($('valor').textContent !== '–') limpiarResultado('Tocá Calcular para ver el resultado');
+    });
+  </script>
 </body>
 </html>

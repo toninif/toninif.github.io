@@ -208,11 +208,11 @@ flowchart TD
 
 ¿Cómo sabemos que estos son **los** factores y no otros?
 
-::: {.caja-verde style="margin-top:0.9em; font-size:0.9em"}
+::: {.caja-verde style="margin-top:0.3em; font-size:0.8em"}
 [**Probémoslo.** Simulación de análisis factorial para la medición de la inteligencia.]{style="color:#f5f0e8"}
 :::
 
-<iframe src="https://ftonin.shinyapps.io/simulacion_factorial/" width="100%" height="420px" style="border:none; border-radius:6px; margin-top:0.6em;"></iframe>
+<iframe src="../../herramientas/simulador-factorial/index.html" title="Simulador de análisis factorial" width="100%" height="500px" style="border:none; border-radius:6px; margin-top:0.2em;"></iframe>
 
 ------------------------------------------------------------------------
 

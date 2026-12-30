@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulador de análisis factorial</title>
+  <meta name="description" content="Simulación para clase: cómo el análisis factorial encuentra áreas de la inteligencia y cuándo aparece un factor general.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="pagina">
+    <aside class="controles" aria-label="Opciones de la simulación">
+      <h1>Simulador de análisis factorial</h1>
+
+      <fieldset>
+        <legend>1. ¿Cómo son las pruebas?</legend>
+        <label class="opcion"><input type="radio" name="escenario" value="general" checked><span>Comparten algo general</span></label>
+        <label class="opcion"><input type="radio" name="escenario" value="areas"><span>Áreas separadas</span></label>
+        <label class="opcion"><input type="radio" name="escenario" value="azar"><span>Sin ninguna relación</span></label>
+      </fieldset>
+
+      <div class="muestra">
+        <label for="personas">2. Personas</label>
+        <select id="personas">
+          <option>100</option>
+          <option>200</option>
+          <option selected>500</option>
+          <option>1000</option>
+        </select>
+        <button type="button" id="otra" class="secundario">Otra muestra</button>
+      </div>
+
+      <fieldset>
+        <legend>3. ¿Cuántos factores busco?</legend>
+        <div class="numeros" id="numeros"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>4. Método</legend>
+        <label class="opcion"><input type="radio" name="metodo" value="efa" checked><span>Factores comunes (EFA)</span></label>
+        <label class="opcion"><input type="radio" name="metodo" value="pca"><span>Componentes (PCA)</span></label>
+      </fieldset>
+
+      <p class="aclaracion">Datos inventados por la computadora. No son de un test real.</p>
+      <p class="aclaracion" id="aparte" hidden><a href="index.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></p>
+    </aside>
+
+    <main>
+      <div class="solapas" role="tablist" aria-label="Pasos del análisis">
+        <button type="button" role="tab" id="solapa-correlaciones" aria-controls="panel" aria-selected="true">Correlaciones</button>
+        <button type="button" role="tab" id="solapa-cuantos" aria-controls="panel" aria-selected="false" tabindex="-1">Cuántos factores</button>
+        <button type="button" role="tab" id="solapa-cargas" aria-controls="panel" aria-selected="false" tabindex="-1">Qué junta cada uno</button>
+        <button type="button" role="tab" id="solapa-ajuste" aria-controls="panel" aria-selected="false" tabindex="-1">Ajuste</button>
+        <button type="button" role="tab" id="solapa-general" aria-controls="panel" aria-selected="false" tabindex="-1">Factor general</button>
+      </div>
+      <section id="panel" role="tabpanel" tabindex="0" aria-labelledby="solapa-correlaciones">
+        <div aria-live="polite">
+          <h2 id="titular"></h2>
+          <p id="detalle"></p>
+        </div>
+        <div id="figura"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/calculo.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

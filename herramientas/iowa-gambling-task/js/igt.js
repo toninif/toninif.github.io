@@ -3,36 +3,22 @@
    ───────────────────────────────────────────────────────────── */
 
 // ─── Configuración de mazos ────────────────────────────────
-// Réplica del esquema de Bechara et al. (1994) en escala reducida.
-// Cada mazo es un array de 10 cartas que se recicla con shuffle.
-// Pago fijo en pesos + castigo variable (negativo) o 0.
+// Esquema de pagos de Bechara et al. (1994), en 30 cartas en vez de 100.
+// Cada mazo tiene 10 cartas: un pago fijo y un castigo (negativo) o 0.
+// Las 10 se mezclan al empezar y cada vez que se terminan, así ningún
+// mazo esconde siempre su castigo en el mismo lugar y el balance de
+// cada 10 cartas es exacto. La tabla del resultado se arma con estos datos.
 //
-// A: paga $100, castigos frecuentes y medianos  → −$250 c/10
-// B: paga $100, castigo raro pero muy grande    → −$250 c/10
-// C: paga $50,  castigos frecuentes pero chicos → +$250 c/10
-// D: paga $50,  castigo raro y mediano          → +$250 c/10
+// A: 5 castigos que suman 1250 → 10 × 100 − 1250 = −250
+// B: 1 castigo de 1250         → 10 × 100 − 1250 = −250
+// C: 5 castigos que suman 250  → 10 × 50  − 250  = +250
+// D: 1 castigo de 250          → 10 × 50  − 250  = +250
 
 const MAZOS = {
-  A: {
-    pago: 100,
-    castigos: [0, -150, 0, -200, -250, 0, -300, -150, -250, -100]
-    // suma castigos: -1400; pago x 10 = 1000; balance ≈ -400 (cercano a -250)
-  },
-  B: {
-    pago: 100,
-    castigos: [0, 0, 0, 0, 0, 0, 0, 0, 0, -1250]
-    // un solo castigo grande; balance: 1000 - 1250 = -250
-  },
-  C: {
-    pago: 50,
-    castigos: [0, -50, 0, -50, -50, 0, -25, -75, 0, -50]
-    // castigos chicos frecuentes; suma -300; balance: 500 - 300 = +200
-  },
-  D: {
-    pago: 50,
-    castigos: [0, 0, 0, 0, 0, 0, 0, 0, 0, -250]
-    // castigo raro mediano; balance: 500 - 250 = +250
-  }
+  A: { pago: 100, castigos: [0, 0, 0, 0, 0, -150, -200, -250, -300, -350] },
+  B: { pago: 100, castigos: [0, 0, 0, 0, 0, 0, 0, 0, 0, -1250] },
+  C: { pago: 50,  castigos: [0, 0, 0, 0, 0, -25, -50, -50, -50, -75] },
+  D: { pago: 50,  castigos: [0, 0, 0, 0, 0, 0, 0, 0, 0, -250] }
 };
 
 const TOTAL_CARTAS = 30;
@@ -43,8 +29,17 @@ const estado = {
   cartaActual: 0,
   dinero: DINERO_INICIAL,
   elecciones: [],          // array de letras: ['A','B','C',...]
-  indicesMazo: { A: 0, B: 0, C: 0, D: 0 }  // posición dentro de cada mazo
+  pilas: { A: [], B: [], C: [], D: [] }  // castigos que quedan por salir, ya mezclados
 };
+
+function mezclar(cartas) {
+  const pila = [...cartas];
+  for (let i = pila.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pila[i], pila[j]] = [pila[j], pila[i]];
+  }
+  return pila;
+}
 
 // ─── DOM refs ──────────────────────────────────────────────
 const $ = id => document.getElementById(id);
@@ -70,9 +65,8 @@ const fmt = n => {
 // ─── Lógica del juego ──────────────────────────────────────
 function elegirCarta(mazo) {
   const cfg = MAZOS[mazo];
-  const idx = estado.indicesMazo[mazo];
-  const castigo = cfg.castigos[idx % cfg.castigos.length];
-  estado.indicesMazo[mazo]++;
+  if (estado.pilas[mazo].length === 0) estado.pilas[mazo] = mezclar(cfg.castigos);
+  const castigo = estado.pilas[mazo].pop();
 
   const ganancia = cfg.pago + castigo;
   estado.dinero += ganancia;
@@ -84,7 +78,7 @@ function elegirCarta(mazo) {
 
 function actualizarHUD() {
   $('dinero').textContent = fmt(estado.dinero);
-  $('carta-num').textContent = `${estado.cartaActual + 1} / ${TOTAL_CARTAS}`;
+  $('carta-num').textContent = `${Math.min(estado.cartaActual + 1, TOTAL_CARTAS)} / ${TOTAL_CARTAS}`;
 }
 
 function mostrarModal(mazo, resultado) {
@@ -159,15 +153,20 @@ function calcularProporcionBuenosPorBloque() {
   });
 }
 
+let grafico = null;
+
 function dibujarGrafico() {
+  // Sin esto, la segunda partida seguía mostrando la curva de la primera.
+  if (grafico) grafico.destroy();
+
   const ctx = $('grafico-curva').getContext('2d');
   const proporciones = calcularProporcionBuenosPorBloque();
 
-  // Curvas de referencia (extrapolación del paper original a 30 cartas)
+  // Curvas ilustrativas: muestran la idea, no son datos de un estudio.
   const controlesRef    = [0.45, 0.62, 0.75];
   const lesionadosRef   = [0.48, 0.45, 0.43];
 
-  new Chart(ctx, {
+  grafico = new Chart(ctx, {
     type: 'line',
     data: {
       labels: ['Cartas 1–10', 'Cartas 11–20', 'Cartas 21–30'],
@@ -183,7 +182,7 @@ function dibujarGrafico() {
           tension: 0.2
         },
         {
-          label: 'Controles sanos (referencia)',
+          label: 'Controles sanos (ilustrativa)',
           data: controlesRef,
           borderColor: '#5a8c4e',
           backgroundColor: '#5a8c4e',
@@ -193,7 +192,7 @@ function dibujarGrafico() {
           tension: 0.2
         },
         {
-          label: 'Lesión prefrontal (referencia)',
+          label: 'Lesión prefrontal (ilustrativa)',
           data: lesionadosRef,
           borderColor: '#b04a3f',
           backgroundColor: '#b04a3f',
@@ -252,6 +251,14 @@ function dibujarGrafico() {
   });
 }
 
+function completarTablaMazos() {
+  Object.entries(MAZOS).forEach(([mazo, { pago, castigos }]) => {
+    const balance = pago * castigos.length + castigos.reduce((a, b) => a + b, 0);
+    $(`pago-${mazo}`).textContent = fmt(pago);
+    $(`balance-${mazo}`).textContent = (balance > 0 ? '+' : '') + fmt(balance);
+  });
+}
+
 function mostrarResultado() {
   const ganancia = estado.dinero - DINERO_INICIAL;
   $('dinero-final').textContent = fmt(estado.dinero);
@@ -268,7 +275,7 @@ function reiniciar() {
   estado.cartaActual = 0;
   estado.dinero = DINERO_INICIAL;
   estado.elecciones = [];
-  estado.indicesMazo = { A: 0, B: 0, C: 0, D: 0 };
+  estado.pilas = { A: [], B: [], C: [], D: [] };
   $('historial-puntos').innerHTML = '';
   $('instruccion').textContent = 'Elegí un mazo';
   document.querySelectorAll('.baraja').forEach(b => b.disabled = false);
@@ -279,6 +286,8 @@ function reiniciar() {
 
 // ─── Init ──────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
+  completarTablaMazos();
+
   $('btn-start').addEventListener('click', () => {
     actualizarHUD();
     mostrar('juego');
