@@ -77,12 +77,12 @@
     }
     const boton = hayRelacion && sugeridos <= C.MAXIMO_FACTORES && sugeridos !== estado.k
       ? `<button type="button" id="usar">Buscar ${cuantos(sugeridos)}</button>` : '';
-    mostrar(titular, detalle, `<svg class="sedimentacion" viewBox="0 0 730 322" role="img" aria-label="Cuánto explica cada factor, comparado con datos al azar">
+    mostrar(titular, detalle, `<div class="desliza"><svg class="sedimentacion" viewBox="0 0 730 322" role="img" aria-label="Cuánto explica cada factor, comparado con datos al azar">
       ${marcas}<path d="${linea(azar)}" fill="none" stroke="#9a4f12" stroke-width="2" stroke-dasharray="6 5"/>
       <path d="${linea(valores)}" fill="none" stroke="#1a3d2b" stroke-width="2"/>${puntos}
       <text x="381" y="316" text-anchor="middle">Factor</text>
       <g transform="translate(430 34)"><path d="M0 0h34" stroke="#1a3d2b" stroke-width="2"/><circle cx="17" r="6" fill="#1a3d2b"/><text x="44" y="5">Cuánto explica cada factor</text>
-      <path d="M0 26h34" stroke="#9a4f12" stroke-width="2" stroke-dasharray="6 5"/><text x="44" y="31">Lo que daría el azar</text></g></svg>${boton}`);
+      <path d="M0 26h34" stroke="#9a4f12" stroke-width="2" stroke-dasharray="6 5"/><text x="44" y="31">Lo que daría el azar</text></g></svg></div>${boton}`);
     if (boton) $('usar').addEventListener('click', () => { estado.k = sugeridos; dibujar(); $('panel').focus(); });
   }
 
