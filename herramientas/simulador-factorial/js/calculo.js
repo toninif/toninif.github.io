@@ -10,11 +10,11 @@
   // Las cinco áreas son las de la clase. "peso" es cuánto depende cada
   // prueba de su área y "general" cuánto depende cada área del factor g.
   const AREAS = [
-    { nombre: 'Razonamiento fluido', general: 0.75, pruebas: [['Analogías', 0.80], ['Completar formas', 0.84], ['Series de figuras', 0.78]] },
-    { nombre: 'Razonamiento cuantitativo', general: 0.70, pruebas: [['Operaciones', 0.82], ['Predecir valores', 0.80], ['Problemas', 0.78]] },
+    { nombre: 'Razonamiento fluido', corto: 'Fluido', general: 0.75, pruebas: [['Analogías', 0.80], ['Completar formas', 0.84], ['Series de figuras', 0.78]] },
+    { nombre: 'Razonamiento cuantitativo', corto: 'Cuantitativo', general: 0.70, pruebas: [['Operaciones', 0.82], ['Predecir valores', 0.80], ['Problemas', 0.78]] },
     { nombre: 'Conocimiento', general: 0.65, pruebas: [['Cultura general', 0.80], ['Definiciones', 0.86], ['Sinónimos', 0.80]] },
     { nombre: 'Visoespacial', general: 0.65, pruebas: [['Cubos', 0.82], ['Matrices', 0.78], ['Rotar figuras', 0.80]] },
-    { nombre: 'Memoria de trabajo', general: 0.65, pruebas: [['Dígitos', 0.80], ['Aritmética', 0.78], ['Letras y números', 0.84]] }
+    { nombre: 'Memoria de trabajo', corto: 'Memoria', general: 0.65, pruebas: [['Dígitos', 0.80], ['Aritmética', 0.78], ['Letras y números', 0.84]] }
   ];
   const PRUEBAS = AREAS.flatMap((area, a) => area.pruebas.map(([nombre, peso]) => ({ nombre, peso, area: a })));
 
