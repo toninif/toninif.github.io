@@ -110,9 +110,9 @@
     let titular;
     if (!estado.analisis.hayRelacion) titular = 'Las cargas altas son casualidad: con otra muestra cambian de lugar';
     else if (factores.length === 1) titular = mezclas.length && areasVistas === 5 ? `Un solo ${P} junta pruebas de todas las áreas` : `Un solo ${P} no alcanza para las cinco áreas`;
-    else if (pobres.length) titular = `Sobran ${P === 'factor' ? 'factores' : 'componentes'}: hay ${pobres.length === 1 ? 'uno' : pobres.length} que casi no junta pruebas`;
-    else if (mezclas.length) titular = 'Faltan factores: áreas distintas quedan juntas'.replace('factores', P === 'factor' ? 'factores' : 'componentes');
-    else if (areasVistas < 5) titular = `Con ${factores.length} ${P === 'factor' ? 'factores' : 'componentes'} quedan áreas afuera`;
+    else if (pobres.length) titular = `Sobran ${P === 'factor' ? 'factores' : 'componentes'}: hay ${pobres.length === 1 ? 'uno que casi no junta' : PALABRAS[pobres.length] + ' que casi no juntan'} pruebas`;
+    else if (mezclas.length) titular = `Faltan ${P === 'factor' ? 'factores' : 'componentes'}: áreas distintas quedan juntas`;
+    else if (areasVistas < 5) titular = `Con ${PALABRAS[factores.length]} ${P === 'factor' ? 'factores' : 'componentes'} quedan áreas afuera`;
     else titular = factores.length === 5 ? `Cada ${P} junta las pruebas de un área` : 'Un área quedó partida en dos';
 
     let detalle = 'El programa solo da números. El nombre se lo ponemos nosotros, mirando qué pruebas quedaron juntas.';
@@ -121,6 +121,8 @@
       const pca = altas(L), efa = altas(estado.analisis.soluciones[estado.k - 1].efa.cargas);
       detalle = `Estos componentes resumen el ${numero(varianza * 100, 0)} % de los puntajes, incluido lo propio de cada prueba y el error.`;
       if (estado.analisis.hayRelacion && pca && efa && pca > efa) detalle += ` Por eso las cargas dan más altas que con factores comunes: ${numero(pca)} contra ${numero(efa)} en promedio.`;
+    } else if (estado.analisis.hayRelacion && factores.length === 1 && areasVistas === 5) {
+      detalle = 'Se parece a un factor general, pero mirá el ajuste: uno solo no alcanza para explicar por qué las pruebas de un área se parecen más entre sí.';
     } else if (inestable) detalle += ' Ojo: esta solución es inestable, una prueba quedó explicada casi por completo.';
 
     const cabeza = factores.map((f, j) => `<th scope="col">${mayuscula(P)} ${j + 1}<small>${estado.analisis.hayRelacion ? f.nombre : '–'}</small></th>`).join('');
