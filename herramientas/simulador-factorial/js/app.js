@@ -221,7 +221,7 @@
       hay ? `stroke="#2d6a4f" stroke-width="${Math.max(1, Math.abs(pesos[j]) * 10).toFixed(1)}"` : 'stroke="#8b968f" stroke-width="1" stroke-dasharray="3 6"'}/>`).join('');
     const ramas = L[0].map((_, j) => {
       const f = describir(L, j);
-      return `<div class="rama"><b>${hay ? numero(pesos[j]) : ''}</b><div><strong>Factor ${j + 1}</strong> ${f.nombre}<small>${f.pruebas.length ? lista(f.pruebas.slice(0, 4)) + (f.pruebas.length > 4 ? ' y más' : '') : ''}</small></div></div>`;
+      return `<div class="rama"><b>${hay ? numero(pesos[j]) : ''}</b><div><strong>Factor ${j + 1}</strong> ${f.nombre}<small>${f.pruebas.length > 5 ? f.pruebas.slice(0, 4).join(', ') + ` y ${f.pruebas.length - 4} más` : lista(f.pruebas)}</small></div></div>`;
     }).join('');
     mostrar(hay ? 'Aparece un factor general' : 'No aparece un factor general',
       hay ? `Los ${cuantos(k)} se relacionan entre sí: ${numero(media)} en promedio. Eso que comparten se resume en g. El número dice cuánto depende de g cada factor.`
