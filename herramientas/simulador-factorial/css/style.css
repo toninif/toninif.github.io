@@ -1,0 +1,117 @@
+/* Simulador de análisis factorial · paleta de Psicología General */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap');
+
+:root {
+  --verde-oscuro: #1a3d2b;
+  --verde-medio: #2d6a4f;
+  --crema: #f5f0e8;
+  --crema-oscura: #e8dfc9;
+  --texto: #1c2b22;
+  --texto-medio: #3d5247;
+  --naranja: #9a4f12;
+  --linea: #cfc6b0;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--texto);
+  font-family: 'Source Sans 3', Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.pagina {
+  display: grid;
+  grid-template-columns: 262px minmax(0, 1fr);
+  gap: 20px;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 12px;
+}
+
+h1, h2 { font-family: 'Playfair Display', Georgia, serif; color: var(--verde-oscuro); }
+h1 { margin: 0 0 10px; font-size: 21px; line-height: 1.2; }
+h2 { margin: 0 0 4px; font-size: 21px; line-height: 1.25; }
+p { margin: 0 0 10px; }
+a { color: var(--verde-medio); }
+
+/* ── Opciones ── */
+.controles { padding: 14px; border-radius: 8px; background: var(--crema); align-self: start; }
+fieldset { margin: 0 0 12px; padding: 0; border: 0; }
+legend, .muestra label { padding: 0; margin-bottom: 4px; font-weight: 700; }
+.opcion { display: flex; align-items: center; gap: 8px; min-height: 30px; cursor: pointer; }
+input[type="radio"] { width: 18px; height: 18px; margin: 0; accent-color: var(--verde-medio); flex: none; }
+.muestra { display: grid; grid-template-columns: auto 1fr; gap: 4px 8px; margin-bottom: 12px; }
+.muestra label { grid-column: 1 / -1; margin: 0; }
+select, button { min-height: 38px; border-radius: 6px; font: inherit; }
+select { padding: 4px 8px; border: 1px solid var(--verde-medio); background: #fff; color: var(--texto); }
+button { padding: 4px 12px; border: 1px solid var(--verde-medio); background: #fff; color: var(--verde-oscuro); font-weight: 600; cursor: pointer; }
+button:hover { background: var(--crema-oscura); }
+.numeros { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+.numeros button { padding: 0; }
+.numeros button[aria-pressed="true"] { background: var(--verde-oscuro); color: #fff; }
+.aclaracion { margin: 0 0 4px; font-size: 15px; color: var(--texto-medio); }
+:focus-visible { outline: 3px solid #b5651d; outline-offset: 2px; }
+
+/* ── Solapas ── */
+.solapas { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 12px; border-bottom: 2px solid var(--verde-oscuro); }
+.solapas button { border: 0; border-radius: 6px 6px 0 0; background: var(--crema); }
+.solapas button:hover { background: var(--crema-oscura); }
+.solapas button[aria-selected="true"] { background: var(--verde-oscuro); color: #fff; }
+#panel { outline-offset: 4px; }
+.desliza { overflow-x: auto; }
+
+/* ── Tablas ── */
+table { border-collapse: separate; border-spacing: 2px; font-size: 15px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+th { font-weight: 600; }
+tbody th { padding: 0 8px 0 0; text-align: right; white-space: nowrap; background: #fff; }
+td { height: 21px; padding: 0 3px; border-radius: 3px; text-align: center; }
+tr.corte > * { border-top: 4px solid #fff; }
+.correlaciones { width: 100%; max-width: 900px; table-layout: fixed; }
+.correlaciones th:first-child { width: 142px; }
+.correlaciones thead th { font-size: 14px; }
+.cargas { width: 100%; max-width: 860px; }
+.cargas thead th { padding: 0 4px 4px; vertical-align: bottom; line-height: 1.2; }
+.cargas thead small { display: block; font-size: 14px; font-weight: 400; color: var(--texto-medio); }
+.cargas td.alta { font-weight: 700; }
+.cargas .area { color: var(--texto-medio); font-weight: 400; text-align: left; }
+
+/* ── Gráficos ── */
+svg text { font-family: 'Source Sans 3', Arial, sans-serif; font-size: 15px; fill: var(--texto); }
+.sedimentacion { display: block; width: 100%; max-width: 760px; height: auto; }
+.ajustes { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; max-width: 860px; }
+.ajustes h3 { margin: 0; font-size: 17px; }
+.ajustes p { margin: 0 0 4px; }
+.ajustes svg { display: block; width: 100%; height: auto; }
+.veredicto { font-size: 19px; font-weight: 700; }
+.veredicto.bueno { color: var(--verde-medio); }
+.veredicto.malo { color: var(--naranja); }
+.nota { margin-top: 10px; font-size: 15px; color: var(--texto-medio); }
+
+/* ── Factor general ── */
+.arbol { display: grid; grid-template-columns: 74px minmax(50px, 150px) minmax(0, 1fr); align-items: center; max-width: 820px; }
+.g { display: grid; place-items: center; width: 74px; height: 74px; border-radius: 50%; background: var(--verde-oscuro); color: #fff; font-family: 'Playfair Display', Georgia, serif; font-size: 34px; font-weight: 700; }
+.g.ausente { border: 2px dashed var(--texto-medio); background: #fff; color: var(--texto-medio); }
+.arbol svg { display: block; width: 100%; }
+.ramas { display: grid; }
+.rama { display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: center; gap: 8px; }
+.rama > b { font-size: 18px; text-align: right; }
+.rama > div { padding: 6px 12px; border-left: 4px solid var(--verde-medio); border-radius: 0 6px 6px 0; background: var(--crema); line-height: 1.2; }
+.rama small { display: block; font-size: 15px; color: var(--texto-medio); }
+
+@media (max-width: 760px) {
+  .pagina { grid-template-columns: minmax(0, 1fr); }
+  .opcion { min-height: 40px; }
+  select, button { min-height: 44px; }
+  .solapas button { flex: 1 1 auto; padding: 4px 9px; }
+  .correlaciones { width: 720px; }
+  .cargas .area { display: none; }
+  tbody th { position: sticky; left: 0; z-index: 1; }
+  .arbol { grid-template-columns: 50px 34px minmax(0, 1fr); }
+  .g { width: 50px; height: 50px; font-size: 26px; }
+  .rama { grid-template-columns: 40px minmax(0, 1fr); gap: 6px; }
+}

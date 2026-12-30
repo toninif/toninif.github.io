@@ -98,17 +98,19 @@
 
       <div class="resultado-card">
         <h3>Tu curva de elecciones</h3>
-        <p class="resultado-explicacion">El gráfico muestra qué proporción de cartas elegiste de los <strong>mazos buenos (C+D)</strong> en cada bloque de 10 cartas, comparado con las curvas típicas de controles sanos y pacientes con lesión prefrontal.</p>
+        <p class="resultado-explicacion">El gráfico muestra qué proporción de cartas elegiste de los <strong>mazos buenos (C+D)</strong> en cada bloque de 10 cartas, comparado con dos curvas de referencia. <strong>Las de referencia son ilustrativas:</strong> resumen la diferencia entre controles sanos y pacientes con lesión prefrontal, no son datos de un estudio.</p>
         <div class="chart-wrap">
           <canvas id="grafico-curva"></canvas>
         </div>
       </div>
 
       <div class="resultado-card">
-        <h3>Lo que mostró el experimento original</h3>
-        <p>Bechara y colaboradores observaron que los <strong>controles sanos</strong> aprenden, dentro de los primeros 30-40 ensayos, a evitar los mazos A y B. Más sorprendente aún: <em>desarrollan respuestas de conductancia de la piel anticipatorias</em> ante los mazos malos <strong>antes</strong> de poder explicar por qué son malos.</p>
+        <h3>Lo que mostraron los experimentos originales</h3>
+        <p><strong>1994.</strong> Bechara y colaboradores presentaron la tarea. A diferencia de los <strong>controles sanos</strong>, los <strong>pacientes con lesión prefrontal ventromedial</strong> se guiaban por la ganancia inmediata y no tenían en cuenta las consecuencias futuras.</p>
 
-        <p>Los <strong>pacientes con lesión prefrontal ventromedial</strong> nunca generan esas señales somáticas anticipatorias y siguen prefiriendo los mazos A y B aun después de perder repetidamente. Conocen los premios y castigos, pero no pueden "sentir" la diferencia entre las opciones.</p>
+        <p><strong>1996.</strong> Midieron la conductancia de la piel. Después de varias cartas, los controles empezaron a <em>responder antes de elegir</em>, mientras pensaban de qué mazo sacar. Ningún paciente mostró esa respuesta anticipatoria.</p>
+
+        <p><strong>1997.</strong> Los controles empezaron a elegir bien <strong>antes</strong> de darse cuenta de cuál era la mejor estrategia. Los pacientes siguieron eligiendo mal, incluso los que ya sabían qué mazos convenían. Para los autores, esas señales del cuerpo orientan la decisión antes que el conocimiento consciente.</p>
       </div>
 
       <div class="resultado-card resaltado">
@@ -125,36 +127,43 @@
           <tbody>
             <tr class="mazo-malo">
               <td><strong>A</strong></td>
-              <td>$100</td>
+              <td id="pago-A">$100</td>
               <td>Frecuente, mediano</td>
-              <td>−$250</td>
+              <td id="balance-A">−$250</td>
             </tr>
             <tr class="mazo-malo">
               <td><strong>B</strong></td>
-              <td>$100</td>
+              <td id="pago-B">$100</td>
               <td>Raro, muy grande</td>
-              <td>−$250</td>
+              <td id="balance-B">−$250</td>
             </tr>
             <tr class="mazo-bueno">
               <td><strong>C</strong></td>
-              <td>$50</td>
+              <td id="pago-C">$50</td>
               <td>Frecuente, chico</td>
-              <td>+$250</td>
+              <td id="balance-C">+$250</td>
             </tr>
             <tr class="mazo-bueno">
               <td><strong>D</strong></td>
-              <td>$50</td>
+              <td id="pago-D">$50</td>
               <td>Raro, mediano</td>
-              <td>+$250</td>
+              <td id="balance-D">+$250</td>
             </tr>
           </tbody>
         </table>
+        <p class="resultado-explicacion nota-tabla">Las cartas de cada mazo salen mezcladas. En 30 cartas la suerte pesa: se puede ganar un rato con A o B, pero a la larga convienen C y D.</p>
       </div>
 
       <button id="btn-reiniciar" class="btn-principal">Volver a jugar</button>
 
       <p class="ref">
         Bechara, A., Damasio, A. R., Damasio, H., &amp; Anderson, S. W. (1994). Insensitivity to future consequences following damage to human prefrontal cortex. <em>Cognition</em>, 50, 7–15.
+      </p>
+      <p class="ref">
+        Bechara, A., Tranel, D., Damasio, H., &amp; Damasio, A. R. (1996). Failure to respond autonomically to anticipated future outcomes following damage to prefrontal cortex. <em>Cerebral Cortex</em>, 6(2), 215–225.
+      </p>
+      <p class="ref">
+        Bechara, A., Damasio, H., Tranel, D., &amp; Damasio, A. R. (1997). Deciding advantageously before knowing the advantageous strategy. <em>Science</em>, 275(5304), 1293–1295.
       </p>
 
     </div>
