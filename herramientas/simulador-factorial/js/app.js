@@ -21,7 +21,11 @@
     const fuerza = Math.min(Math.abs(x), 0.9) / 0.9;
     const [r, g, b] = x >= 0 ? [45, 106, 79] : [154, 79, 18];
     const mezcla = c => Math.round(250 + (c - 250) * fuerza);
-    return `background:rgb(${mezcla(r)},${mezcla(g)},${mezcla(b)});color:${fuerza > 0.62 ? '#fff' : '#1c2b22'}`;
+    const color = [r, g, b].map(mezcla);
+    // Texto blanco o negro, el que mejor se lea sobre ese fondo.
+    const [lr, lg, lb] = color.map(c => ((c / 255 + 0.055) / 1.055) ** 2.4);
+    const luz = 0.2126 * lr + 0.7152 * lg + 0.0722 * lb;
+    return `background:rgb(${color});color:${luz < 0.179 ? '#fff' : '#000'}`;
   }
 
   const solucion = () => estado.analisis.soluciones[estado.k - 1][estado.metodo];
@@ -84,9 +88,9 @@
 
   // ─── Solapa 3: cargas ──────────────────────────────────────
   // Qué pruebas junta un factor y si se parece a un área.
-  function describir(cargas, j) {
+  function describir(cargas, j, corto) {
     const pruebas = C.PRUEBAS.filter((_, i) => Math.abs(cargas[i][j]) >= ALTA);
-    const areas = [...new Set(pruebas.map(p => p.area))].map(a => C.AREAS[a].nombre);
+    const areas = [...new Set(pruebas.map(p => p.area))].map(a => (corto && C.AREAS[a].corto) || C.AREAS[a].nombre);
     let nombre;
     if (!pruebas.length) nombre = 'no junta pruebas';
     else if (pruebas.length === 1) nombre = 'una sola prueba';
@@ -98,7 +102,7 @@
 
   function cargas() {
     const { cargas: L, inestable, varianza } = solucion();
-    const factores = L[0].map((_, j) => describir(L, j));
+    const factores = L[0].map((_, j) => describir(L, j, true));
     const P = parte();
     const mezclas = factores.filter(f => f.areas.length > 1);
     const pobres = factores.filter(f => f.pruebas.length < 2);
@@ -156,7 +160,7 @@
       <p class="veredicto ${nota}">${{ bueno: '✓ ', aceptable: '≈ ', malo: '✗ ' }[nota]}${numero(actual)} · ajuste ${nota}</p>
       <svg viewBox="0 0 390 250" role="img" aria-label="${nombre} con uno a seis factores: ${valores.map(v => numero(v)).join(', ')}">
       <rect x="46" y="${zona[0]}" width="334" height="${zona[1]}" fill="#d5e5d3"/>${marcas}
-      <text x="376" y="${menosEsMejor ? y(bueno) - 6 : y(bueno) + 20}" text-anchor="end">${corte}</text>
+      <text x="54" y="${y(bueno) + 18}">${corte}</text>
       <path d="${valores.map((v, i) => `${i ? 'L' : 'M'}${x(i)} ${y(v).toFixed(1)}`).join('')}" fill="none" stroke="#1a3d2b" stroke-width="2"/>${puntos}
       <text x="214" y="246" text-anchor="middle">Factores buscados</text></svg></div>`;
   }
