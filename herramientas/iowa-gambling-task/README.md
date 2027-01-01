@@ -23,14 +23,14 @@ iowa-gambling-task/
 
 ## Detalle de los mazos
 
-Cada mazo tiene 10 cartas, que se mezclan al empezar y cada vez que se terminan. Esquema de pagos de Bechara et al. (1994):
+Cada mazo sale en tandas de 5 cartas, que se mezclan al empezar y cada vez que se terminan. Es el esquema de pagos de Bechara et al. (1994) adaptado a 30 cartas. En el original, A y B pierden $250 cada 10 cartas. Acá pierden $500, porque con 30 cartas la pérdida original no siempre llegaba a notarse:
 
 | Mazo | Paga | Castigos | Balance c/10 cartas |
 |------|------|----------|----------------------|
-| **A** | $100 | 5 de 10, entre $150 y $350 | −$250 |
-| **B** | $100 | 1 de 10, de $1250 | −$250 |
-| **C** | $50 | 5 de 10, entre $25 y $75 | +$250 |
-| **D** | $50 | 1 de 10, de $250 | +$250 |
+| **A** | $100 | 3 de 5, entre $150 y $350 | −$500 |
+| **B** | $100 | 1 de 5, de $750 | −$500 |
+| **C** | $50 | 3 de 5, de $25 o $50 | +$250 |
+| **D** | $50 | 1 de 5, de $125 | +$250 |
 
 La distinción A vs. B (y C vs. D) replica la disociación clave del experimento original entre **frecuencia** y **magnitud** del castigo.
 
