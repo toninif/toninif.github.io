@@ -5,6 +5,7 @@ const MENU = [
   { texto: "Inicio", pagina: "index.html" },
   { texto: "Atención psicológica", pagina: "atencion-psicologica/index.html" },
   { texto: "Docencia", pagina: "docencia/index.html" },
+  { texto: "Recursos", pagina: "recursos/index.html" },
   { texto: "Investigación", pagina: "investigacion/index.html" },
   { texto: "Sobre mí", pagina: "about.html" },
 ];

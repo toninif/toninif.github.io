@@ -703,6 +703,24 @@ blockquote {
   color: var(--texto);
 }
 
+/* Los libros de Recursos, con la tapa a la izquierda */
+.libros .resource-item {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+.libros h3 {
+  margin-top: 0;
+}
+.tapa img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+  box-shadow: 0 2px 8px rgb(45 45 45 / 22%);
+}
+
 .portal-feature {
   padding: 2rem;
   display: grid;

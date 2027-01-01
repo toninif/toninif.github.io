@@ -12,7 +12,7 @@
 //
 // Con las opciones apagadas no toca nada de la clase. La elección se guarda en el mismo
 // lugar que en las demás clases, así que vale para todas. Lo que cambia la letra está en
-// lectura-otras.css, y el panel usa los estilos de lectura.css.
+// lectura-otras.css, los colores en daltonismo.js, y el panel usa los estilos de lectura.css.
 
 (() => {
   const { currentScript } = document;
@@ -39,10 +39,17 @@
 
   // ── Qué opciones están encendidas ──
 
+  // El daltonismo guarda el tipo: "rojo-verde", "azul-amarillo" o "sin-colores". Sin
+  // aclarar cuál ("?daltonismo", o lo guardado cuando había uno solo) es el más común.
+  const COMUN = "rojo-verde";
+  const leerTipo = (valor) =>
+    valor === "" || valor === true ? COMUN : valor && valor !== "0" ? valor : false;
+
   function leerGuardado() {
     try {
       const guardado = JSON.parse(localStorage.getItem(GUARDADO)) ?? {};
       for (const opcion of OPCIONES) estado[opcion] = guardado[opcion] === true;
+      estado.daltonismo = leerTipo(guardado.daltonismo);
     } catch {
       // Sin permiso para guardar, la elección vale solo para esta clase.
     }
@@ -62,6 +69,8 @@
   if (OPCIONES.some((opcion) => pedidas.has(opcion))) {
     for (const opcion of OPCIONES)
       if (pedidas.has(opcion)) estado[opcion] = pedidas.get(opcion) !== "0";
+    if (pedidas.has("daltonismo"))
+      estado.daltonismo = leerTipo(pedidas.get("daltonismo"));
     if (estado.opendyslexic) estado.dislexia = true;
     guardar();
   }
@@ -72,7 +81,10 @@
     for (const opcion of OPCIONES) {
       direccion.searchParams.delete(opcion);
       if (estado[opcion] && (opcion !== "opendyslexic" || estado.dislexia))
-        direccion.searchParams.set(opcion, "");
+        direccion.searchParams.set(
+          opcion,
+          opcion === "daltonismo" && estado[opcion] !== COMUN ? estado[opcion] : "",
+        );
     }
     direccion.search = direccion.search.replace(/=(?=&|$)/g, "");
     return direccion.href;
@@ -780,13 +792,22 @@
     }
     pintadas.clear();
     general.deshacer();
+    window.Daltonismo?.apagar();
     usarDisenoDeCelular(false);
     raiz.classList.remove(
       "lectura-dislexia",
       "lectura-opendyslexic",
       "lectura-daltonismo",
+      "lectura-sin-colores",
       "lectura-suelta",
     );
+  }
+
+  // Toda la página: hay clases con el fondo o el encabezado afuera de las filminas.
+  function encenderColores() {
+    raiz.classList.toggle("lectura-daltonismo", Boolean(estado.daltonismo));
+    raiz.classList.toggle("lectura-sin-colores", estado.daltonismo === "sin-colores");
+    window.Daltonismo?.encender(estado.daltonismo, document.body);
   }
 
   function aplicar() {
@@ -794,7 +815,7 @@
     apagar();
     raiz.classList.toggle("lectura-dislexia", estado.dislexia);
     raiz.classList.toggle("lectura-opendyslexic", pideOpenDyslexic());
-    raiz.classList.toggle("lectura-daltonismo", estado.daltonismo);
+    encenderColores();
     raiz.classList.toggle("lectura-suelta", haySuelta());
     if (haySuelta()) usarDisenoDeCelular(true);
     if (estado.dislexia || estado.daltonismo)
@@ -915,7 +936,7 @@
         <label>
           <input type="checkbox" name="daltonismo">
           <strong>Daltonismo</strong>
-          <small>Más contraste, y etiquetas o formas donde había solo color.</small>
+          <small>Colores que se distinguen, más contraste, y etiquetas o formas donde había solo color.</small>
         </label>
         <button type="button" class="lectura-copiar">Copiar el enlace con estas opciones</button>
         <p role="status"></p>
@@ -1003,9 +1024,14 @@
 
   function pintarPanel() {
     for (const campo of panel.querySelectorAll("input"))
-      campo.checked = estado[campo.name];
+      campo.checked =
+        campo.type === "radio"
+          ? campo.value === estado.daltonismo
+          : Boolean(estado[campo.name]);
+    const tipos = panel.querySelector(".lectura-tipos");
+    if (tipos) tipos.hidden = !estado.daltonismo;
     panel.querySelector(".lectura-extra").hidden = !estado.dislexia;
-    boton.classList.toggle("encendido", estado.dislexia || estado.daltonismo);
+    boton.classList.toggle("encendido", Boolean(estado.dislexia || estado.daltonismo));
   }
 
   function abrirPanel(abrir = panel.hidden) {
@@ -1019,8 +1045,12 @@
     } else if (panel.contains(sombra.activeElement)) boton.focus();
   }
 
+  let tipo = estado.daltonismo || COMUN; // al volver a encenderlo queda el último elegido
   panel.addEventListener("change", ({ target }) => {
-    estado[target.name] = target.checked;
+    if (target.name === "tipo") estado.daltonismo = target.value;
+    else if (target.name === "daltonismo") estado.daltonismo = target.checked && tipo;
+    else estado[target.name] = target.checked;
+    if (estado.daltonismo) tipo = estado.daltonismo;
     // Si las opciones venían en la dirección, o no se pueden guardar, van ahí.
     const enDireccion = new URL(location.href).searchParams;
     if (!guardar() || OPCIONES.some((opcion) => enDireccion.has(opcion)))
@@ -1076,7 +1106,7 @@
     apagar();
     raiz.classList.toggle("lectura-dislexia", estado.dislexia && ANCHO > 0);
     raiz.classList.toggle("lectura-opendyslexic", pideOpenDyslexic() && ANCHO > 0);
-    raiz.classList.toggle("lectura-daltonismo", estado.daltonismo);
+    encenderColores();
     for (const filmina of filminas) general.clase(filmina, "lectura-filmina");
     if (estado.dislexia && ANCHO) pintarCrema();
     sinAnimaciones(() => {
@@ -1112,7 +1142,17 @@
       estilo.onload = listo;
       estilo.onerror = listo;
     });
-    document.head.append(estilo);
+    // Si los colores no llegan, lo demás anda igual.
+    const colorido = document.createElement("script");
+    colorido.src = new URL("daltonismo.js", RECURSOS);
+    const coloresListos = new Promise((listo) => {
+      colorido.onload = listo;
+      colorido.onerror = listo;
+    }).then(() => {
+      window.Daltonismo?.agregarTipos(panel);
+      pintarPanel();
+    });
+    document.head.append(estilo, colorido);
     document.body.append(anfitrion);
     sombra.querySelector("link").onload = () =>
       sombra.querySelector(".todo").classList.add("listo");
@@ -1156,7 +1196,7 @@
 
     // Enseguida, para que no se vea el cambio, y otra vez con las tipografías cargadas.
     const encendido = () => estado.dislexia || estado.daltonismo;
-    await estiloListo;
+    await Promise.all([estiloListo, coloresListos]);
     if (pideOpenDyslexic()) await pedirOpenDyslexic();
     if (encendido()) aplicar();
     await document.fonts?.ready;
