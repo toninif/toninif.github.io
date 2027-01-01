@@ -836,7 +836,7 @@ window.Lectura = (() => {
     <label>
       <input type="checkbox" name="daltonismo">
       <strong>Daltonismo</strong>
-      <small>Colores que se distinguen, más contraste, y etiquetas o formas donde había solo color.</small>
+      <small>Tres tipos para elegir. Cambia los colores, sube el contraste y suma etiquetas o formas donde había solo color.</small>
     </label>
     <button type="button" class="lectura-copiar">Copiar el enlace con estas opciones</button>
     <p role="status"></p>`;
