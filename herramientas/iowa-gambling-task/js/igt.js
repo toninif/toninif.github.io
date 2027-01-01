@@ -6,7 +6,7 @@
 // Esquema de pagos de Bechara et al. (1994), adaptado a 30 cartas en vez de 100.
 // Cada mazo sale en tandas de 5 cartas mezcladas: un pago fijo y un castigo
 // (negativo) o 0. Con tandas de 10 y las pérdidas originales (−250 cada 10),
-// en 1 de cada 5 partidas A y B terminaban dando ganancia. Por eso acá el
+// en cerca de 1 de cada 5 partidas A y B terminaban dando ganancia. Por eso acá el
 // castigo fuerte aparece antes y A y B pierden el doble.
 // La tabla del resultado se arma con estos datos.
 //
