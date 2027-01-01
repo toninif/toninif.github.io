@@ -120,7 +120,7 @@ html.reveal-print .lectura-sigue {
 .lectura-panel label.lectura-extra {
   margin-left: 2rem;
 }
-.lectura-panel label[hidden] {
+.lectura-panel [hidden] {
   display: none;
 }
 .lectura-panel input {
@@ -525,7 +525,11 @@ html.lectura-pagina body {
 
 /* ═══ Daltonismo ═══
    lectura.js oscurece (o aclara, sobre fondo oscuro) los tonos con poco contraste y
-   cambia los gráficos por los de data-daltonismo. Acá va lo que el código no alcanza. */
+   cambia los gráficos por los de data-daltonismo, y daltonismo.js cambia los colores de la
+   clase según el tipo. Acá va lo que el código no alcanza. */
+.lectura-sin-colores .reveal .slides img {
+  filter: grayscale(1);
+}
 .lectura-daltonismo .reveal .slides a:not(.lightbox) {
   text-decoration: underline;
 }

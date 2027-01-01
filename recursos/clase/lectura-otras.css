@@ -248,7 +248,10 @@ html.lectura-suelta:not(#_) body {
 
 /* ═══ Daltonismo ═══
    El script oscurece o aclara los tonos con poco contraste. Acá va lo que se distinguía
-   solo por el color, clase por clase. */
+   solo por el color, clase por clase. Los colores de cada tipo los cambia daltonismo.js. */
+.lectura-sin-colores .lectura-filmina img {
+  filter: grayscale(1);
+}
 .lectura-daltonismo .lectura-filmina a:not([class]) {
   text-decoration: underline;
 }
