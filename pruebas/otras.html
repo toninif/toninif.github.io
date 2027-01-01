@@ -1,0 +1,33 @@
+<!doctype html><meta charset="utf-8"><title>cargando</title><body style="margin:0;background:#777;font:12px Arial;color:#fff"><pre id="o" style="position:fixed;right:6px;top:4px;margin:0;font:12px/1.2 monospace;max-width:340px;white-space:pre-wrap;background:#222;padding:4px;z-index:9"></pre><div id="z" aria-hidden="true" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+<script>
+// hoja de contactos: una ventana por filmina de una clase
+const q=new URLSearchParams(location.search),w=+(q.get("w")||1280),h=+(q.get("h")||720),e=+(q.get("e")||.25);
+const C={f1:"clases-favaloro/clase-1/index.html",f2:"clases-favaloro/clase-2/index.html",f3:"clases-favaloro/clase-3/index.html",f4:"clases-favaloro/clase-4/index.html",ar:"presentaciones_uai/clase-areas-psi/index.html",co:"presentaciones_uai/tallerI/clase-continuacion/index.html",c1:"presentaciones_uai/tallerI/clase1.html",re:"presentaciones_uai/tallerI/regulacion-ejercicio-profesional.html",c6:"presentaciones_uai/tallerI/clase6/index.html",cp:"presentaciones_uai/tallerI/clase_competencias/index.html",fo:"presentaciones_uai/tallerI/clase-formacion-psicologos/formacion-psicologos.html",mu:"presentaciones_uai/tallerTesis/muestreo-recoleccion.html",fu:"presentaciones_uai/taller_III/clase-fuentes-informacion-psicologica.html",p2:"presentaciones_PI2026/clase2/clase-02-marco-teorico.html",p3:"presentaciones_PI2026/clase3.html"};
+const op=q.get("op")||"?dislexia=0&daltonismo=0&opendyslexic=0",SEL=".slide, .slides > section";
+const lista=(q.get("c")||Object.keys(C).join()).split(",");
+const espera=ms=>new Promise(r=>setTimeout(r,ms));
+function tecla(v){ if(v.Reveal){v.Reveal.next();return} v.document.body.dispatchEvent(new v.KeyboardEvent("keydown",{key:"ArrowRight",bubbles:true,cancelable:true})) }
+const f_motivo=i=>document.querySelectorAll("iframe")[i].contentWindow.__motivo||"";
+async function abrir(c,n,x=op){const d=document.createElement("div");d.style.cssText=`width:${w*e}px;height:${h*e}px;overflow:hidden;background:#fff;position:relative`;
+ const f=document.createElement("iframe");f.style.cssText=`width:${w}px;height:${h}px;border:0;transform:scale(${e});transform-origin:0 0`;
+ const l=new Promise(r=>f.onload=r);f.src="../"+(x=="orig"?"orig/":"")+C[c]+(x=="orig"?"":x);d.append(f);z.append(d);
+ const t=document.createElement("b");t.textContent=c+" "+(n+1);t.style.cssText="position:absolute;right:0;top:0;background:#000;padding:1px 4px";d.append(t);
+ await l;await espera(500);for(let i=0;i<n;i++)tecla(f.contentWindow);if(q.get("abrir"))f.contentDocument.querySelectorAll("details").forEach(x=>x.open=true);
+ if(q.get("boton")){f.contentDocument.querySelector("#"+q.get("boton"))?.click();await espera(600)}
+ if(q.get("tecla")){f.contentDocument.body.dispatchEvent(new f.contentWindow.KeyboardEvent("keydown",{key:q.get("tecla"),bubbles:true,cancelable:true}));await espera(500)}
+ if(q.get("clic")){await espera(300);const D=f.contentDocument;const S=[...D.querySelectorAll(".slide")].find(x=>!x.hidden&&x.offsetWidth)||D;
+  S.querySelectorAll("summary").forEach(x=>x.click());const b=[...S.querySelectorAll("button")];[...S.querySelectorAll(".seq-cell")].slice(2,5).forEach(x=>x.click());
+  b.filter(x=>/^(Iniciar|Revisar|Empezar)/.test(x.textContent.trim())).slice(0,3).forEach(x=>x.click());S.querySelector(".vignette-chip")?.click();S.querySelector(".wcst-options button")?.click();await espera(300)}
+ return f}
+(async()=>{let nota="";o.textContent="espere";await espera(2500);
+ if(q.get("n")){const r=[];for(const n of q.get("n").split(","))for(const x of op.split("|")){const [,k,m]=n.match(/^([a-z]+\d?)\.(\d+)$/)||[0,lista[0],n];r.push(abrir(k,m-1,x))}await Promise.all(r)}
+ else for(const c of lista){let desde=+(q.get("d")||0),hasta=+(q.get("a")||(lista.length>1?1:99));
+  const f=await abrir(c,desde);const total=f.contentDocument.querySelectorAll(SEL).length;
+  const r=[];for(let n=desde+1;n<Math.min(hasta,total);n++){r.push(abrir(c,n));if(r.length%6==0)await Promise.all(r)}
+  await Promise.all(r)}
+ await espera(700);
+ const mal=[...document.querySelectorAll("iframe")].map((f,i)=>{const d=f.contentDocument,v=f.contentWindow,s=d.querySelector(".slide.active,.slide.is-active,.slides>section.present")||[...d.querySelectorAll(".slide")].find(x=>!x.hidden&&x.offsetWidth);if(!s)return i+1+"?";const R=s.getBoundingClientRect(),k=R.width/s.offsetWidth;let min=99,der=0,aba=0,tap=0;const pie=s.querySelector(".slide-footer");const pr=pie&&v.getComputedStyle(pie).position=="absolute"?pie.getBoundingClientRect().top:1e9;
+ for(const n of s.querySelectorAll("*")){if(n.closest("svg,aside:not(.gutter),.notes,.speaker-notes,.sr-only,.visually-hidden,.slide-footer,details:not([open])>:not(summary)")||![...n.childNodes].some(c=>c.nodeType==3&&c.data.trim()))continue;const r=n.getBoundingClientRect();if(!r.width)continue;const t=parseFloat(v.getComputedStyle(n).fontSize)*k;min=Math.min(min,t);if(r.right>Math.min(v.innerWidth,R.right)+2)der++;if(r.bottom>pr+2)tap++;if(k!=1&&r.bottom>R.bottom+2)aba++}
+ return i+1+":"+min.toFixed(0)+(der?" DER"+der:"")+(aba?" ABA"+aba:"")+(tap?" PIE"+tap:"")});
+ o.textContent=mal.map((x,i)=>{const d=document.querySelectorAll("iframe")[i].contentDocument;const s=d.querySelector(".slide.active,.slide.is-active,.slides>section.present")||[...d.querySelectorAll(".slide")].find(x=>!x.hidden&&x.offsetWidth);return x+(s?.classList.contains("lectura-desplaza")?" BAJA "+(f_motivo(i)):s?.classList.contains("lectura-compacta")?" comp "+(f_motivo(i)):"")}).join("\n");document.title="listo "+z.children.length})()
+</script>

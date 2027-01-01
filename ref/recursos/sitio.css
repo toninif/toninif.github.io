@@ -1,0 +1,1054 @@
+/* Estilos de las páginas del sitio (las clases usan recursos/clase/clase.css).
+   Los colores y las tipografías se cambian una sola vez, en :root. */
+
+@import url("https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap");
+
+:root {
+  --sans: "DM Sans", -apple-system, sans-serif;
+  --serif: "Source Serif 4", Georgia, serif;
+  --mono: "JetBrains Mono", monospace;
+
+  --fondo: #faf9f7;
+  --fondo-suave: #f2f0eb;
+  --tinta: #2d2d2d;
+  --texto: #555;
+  --texto-destacado: #4f4d49;
+  --gris: #6b6862;
+  --verde: #5a6e4a;
+  --verde-oscuro: #3d4b33;
+  --linea: #d8d4cc;
+  --linea-suave: #e0ddd6;
+
+  font-size: 17px;
+}
+
+/* ── Base ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--tinta);
+  background-color: var(--fondo);
+  -webkit-text-size-adjust: 100%;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.5rem;
+  font-family: var(--serif);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+h1 {
+  font-size: clamp(1.9rem, 6vw, 2.2rem);
+  font-weight: 700;
+}
+h2 {
+  margin: 2rem 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #dee2e6;
+  font-size: calc(1.29rem + 0.48vw);
+}
+h3 {
+  margin-top: 1.5rem;
+  font-size: calc(1.27rem + 0.24vw);
+  opacity: 0.9;
+}
+@media (min-width: 1200px) {
+  h2 {
+    font-size: 1.65rem;
+  }
+  h3 {
+    font-size: 1.45rem;
+  }
+}
+
+p {
+  margin: 0 0 1.25rem;
+}
+ul,
+ol {
+  margin: 0 0 1rem;
+}
+img,
+svg {
+  vertical-align: middle;
+}
+button,
+input {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+code,
+pre {
+  font-family: var(--mono);
+}
+mark {
+  background-color: #fff3cd;
+  color: inherit;
+}
+
+/* El menú queda fijo arriba: deja lugar cuando un enlace lleva a una sección. */
+[id] {
+  scroll-margin-top: 6rem;
+}
+
+/* ── Contenido ── */
+#contenido {
+  display: block;
+  max-width: 1100px;
+  min-height: calc(100vh - 132px);
+  margin: 0 auto;
+  padding-top: 2.5rem;
+}
+#contenido > * {
+  padding-top: 14px;
+}
+
+.titulo {
+  display: flow-root;
+  width: 100%;
+  max-width: 780px;
+  margin: -1px auto 1rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+.titulo h1 {
+  margin-bottom: 0;
+}
+.subtitulo {
+  margin: 0.25em 0 0.5em;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  color: var(--gris);
+}
+
+/* ── Menú (lo arma recursos/sitio.js) ── */
+sitio-menu {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  transition: transform 0.2s linear;
+}
+sitio-menu.escondido {
+  transform: translateY(-100%);
+}
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 0.6rem calc(1em + 0.75rem);
+  background-color: var(--tinta);
+  color: var(--fondo);
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+}
+.menu a {
+  border-bottom: none;
+}
+.menu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.menu-nombre {
+  margin-right: 1rem;
+  padding: 0.302rem 0;
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: inherit;
+}
+.menu-lista li {
+  padding-top: 1px;
+}
+.menu-lista a {
+  display: block;
+  padding: 0.35rem 0.7rem;
+  color: inherit;
+  opacity: 0.75;
+  transition: opacity 0.2s ease;
+}
+.menu-lista a:hover,
+.menu-lista a[aria-current] {
+  color: #b3bcac;
+  opacity: 1;
+}
+.menu-lista .menu-github {
+  margin-left: auto;
+  padding-top: 0;
+}
+.menu-github a {
+  font-size: 1.1rem;
+}
+.menu-github svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  vertical-align: -0.125em;
+}
+.menu button {
+  display: block;
+  border: 0;
+  background: none;
+}
+.menu-abrir {
+  padding: 1px;
+  margin-right: 0.656rem;
+  border-radius: 2px;
+}
+.menu-abrir[aria-expanded="true"] {
+  box-shadow: 0 0 0 0.25rem var(--fondo);
+}
+.menu-abrir svg {
+  display: block;
+  width: 33.5px;
+  height: 33.5px;
+}
+.menu-buscar {
+  height: 28px;
+  padding: 1px 6px;
+}
+.menu-buscar svg {
+  display: block;
+  width: 26px;
+  height: 26px;
+}
+
+@media (min-width: 992px) {
+  .menu {
+    flex-wrap: nowrap;
+  }
+  .menu .menu-abrir {
+    display: none;
+  }
+  .menu-lista {
+    display: flex;
+    flex: 1;
+    align-items: flex-start;
+  }
+  .menu-lista li {
+    margin-top: 3.5px;
+    margin-bottom: 10.3px;
+  }
+  .menu-lista .menu-github {
+    margin-top: 0;
+    margin-bottom: 0.4rem;
+  }
+  .menu-buscar {
+    margin-left: 0.25rem;
+    margin-right: 2px;
+  }
+}
+@media (max-width: 991.98px) {
+  .menu-buscar {
+    margin-left: auto;
+    margin-right: 2px;
+  }
+  .menu-lista {
+    order: 1;
+    flex: 0 0 100%;
+    max-height: 75vh;
+    overflow-y: auto;
+  }
+  .menu-lista:not(.abierta) {
+    display: none;
+  }
+  #contenido > * {
+    padding-top: 0;
+  }
+  #contenido .subtitulo {
+    padding-top: 14px;
+  }
+  #contenido section:first-of-type h2:first-of-type {
+    margin-top: 1rem;
+  }
+}
+
+/* ── Buscador (lo arma recursos/sitio.js) ── */
+.buscador {
+  width: min(850px, calc(100vw - 1.5rem));
+  max-height: calc(100vh - 12rem);
+  margin: 99px auto auto;
+  padding: 0;
+  overflow: hidden;
+  flex-direction: column;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  background-color: var(--fondo);
+  color: var(--tinta);
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+.buscador[open] {
+  display: flex;
+}
+.buscador::backdrop {
+  background-color: rgba(115, 114, 114, 0.6);
+}
+.buscador form {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.5rem;
+  border-bottom: 1px solid #dee2e6;
+}
+.buscador input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--linea);
+  border-radius: 2px;
+  background-color: var(--fondo);
+  font-size: 1.05rem;
+}
+.buscador input:focus {
+  outline: 2px solid #7f925f;
+  outline-offset: 0;
+}
+.buscador form button {
+  padding: 0.3rem 0.5rem;
+  border: 0;
+  background: none;
+  font-size: 0.82rem;
+}
+.buscador-estado {
+  margin: 0;
+  padding: 0.45rem 0.85rem;
+  background-color: var(--fondo-suave);
+  font-size: 0.88rem;
+}
+.buscador-estado:empty {
+  display: none;
+}
+.buscador-lista {
+  overflow-y: auto;
+}
+.buscador-lista section {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid #dee2e6;
+}
+.buscador-lista h2 {
+  margin: 0;
+  padding: 0.2rem 0.85rem;
+  border: 0;
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.buscador-lista a {
+  display: block;
+  padding: 0.45rem 0.85rem 0.45rem 1.6rem;
+  border: 0;
+  color: inherit;
+}
+.buscador-lista a:hover,
+.buscador-lista a:focus {
+  background-color: var(--fondo-suave);
+}
+.buscador-lista a:focus-visible {
+  outline-offset: -3px;
+}
+.buscador-lista strong {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+.buscador-lista mark {
+  padding: 0;
+  background-color: #dfe6d6;
+}
+.buscador-lista details summary {
+  padding: 0.3rem 0.85rem 0.3rem 1.6rem;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+/* ── Pie (lo arma recursos/sitio.js) ── */
+sitio-pie {
+  display: block;
+  margin-top: 4rem;
+  padding: 1.2rem 0.8rem 2rem;
+  border-top: 1px solid var(--linea-suave);
+  font-size: 0.66rem;
+  letter-spacing: 0.01em;
+  text-align: center;
+  color: #999;
+}
+sitio-pie p {
+  margin: 0;
+}
+
+/* ── Enlaces ── */
+a {
+  color: var(--verde);
+  font-weight: 400;
+  text-underline-offset: 3px;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+a:hover {
+  color: var(--verde-oscuro);
+  border-bottom-color: var(--verde-oscuro);
+}
+
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #7f925f;
+  outline-offset: 3px;
+}
+
+/* Bloques de código */
+pre {
+  background-color: #f0eee9;
+  border: 1px solid var(--linea-suave);
+  border-radius: 3px;
+  padding: 1rem 1.25rem;
+  font-size: 0.88rem;
+}
+
+code {
+  font-size: 0.88rem;
+  color: var(--verde);
+}
+
+/* Separador visual sutil */
+hr {
+  border: none;
+  border-top: 1px solid var(--linea-suave);
+  margin: 2.5rem 0;
+}
+
+/* Listas más respiradas */
+ul,
+ol {
+  padding-left: 1.2rem;
+}
+ul li,
+ol li {
+  margin-bottom: 0.4rem;
+}
+
+/* Blockquotes */
+blockquote {
+  border-left: 3px solid var(--verde);
+  padding-left: 1.25rem;
+  color: var(--texto);
+  font-style: italic;
+  font-family: var(--serif);
+}
+
+/* ── Apertura de cada página ── */
+.hero {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 3rem 1rem 2.5rem;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: var(--texto);
+  border-bottom: 1px solid var(--linea-suave);
+}
+
+.grid-section {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 2rem;
+}
+@media (max-width: 768px) {
+  .grid-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+.grid-card h3 {
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gris);
+  margin-bottom: 0.8rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--tinta);
+}
+.grid-card p {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--texto);
+  margin-bottom: 0.6rem;
+}
+.grid-card a {
+  font-size: 0.9rem;
+}
+.grid-card ul {
+  list-style: none;
+  padding-left: 0;
+}
+.grid-card ul li {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--texto);
+  padding: 0.2rem 0;
+}
+
+/* Dos columnas (Sobre mí) */
+.grid-2col {
+  grid-template-columns: 1fr 1fr;
+}
+@media (max-width: 768px) {
+  .grid-2col {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Publicaciones ── */
+.pub-section {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 1rem;
+}
+.pub-section h3 {
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gris);
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--tinta);
+}
+
+.pub-item {
+  padding: 0.8rem 0;
+  border-bottom: 1px solid #e8e5e0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--texto);
+}
+.pub-item strong {
+  color: var(--tinta);
+}
+
+.about-secondary {
+  padding-top: 0;
+}
+
+/* ── Landing: tres áreas profesionales ── */
+.area-gateway {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 2.5rem 1rem 3rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.area-panel {
+  min-height: 330px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  border-top: 3px solid var(--tinta);
+  border-right: 1px solid var(--linea);
+  border-bottom: 1px solid var(--linea);
+  transition: background-color 0.2s ease;
+}
+.area-panel:first-child {
+  border-left: 1px solid var(--linea);
+}
+.area-panel:hover {
+  background-color: var(--fondo-suave);
+}
+.area-panel h2 {
+  margin-bottom: 1.25rem;
+  font-size: 1.65rem;
+}
+.area-panel p {
+  color: var(--texto);
+}
+.area-panel .area-link {
+  margin-top: auto;
+  align-self: flex-start;
+  padding-bottom: 0.15rem;
+  border-bottom: 1px solid var(--verde);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.landing-footer {
+  width: calc(100% - 2rem);
+  max-width: 1008px;
+  margin: 0 auto;
+  padding: 2rem 0 3rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem;
+  border-top: 1px solid var(--linea);
+}
+
+.landing-footer-group h3 {
+  margin-bottom: 0.75rem;
+  font-size: 1.05rem;
+}
+.landing-footer-group p {
+  margin-bottom: 0.5rem;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--texto);
+}
+
+/* ── Portales de Docencia e Investigación ── */
+.portal-intro,
+.portal-section,
+.portal-feature,
+.portal-note {
+  width: 100%;
+  max-width: 780px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.portal-intro {
+  padding: 2.5rem 1rem 2.75rem;
+  border-bottom: 1px solid var(--linea);
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: var(--texto-destacado);
+}
+.portal-intro p {
+  margin: 0;
+}
+
+.portal-directory,
+.research-lines {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2.75rem 1rem 3rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem 3rem;
+}
+
+.portal-entry,
+.research-line {
+  padding-top: 1.25rem;
+  border-top: 2px solid var(--tinta);
+}
+.portal-entry h2,
+.research-line h2 {
+  margin-bottom: 0.75rem;
+  font-size: 1.35rem;
+}
+.portal-entry p,
+.research-line p {
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: var(--texto);
+}
+.portal-entry p:last-child,
+.research-line p:last-child {
+  margin-bottom: 0;
+}
+
+.portal-section {
+  padding: 2.5rem 1rem;
+  border-top: 1px solid var(--linea);
+}
+.portal-section > h2 {
+  margin-bottom: 1.5rem;
+  font-size: 1.55rem;
+}
+
+.resource-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem;
+}
+
+.resource-item h3 {
+  margin-bottom: 0.6rem;
+  font-family: var(--serif);
+  font-size: 1.2rem;
+}
+.resource-item p {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--texto);
+}
+
+/* Los libros de Recursos, con la tapa a la izquierda */
+.libros .resource-item {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+.libros h3 {
+  margin-top: 0;
+}
+.tapa img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+  box-shadow: 0 2px 8px rgb(45 45 45 / 22%);
+}
+
+.portal-feature {
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(190px, 0.7fr);
+  gap: 3rem;
+  align-items: center;
+  background-color: var(--fondo-suave);
+}
+.portal-feature h2 {
+  font-size: 1.55rem;
+}
+
+.publication-topics ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.publication-topics ul li {
+  padding: 0.55rem 0;
+  border-bottom: 1px solid #d1cdc4;
+  font-size: 0.86rem;
+  color: var(--texto);
+}
+
+.profile-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--linea);
+}
+.profile-links p {
+  display: contents;
+}
+.profile-links a {
+  min-height: 54px;
+  padding: 0.8rem 0;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--linea);
+  font-weight: 500;
+}
+
+.portal-note {
+  padding: 1.25rem 1rem;
+  border-top: 1px solid var(--linea);
+  font-size: 0.85rem;
+  color: var(--gris);
+}
+.portal-note p {
+  margin: 0;
+}
+
+/* ── Atención psicológica ── */
+.clinic-hero,
+.clinic-section,
+.clinic-contact {
+  max-width: 780px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.clinic-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 210px;
+  gap: 3rem;
+  align-items: center;
+  padding: 2.75rem 1rem 3rem;
+  border-bottom: 1px solid var(--linea-suave);
+}
+
+.clinic-hero-copy {
+  font-family: var(--serif);
+  font-size: 1.08rem;
+  line-height: 1.75;
+  color: var(--texto-destacado);
+}
+.clinic-hero-copy > p:first-child {
+  font-size: 1.18rem;
+  color: var(--tinta);
+}
+
+.availability-note {
+  margin: 1.75rem 0 1.25rem;
+  padding: 0.75rem 0 0.75rem 1rem;
+  border-left: 3px solid var(--verde);
+  font-family: var(--sans);
+  font-size: 0.92rem;
+  color: var(--texto-destacado);
+}
+.availability-note p {
+  margin: 0;
+}
+
+.profile-placeholder {
+  min-height: 245px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  border: 1px solid var(--linea);
+  background-color: var(--fondo-suave);
+  color: var(--gris);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.profile-monogram {
+  font-family: var(--serif);
+  font-size: 4.5rem;
+  font-weight: 300;
+  line-height: 1;
+  color: #858d79;
+}
+
+.action-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+.action-group p {
+  display: contents;
+}
+
+.action-primary,
+.action-secondary {
+  display: inline-flex;
+  min-height: 44px;
+  padding: 0.65rem 1rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--verde);
+  border-radius: 2px;
+  font-family: var(--sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.action-primary {
+  background-color: var(--verde);
+  color: #fff;
+}
+.action-primary:hover {
+  border-color: var(--verde-oscuro);
+  background-color: var(--verde-oscuro);
+  color: #fff;
+}
+
+.action-secondary {
+  background-color: transparent;
+  color: var(--verde-oscuro);
+}
+.action-secondary:hover {
+  background-color: #ebe9e3;
+  color: var(--verde-oscuro);
+}
+
+.clinic-section {
+  padding: 2.5rem 1rem;
+  border-bottom: 1px solid var(--linea-suave);
+}
+.clinic-section h2 {
+  margin-bottom: 1.25rem;
+  font-size: 1.55rem;
+}
+.clinic-section > p:last-child {
+  margin-bottom: 0;
+}
+
+.reasons-list ul {
+  columns: 2;
+  column-gap: 3rem;
+  margin: 1.5rem 0;
+}
+.reasons-list ul li {
+  break-inside: avoid;
+  margin-bottom: 0.65rem;
+}
+
+.clinic-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  margin: 1.5rem 0;
+  border-top: 1px solid var(--linea);
+}
+
+.detail-item {
+  padding: 1.25rem 1.25rem 1.25rem 0;
+  border-bottom: 1px solid var(--linea);
+}
+.detail-item:nth-child(odd) {
+  padding-right: 2rem;
+}
+.detail-item h3 {
+  margin-bottom: 0.45rem;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--tinta);
+}
+.detail-item p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--texto);
+}
+
+.professional-note {
+  background-color: var(--fondo-suave);
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+.faq-section h3 {
+  margin-top: 1.75rem;
+  margin-bottom: 0.4rem;
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--tinta);
+}
+.faq-section h3:first-of-type {
+  margin-top: 0;
+}
+.faq-section p {
+  color: var(--texto);
+}
+
+.clinic-contact {
+  padding: 2.75rem 1rem 1rem;
+}
+.clinic-contact h2 {
+  margin-bottom: 0.75rem;
+  font-size: 1.55rem;
+}
+.clinic-contact .action-group {
+  margin: 1.5rem 0 2rem;
+}
+
+.emergency-note {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--linea);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--texto);
+}
+.emergency-note p {
+  margin: 0;
+}
+
+@media (max-width: 767.98px) {
+  #contenido {
+    padding-top: 1.75rem;
+  }
+  .hero {
+    padding-top: 2rem;
+  }
+  .clinic-details,
+  .area-gateway,
+  .landing-footer,
+  .portal-directory,
+  .research-lines,
+  .resource-list,
+  .portal-feature,
+  .profile-links {
+    grid-template-columns: 1fr;
+  }
+  .area-gateway {
+    gap: 1.5rem;
+    padding-top: 1.75rem;
+  }
+  .area-panel {
+    min-height: 260px;
+    border-left: 1px solid var(--linea);
+  }
+  .landing-footer {
+    gap: 1.5rem;
+  }
+  .portal-directory,
+  .research-lines {
+    gap: 2rem;
+    padding-top: 2rem;
+  }
+  .portal-feature {
+    gap: 1.5rem;
+    padding: 1.5rem 1rem;
+  }
+  .clinic-hero {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding-top: 2rem;
+  }
+  .profile-placeholder {
+    min-height: 180px;
+  }
+  .reasons-list ul {
+    columns: 1;
+  }
+  .detail-item,
+  .detail-item:nth-child(odd) {
+    padding-right: 0;
+  }
+  .professional-note {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .action-primary,
+  .action-secondary {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Al imprimir ── */
+@media print {
+  :root {
+    font-size: 11pt;
+  }
+  sitio-menu {
+    position: static;
+  }
+}

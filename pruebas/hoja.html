@@ -1,0 +1,21 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Hoja de contactos</title>
+<style>html{overflow-y:scroll}body{margin:0;background:#777;font:12px sans-serif}#h{display:flex;flex-wrap:wrap;gap:6px;padding:4px}
+.m{position:relative;overflow:hidden;background:#fff}.m iframe{border:0;transform-origin:0 0;position:absolute;left:0;top:0}
+.m b{position:absolute;right:0;top:0;background:#000;color:#fff;font-size:13px;padding:1px 5px;z-index:2}</style>
+<div id="h" aria-hidden="true"></div><pre id="e">cargando</pre>
+<script>
+// ?base=<prefijo>&clase=emocion/x&q=<query clase>&desde=1&n=16&w=1280&h=720&cols=4&sim=deuteranopia
+const p=new URLSearchParams(location.search),g=(k,d)=>p.get(k)??d;
+const base=g('base','../'),clase=g('clase'),q=g('q',''),n=+g('n',16),desde=+g('desde',1),W=+g('w',1280),H=+g('h',720),cols=+g('cols',4);
+const lista=g('lista','')?g('lista').split(','):Array.from({length:n},(_,i)=>desde+i);
+const ancho=Math.floor((document.documentElement.clientWidth-8-6*(cols))/cols),s=ancho/W;let listos=0;
+const sim=g('sim','');
+if(sim){const M={protanopia:"0.152286 1.052583 -0.204868 0 0 0.114503 0.786281 0.099216 0 0 -0.003882 -0.048116 1.051998 0 0",deuteranopia:"0.367322 0.860646 -0.227968 0 0 0.280085 0.672501 0.047413 0 0 -0.011820 0.042940 0.968881 0 0",tritanopia:"1.255528 -0.076749 -0.178779 0 0 -0.078411 0.930809 0.147602 0 0 0.004733 0.691367 0.303900 0 0",acromatopsia:"0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0"}[sim];
+document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute"><filter id="f" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="${M} 0 0 0 1 0"/></filter></svg>`);h.style.filter='url(#f)';}
+setTimeout(()=>{for(const i of lista){const m=document.createElement('div');m.className='m';m.style=`width:${ancho}px;height:${Math.round(H*s)}px`;
+const f=document.createElement('iframe');f.width=W;f.height=H;f.style.transform=`scale(${s})`;const [cl,num]=String(i).includes(':')?String(i).split(':'):[clase,i];f.src=`${base}presentaciones/${cl}.html${q?'?'+q:''}#/${num-1}`;
+f.onload=async()=>{const w=f.contentWindow;for(let k=0;k<100&&!(w.Reveal&&w.Reveal.isReady());k++)await new Promise(r=>setTimeout(r,100));
+ try{const st=w.document.createElement('style');st.textContent='.reveal .slides .fragment{opacity:1!important;visibility:visible!important}';w.document.head.append(st);}catch(e){}
+ await new Promise(r=>setTimeout(r,1500));if(q.includes('view=print')){const pg=w.document.querySelectorAll('.pdf-page')[num-1];if(pg)w.scrollTo(0,pg.offsetTop)}listos++;if(listos>=lista.length)e.textContent='TODO LISTO';};
+m.append(f);m.insertAdjacentHTML('beforeend',`<b>${i}</b>`);h.append(m);}},2500);
+</script>

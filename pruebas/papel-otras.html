@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><title>cargando</title><body style="margin:0;font:13px monospace;background:#777"><pre id="o" style="margin:0;padding:6px;background:#222;color:#fff;white-space:pre-wrap">espere</pre><div id="z" style="display:flex;gap:6px;align-items:flex-start"></div>
+<script>
+const C={f1:"clases-favaloro/clase-1/index.html",f2:"clases-favaloro/clase-2/index.html",f3:"clases-favaloro/clase-3/index.html",f4:"clases-favaloro/clase-4/index.html",ar:"presentaciones_uai/clase-areas-psi/index.html",co:"presentaciones_uai/tallerI/clase-continuacion/index.html",c1:"presentaciones_uai/tallerI/clase1.html",re:"presentaciones_uai/tallerI/regulacion-ejercicio-profesional.html",c6:"presentaciones_uai/tallerI/clase6/index.html",cp:"presentaciones_uai/tallerI/clase_competencias/index.html",fo:"presentaciones_uai/tallerI/clase-formacion-psicologos/formacion-psicologos.html",mu:"presentaciones_uai/tallerTesis/muestreo-recoleccion.html",fu:"presentaciones_uai/taller_III/clase-fuentes-informacion-psicologica.html",p2:"presentaciones_PI2026/clase2/clase-02-marco-teorico.html",p3:"presentaciones_PI2026/clase3.html"};
+const q=new URLSearchParams(location.search),op=q.get("op")||"?dislexia&daltonismo",e=+(q.get("e")||.24),desde=+(q.get("d")||0);
+const espera=ms=>new Promise(r=>setTimeout(r,ms));
+async function una(k,W){const caja=document.createElement("div");const f=document.createElement("iframe");
+ f.style.cssText=`width:${W}px;height:${W*9/16*8}px;border:0;transform:scale(${e});transform-origin:0 0`;caja.style.cssText=`width:${W*e}px;height:${W*9/16*8*e}px;overflow:hidden`;
+ f.style.height="720px";const l=new Promise(r=>f.onload=r);f.src="../"+C[k]+op;caja.append(f);z.append(caja);await l;await espera(900);
+ const d=f.contentDocument,v=f.contentWindow;v.dispatchEvent(new v.Event("beforeprint"));
+ for(const h of d.styleSheets){let r=[];try{r=h.cssRules}catch{}for(const x of r)if(x instanceof v.CSSMediaRule){if(x.media.mediaText=="print")x.media.mediaText="all";else if(/max-width/.test(x.media.mediaText))x.media.mediaText="not all"}}
+ f.style.height=W*9/16*8+"px";await espera(300);
+ const S=[...d.querySelectorAll(".slide")];const mal=[];let min=99;
+ S.forEach((s,i)=>{const R=s.getBoundingClientRect(),p=s.querySelector(".slide-footer"),pr=p?p.getBoundingClientRect().top:R.bottom;let n=0;for(const t of s.querySelectorAll("*")){if(t.closest("svg,aside,.notes,.speaker-notes,.sr-only,.visually-hidden,.slide-footer")||![...t.childNodes].some(c=>c.nodeType==3&&c.data.trim()))continue;const r=t.getBoundingClientRect();if(!r.width)continue;min=Math.min(min,parseFloat(v.getComputedStyle(t).fontSize));if(r.bottom>pr+3||r.right>R.right+3)n++}if(n||!R.height)mal.push(i+1+":"+n+(R.height?"":" sin alto"))});
+ S[desde]?.scrollIntoView();
+ const doble=S.filter(s=>s.classList.contains("lectura-desplaza")).length;
+ v.__fin=()=>v.dispatchEvent(new v.Event("afterprint"));
+ return `${k}: filminas ${S.length}, se pasan [${mal.join(" ")}], letra minima ${min.toFixed(0)}, con desplazamiento ${doble}`}
+(async()=>{await espera(2500);const r=[];for(const [k,W] of [["f1",1440],["f3",1440],["f4",1440],["ar",1600],["co",1600]].filter(x=>!q.get("c")||q.get("c").split(",").includes(x[0]))){r.push(await una(k,W));o.textContent=r.join("\n")}document.title="listo"})()
+</script>

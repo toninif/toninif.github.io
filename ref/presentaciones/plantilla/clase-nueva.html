@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+  <!--
+    Punto de partida para una clase nueva. Este archivo no se publica.
+
+    1. Copiá este archivo a la carpeta del curso, por ejemplo
+       presentaciones/emocion/13-clase-nueva.html
+    2. Cambiá los textos que siguen, del título al final.
+    3. Agregá el enlace en el index.html de esa carpeta.
+
+    Cada <section> es una filmina. Para sumar una, copiá otra entera y cambiale el id,
+    que es el nombre con el que aparece en la dirección.
+  -->
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Clase 13 · Título de la clase – Fernando Tonini</title>
+    <meta property="og:title" content="Clase 13 · Título de la clase – Fernando Tonini">
+    <meta property="og:description" content="Una línea que cuente de qué trata">
+    <meta property="og:site_name" content="Fernando Tonini">
+    <meta name="twitter:card" content="summary">
+    <link rel="stylesheet" href="../../recursos/clase/base.css">
+    <!--
+      Estilo del curso. Los otros son
+      ../psico_general/psico-general-style.css
+      ../seminario_II/seminario-uai-style.css
+      ../taller-tesis-uai/taller-tesis-style.css
+      Cada uno tiene sus propias cajas y portadas. Lo más simple para esos cursos es
+      copiar una clase del mismo curso en lugar de este archivo.
+    -->
+    <link rel="stylesheet" href="../emocion/clase1-style.css">
+    <link rel="stylesheet" href="../../recursos/clase/controles.css">
+  </head>
+  <body>
+    <!-- El texto de data-pie aparece abajo en todas las filminas. -->
+    <div class="reveal" data-pie="Psicología de la Motivación y Emoción · UP" data-ancho="1280" data-alto="720">
+      <div class="slides">
+        <section id="portada">
+          <div class="tapa-triangulo"></div>
+          <div class="tapa">
+            <p><span class="tapa-materia">Psicología de la Motivación y Emoción</span></p>
+            <p><span class="tapa-titulo">Título de la clase</span></p>
+            <p><br></p>
+            <p>
+              <span style="color: #a09585; font-size: 0.5em">Clase 13 · Dr.&nbsp;Fernando Tonini</span>
+            </p>
+          </div>
+        </section>
+
+        <section id="parte-1">
+          <div class="separador">
+            <div>
+              <div class="separador-tema">Parte 1</div>
+              <div class="separador-titulo">Nombre de la primera parte</div>
+            </div>
+          </div>
+        </section>
+
+        <section id="texto-y-lista">
+          <h2>Texto y lista</h2>
+          <p>Un párrafo con una palabra <strong>destacada</strong>.</p>
+          <ul>
+            <li>Primer punto</li>
+            <li>Segundo punto</li>
+          </ul>
+          <div class="caja-dorada">
+            <p>Una idea para remarcar.</p>
+          </div>
+        </section>
+
+        <section id="paso-a-paso">
+          <h2>Paso a paso</h2>
+          <p>Lo que lleva la clase fragment aparece al avanzar.</p>
+          <ul>
+            <li class="fragment">Aparece primero</li>
+            <li class="fragment">Aparece después</li>
+          </ul>
+        </section>
+
+        <section id="dos-columnas">
+          <h2>Dos columnas</h2>
+          <div class="cols-2">
+            <div class="tarjeta">
+              <h4>Izquierda</h4>
+              <p>Texto de la primera tarjeta.</p>
+            </div>
+            <div class="tarjeta">
+              <h4>Derecha</h4>
+              <p>Texto de la segunda tarjeta.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="imagen">
+          <h2>Una imagen</h2>
+          <!-- Con la clase ampliable, la imagen se agranda al tocarla. -->
+          <figure class="centrada">
+            <img data-src="../emocion/img/russell.png" alt="Qué muestra la imagen" style="width: 45%" class="ampliable">
+          </figure>
+        </section>
+
+        <section id="grafico">
+          <h2>Un gráfico</h2>
+          <!--
+            El botón Aa, con las opciones para dislexia y daltonismo, ya viene en la clase.
+            Solo hace falta pensar en lo que se distingue por el color:
+            · data-daltonismo es la imagen que se muestra con esa opción encendida, con
+              nombres, formas o trazos distintos. Si el gráfico no depende del color, no va.
+            · <span class="solo-daltonismo" hidden>, dentro de un párrafo, es un texto que
+              aparece solo con esa opción.
+          -->
+          <figure class="centrada">
+            <img data-src="../emocion/img/graficos/10-dibujo-en-espejo.png" data-daltonismo="../emocion/img/graficos/10-dibujo-en-espejo-daltonismo.png" alt="Qué muestra el gráfico" style="width: 65%" class="ampliable">
+          </figure>
+        </section>
+
+        <section id="diagrama">
+          <h2>Un diagrama</h2>
+          <!-- Se escribe como texto. La guía está en mermaid.js.org -->
+          <pre class="mermaid">
+flowchart LR
+  A[Situación] --> B[Evaluación]
+  B --> C[Emoción]
+          </pre>
+        </section>
+
+        <section id="aviso">
+          <h2>Un aviso y notas para vos</h2>
+          <div class="callout callout-important">
+            <p>Un recuadro para lo que no se puede pasar por alto.</p>
+          </div>
+          <!-- Las notas se ven solamente en la vista del orador, con la tecla S. -->
+          <aside class="notes">
+            <p>Lo que quiero acordarme de decir.</p>
+          </aside>
+        </section>
+      </div>
+    </div>
+    <script src="../../recursos/clase/clase.js"></script>
+  </body>
+</html>

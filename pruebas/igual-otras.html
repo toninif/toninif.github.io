@@ -1,0 +1,34 @@
+<!doctype html><meta charset="utf-8"><title>cargando</title><body style="margin:0;font:14px monospace"><pre id="o" style="margin:8px">espere</pre>
+<div id="z" style="position:fixed;left:3000px;top:0"></div>
+<script>
+const C={f1:"clases-favaloro/clase-1/index.html",f2:"clases-favaloro/clase-2/index.html",f3:"clases-favaloro/clase-3/index.html",f4:"clases-favaloro/clase-4/index.html",ar:"presentaciones_uai/clase-areas-psi/index.html",co:"presentaciones_uai/tallerI/clase-continuacion/index.html",c1:"presentaciones_uai/tallerI/clase1.html",re:"presentaciones_uai/tallerI/regulacion-ejercicio-profesional.html",c6:"presentaciones_uai/tallerI/clase6/index.html",cp:"presentaciones_uai/tallerI/clase_competencias/index.html",fo:"presentaciones_uai/tallerI/clase-formacion-psicologos/formacion-psicologos.html",mu:"presentaciones_uai/tallerTesis/muestreo-recoleccion.html",fu:"presentaciones_uai/taller_III/clase-fuentes-informacion-psicologica.html",p2:"presentaciones_PI2026/clase2/clase-02-marco-teorico.html",p3:"presentaciones_PI2026/clase3.html"};
+const q=new URLSearchParams(location.search),w=+(q.get("w")||1280),h=+(q.get("h")||720),modo=q.get("modo")||"apagado";
+const espera=ms=>new Promise(r=>setTimeout(r,ms));
+localStorage.removeItem("clase-lectura");
+const PROPS=["color","backgroundColor","fontSize","fontFamily","letterSpacing","lineHeight","display","opacity","visibility","transform","borderTopColor","overflowY"];
+function abrir(src){const f=document.createElement("iframe");f.style.cssText=`width:${w}px;height:${h}px;border:0;visibility:hidden`;const l=new Promise(r=>f.onload=r);f.src=src;z.append(f);return l.then(()=>f)}
+const tecla=v=>{if(v.Reveal){v.Reveal.next();return}v.document.body.dispatchEvent(new v.KeyboardEvent("keydown",{key:"ArrowRight",bubbles:true,cancelable:true}))};
+const foto=(f)=>{const d=f.contentDocument,v=f.contentWindow;return [...d.querySelectorAll("body, body *")].filter(n=>!n.closest("#lectura")&&n.tagName!="SCRIPT").map(n=>{const r=n.getBoundingClientRect(),c=v.getComputedStyle(n);return [n.tagName+"."+(n.className.baseVal??n.className),[r.left,r.top,r.width,r.height].map(x=>Math.round(x)).join(),...PROPS.map(p=>c[p])]})};
+async function una(k){
+ const [a,b]=await Promise.all([abrir("../orig/"+C[k]),abrir("../"+C[k])]);
+ for(const f of [a,b]){const s=f.contentDocument.createElement("style");s.textContent="*,*::before,*::after{transition:none!important;animation:none!important}";f.contentDocument.head.append(s)}
+ for(const f of [a,b])f.contentWindow.Storage.prototype.setItem=()=>{};await espera(900);
+ if(modo=="vuelta"){ // encender, recorrer y apagar desde el panel
+   const N=b.contentDocument.querySelectorAll(".slide, .slides > section").length;const s=b.contentDocument.querySelector("#lectura").shadowRoot;for(const x of ["dislexia","daltonismo"])s.querySelector(`[name=${x}]`).click();await espera(300);
+   for(let i=0;i<N;i++){tecla(b.contentWindow);await espera(20)}
+   b.contentWindow.scrollTo(0,0);
+   for(const x of [...s.querySelectorAll("[name=tipo]")].reverse()){x.click();await espera(200)}for(const x of ["dislexia","daltonismo"]){const c=s.querySelector(`[name=${x}]`);if(c.checked)c.click()}
+   for(let i=0;i<N;i++){tecla(a.contentWindow);await espera(5)}
+   await espera(200)
+ }
+ const total=a.contentDocument.querySelectorAll(".slide, .slides > section").length;let dif=0,ej="",n=0;
+ for(let i=0;i<(modo=="vuelta"?1:total);i++){
+  const A=foto(a),B=foto(b);n+=A.length;if(A.length!=B.length){dif+=1000;ej=ej||`cantidad ${A.length} ${B.length} `+[...b.contentDocument.body.children].map(x=>x.tagName+"#"+x.id).join()}
+  for(let j=0;j<Math.min(A.length,B.length);j++)for(let p=1;p<A[j].length;p++)if(A[j][p]!==B[j][p]){dif++;ej=ej||`f${i+1} ${A[j][0]} ${p==1?"caja":PROPS[p-2]} ${A[j][p]} → ${B[j][p]}`}
+  tecla(a.contentWindow);tecla(b.contentWindow);await espera(40)}
+ const quedan=modo=="vuelta"?b.contentDocument.querySelectorAll("[class*=lectura]:not(#lectura *)").length:0;
+ a.remove();b.remove();return `${k}  filminas ${total}  comparados ${n}  distintos ${dif} ${quedan?"clases que quedan "+quedan:""} ${ej}`}
+(async()=>{await espera(2500);const ks=(q.get("c")||Object.keys(C).join()).split(",");const r=[];o.textContent="";let i=0;
+ async function hilo(){while(i<ks.length){const k=ks[i++];try{r.push(await una(k))}catch(e){r.push(k+" ERROR "+e)}o.textContent=r.sort().join("\n")}}
+ await Promise.all(Array.from({length:+(q.get('hilos')||3)},hilo));o.textContent+="\nTERMINADO";document.title="listo";localStorage.removeItem("clase-lectura")})()
+</script>

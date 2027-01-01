@@ -1,0 +1,28 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Igual</title>
+<style>body{font:13px monospace;margin:8px}iframe{position:absolute;left:0;top:0;border:0;opacity:.01;pointer-events:none}</style>
+<pre id="s" style="white-space:pre-wrap">cargando</pre>
+<script>
+// compara cada filmina de la vista de referencia (ref) con la de acá, con las opciones apagadas
+localStorage.removeItem('clase-lectura');const p=new URLSearchParams(location.search),g=(k,d)=>p.get(k)??d;const W=+g('w',1280),H=+g('h',720),par=+g('par',4);
+const ref=g('ref'),pausa=ms=>new Promise(r=>setTimeout(r,ms));const prende=g('prende','')==='1';
+let TODAS=[];
+async function abre(b,cl){const f=document.createElement('iframe');f.width=W;f.height=H;f.setAttribute('aria-hidden','true');f.style.visibility='hidden';f.src=`${b}presentaciones/${cl}.html`;document.body.append(f);await new Promise(r=>f.onload=r);const w=f.contentWindow,d=f.contentDocument;w.Storage.prototype.setItem=()=>{};
+ for(let k=0;k<200&&!(w.Reveal?.isReady?.());k++)await pausa(100);for(let k=0;k<200&&d.querySelector('pre.mermaid-js');k++)await pausa(100);await d.fonts?.ready;await pausa(700);return f}
+const foto=(f,i)=>{const w=f.contentWindow,d=f.contentDocument,out=[];const raiz=d.querySelector('.reveal');
+ for(const e of raiz.querySelectorAll('*')){if(e.closest('.lectura-boton,.lectura-sigue,.solo-daltonismo,.progress,.slide-menu-wrapper,.speaker-notes,.aria-status'))continue;const sec=e.closest('.slides section');if(sec&&!sec.classList.contains('present')&&!w.Reveal.isScrollView())continue;
+  const r=e.getBoundingClientRect(),c=w.getComputedStyle(e);if(e.closest('iframe'))continue;
+  const cl=(e.getAttribute('class')||'');out.push([e.tagName,cl.slice(0,40),r.left.toFixed(1),r.top.toFixed(1),r.width.toFixed(1),r.height.toFixed(1),c.color,c.backgroundColor,c.fontSize,c.fontFamily,c.fontStyle,c.fontWeight,c.letterSpacing,c.wordSpacing,c.lineHeight,c.textAlign,c.textTransform,c.opacity,c.fill,c.stroke,c.borderTopColor,c.borderLeftColor,c.textDecorationLine,c.mixBlendMode,(e.getAttribute('src')||'').split('/').pop()].join('¦'))}
+ return out};
+const res={};
+async function una(cl){const [a,b]=await Promise.all([abre(ref,cl),abre('../',cl)]);const RA=a.contentWindow.Reveal,RB=b.contentWindow.Reveal;const n=RA.getTotalSlides();const dif=[];let nodos=0;
+ if(n!==RB.getTotalSlides())dif.push('cantidad');
+ if(prende){const cs=b.contentDocument.querySelectorAll('.lectura-panel input');const pon=async(nom,v)=>{const c=[...cs].find(x=>x.name===nom);if(c.checked!==v){c.click();await pausa(350)}};for(const v of [true,false]){for(const nom of ['dislexia','daltonismo'])await pon(nom,v);if(v)for(const r of [...cs].filter(x=>x.name==='tipo').reverse()){r.click();await pausa(250)}}await pausa(300)}
+ for(let i=0;i<n;i++){RA.slide(i);RB.slide(i);
+  for(let k=0;k<30;k++){const im=[a,b].flatMap(f=>[...f.contentWindow.Reveal.getCurrentSlide().querySelectorAll('img')]);if(im.every(x=>x.complete&&x.src))break;await pausa(60)}
+  await pausa(30);let x,y,ok=false;for(let k=0;k<8;k++){x=foto(a,i);y=foto(b,i);if(x.length===y.length&&x.every((v,j)=>v===y[j])){ok=true;break}await pausa(150)}
+  nodos+=x.length;if(!ok){const j=x.findIndex((v,j)=>v!==y[j]);const A=(x[j]||'').split('¦'),B=(y[j]||'').split('¦');dif.push(`${i+1}[${x.length}/${y.length}] ${A[0]}.${A[1]} `+A.map((v,q)=>v!==B[q]?`${q}:${v}>${B[q]}`:'').filter(Boolean).slice(0,4).join(' '))}
+ }
+ res[cl]=`${cl} filminas=${n} nodos=${nodos} distintas=${dif.length} ${dif.slice(0,4).join(' || ')}`;a.remove();b.remove();s.textContent=Object.keys(res).length;}
+setTimeout(async()=>{const t=await (await fetch('medir.html')).text();TODAS=t.match(/TODAS="([^"]*)"/)[1].split(' ');const parte=g('parte','1/1').split('/').map(Number);const lista=g('clases')?g('clases').split(','):TODAS.filter((_,i)=>i%parte[1]===parte[0]-1);const cola=[...lista];
+ await Promise.all(Array.from({length:par},async()=>{while(cola.length){const c=cola.shift();try{await una(c)}catch(e){res[c]=c+' FALLA '+e.message}}}));s.textContent='TERMINADO\n'+lista.map(c=>res[c]).join('\n')},1500);
+</script>

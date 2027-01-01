@@ -1,0 +1,47 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Tipos</title>
+<style>body{font:13px monospace;margin:8px}iframe{position:absolute;left:0;top:0;border:0;opacity:.01;pointer-events:none}</style>
+<pre id="s" style="white-space:pre-wrap">cargando</pre>
+<script>
+// Por clase y tipo: cuántos pares de colores de una misma filmina se confunden al simular
+// ese tipo, antes y después de encender la opción. Y los textos que quedan con poco contraste.
+const p=new URLSearchParams(location.search),g=(k,d)=>p.get(k)??d;const W=+g('w',1280),H=+g('h',720),par=+g('par',4);
+const pausa=ms=>new Promise(r=>setTimeout(r,ms));
+const SIM={protan:[[.152286,1.052583,-.204868],[.114503,.786281,.099216],[-.003882,-.048116,1.051998]],deutan:[[.367322,.860646,-.227968],[.280085,.672501,.047413],[-.01182,.04294,.968881]],tritan:[[1.255528,-.076749,-.178779],[-.078411,.930809,.147602],[.004733,.691367,.3039]],acro:[[.2126,.7152,.0722],[.2126,.7152,.0722],[.2126,.7152,.0722]]};
+const DE={'rojo-verde':['deutan','protan'],'azul-amarillo':['tritan'],'sin-colores':['acro']};
+const lin=v=>(v/=255)<=.04045?v/12.92:((v+.055)/1.055)**2.4;
+const lab=([r,g,b])=>{const l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b),m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),s=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b);return[.2104542553*l+.793617785*m-.0040720468*s,1.9779984951*l-2.428592205*m+.4505937099*s,.0259040371*l+.7827717662*m-.808675766*s]};
+const sim=(c,t)=>{const x=c.map(lin);return lab(t?SIM[t].map(f=>Math.min(1,Math.max(0,f[0]*x[0]+f[1]*x[1]+f[2]*x[2]))):x)};
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
+const leer=t=>{const n=t.match(/[\d.]+/g)?.map(Number);return !n||n.length<3?null:t.startsWith('color(srgb')?[n[0]*255,n[1]*255,n[2]*255,n[3]??1]:[n[0],n[1],n[2],n[3]??1]};
+const lum=c=>{const[x,y,z]=c.map(lin);return .2126*x+.7152*y+.0722*z};const con=(a,b)=>{const[x,y]=[lum(a),lum(b)].sort((p,q)=>q-p);return(x+.05)/(y+.05)};
+const sobre=(a,b)=>[0,1,2].map(i=>a[i]*a[3]+b[i]*(1-a[3]));
+async function una(cl){
+ const f=document.createElement('iframe');f.width=W;f.height=H;f.setAttribute('aria-hidden','true');f.style.visibility='hidden';const sitio=!cl.includes('/index')&&!cl.startsWith('../');f.src=(cl.startsWith('../')?cl:`../presentaciones/${cl}.html`)+'?dislexia=0&daltonismo=0';document.body.append(f);await new Promise(r=>f.onload=r);const w=f.contentWindow,d=f.contentDocument;w.Storage.prototype.setItem=()=>{};
+ const err=[];w.addEventListener('error',e=>err.push(e.message));w.addEventListener('unhandledrejection',e=>err.push('P '+(e.reason&&e.reason.message)));
+ const R=()=>w.Reveal;if(sitio)for(let k=0;k<200&&!(w.Reveal?.isReady?.());k++)await pausa(100);for(let k=0;k<200&&d.querySelector('pre.mermaid-js');k++)await pausa(100);await d.fonts?.ready;await pausa(800);
+ const panel=sitio?d.querySelector('.lectura-panel'):d.querySelector('#lectura').shadowRoot.querySelector('.lectura-panel');
+ const filminas=sitio?[...d.querySelectorAll('.slides section')].filter(x=>!x.querySelector('section')):[...d.querySelectorAll(d.querySelector('script[data-filminas]')?.dataset.filminas??'.slide')];
+ const fondo=n=>{for(const capas=[];;n=n.parentElement){if(!n){return capas.reduceRight((a,c)=>sobre(c,a),[255,255,255])}let c=leer(w.getComputedStyle(n).backgroundColor)??[0,0,0,0];if(n.matches?.('.slides section')&&!c[3]&&n.dataset.backgroundColor){const i=R().getIndices(n);const b=R().getSlideBackground(i.h,i.v);c=leer(w.getComputedStyle(b).backgroundColor)}if(c[3])capas.push(c);if(c[3]>=1)return capas.reduceRight((a,c)=>sobre(c,a),[255,255,255])}};
+ const foto=()=>filminas.map(fi=>{const o=new Map();let i=0;for(const e of [fi,...fi.querySelectorAll('*')]){i++;if(e.closest('aside.notes,script,style,.MathJax_Preview,iframe,.ink-red,.ink-blue,.ink-green'))continue;const c=w.getComputedStyle(e);const t=[...e.childNodes].some(x=>x.nodeType===3&&x.data.trim());const S=e instanceof w.SVGElement;
+   if(t){const k=leer(S?c.fill:c.color);if(k&&k[3]>.3)o.set('T'+i,[k.slice(0,3),e,S])}
+   const b=leer(S?c.fill:c.backgroundColor);if(b&&b[3]>.5&&!(S&&t)&&c.fill!=='none')o.set('F'+i,[b.slice(0,3),e,S]);
+   if(!S)for(const l of ['left','top','bottom'])if(parseFloat(c.getPropertyValue(`border-${l}-width`))>=2){const q=leer(c.getPropertyValue(`border-${l}-color`));if(q&&q[3]>.5)o.set('B'+i+l,[q.slice(0,3),e,S])}
+   if(S&&c.stroke!=='none'){const q=leer(c.stroke);if(q&&q[3]>.5)o.set('S'+i,[q.slice(0,3),e,S])}}return o});
+ const pon=async v=>{const c=panel.querySelector('[name=daltonismo]');if(c.checked!==!!v){c.click();await pausa(150)}if(v){panel.querySelector(`[value=${v}]`).click();await pausa(250)}};
+ const base=foto();let sal=[];
+ for(const t of Object.keys(DE)){await pon(t);const fin=foto();
+  let cambian=0,poco=[],antes=0,despues=0,ej=[];
+  filminas.forEach((_,n)=>{const A=base[n],B=fin[n];if([...A].some(([k,v])=>B.has(k)&&dist(sim(v[0]),sim(B.get(k)[0]))>.04))cambian++;
+   if(![...A].length)return;
+   const clases={};for(const[k,v]of A)if(B.has(k))(clases[k[0]]??=[]).push([v[0],B.get(k)[0],v[1]]);
+   for(const ls of Object.values(clases)){const u=[...new Map(ls.map(x=>[x[0].join(),x])).values()];for(let i=0;i<u.length;i++)for(let j=0;j<i;j++){const no=dist(sim(u[i][0]),sim(u[j][0]));if(no<.13)continue;for(const q of DE[t]){if(dist(sim(u[i][0],q),sim(u[j][0],q))<.06)antes++;if(dist(sim(u[i][1],q),sim(u[j][1],q))<.06){despues++;ej.push(`${n+1}:${u[i][0].map(Math.round)}|${u[j][0].map(Math.round)}>${u[i][1].map(Math.round)}|${u[j][1].map(Math.round)} ${q}`)}}}}
+   if(sitio||filminas[n].offsetWidth)for(const[k,v]of B)if(k[0]==='T'&&!v[2]){const e=v[1];const c=leer(w.getComputedStyle(e).color);const fo=fondo(e);const r=con(sobre(c,fo),fo);if(r<4.4)poco.push(`${n+1}:${e.textContent.trim().slice(0,14)}=${r.toFixed(1)}`)}});
+  sal.push(`   ${t}: cambian ${cambian}/${filminas.length} · pares que se confunden ${antes}→${despues} ${[...new Set(ej)].slice(0,3).join(' ; ')} · poco contraste ${poco.length} ${poco.slice(0,3).join(' ; ')}`)}
+ await pon(false);const otra=foto();let dif=0,dj=[];base.forEach((A,n)=>{for(const[k,v]of A)if(!otra[n].has(k)||otra[n].get(k)[0].join()!==v[0].join()){dif++;dj.push(`${n+1}:${k}:${v[1].tagName}.${v[1].getAttribute('class')}:${v[0]}>${otra[n].get(k)?.[0]}`)}});
+ f.remove();return `${cl} al apagar ${dif} distintos ${dj.slice(0,6).join(' ; ')} ${err.slice(0,2).join(';')}\n${sal.join('\n')}`;
+}
+setTimeout(async()=>{const t=await (await fetch('medir.html')).text();const S=t.match(/TODAS="([^"]*)"/)[1].split(' ');const O=(await (await fetch('otras.html')).text()).match(/"[^"]*clases-favaloro[^"]*"/)?.[0];
+ const OT=['clases-favaloro/clase-1/index.html','clases-favaloro/clase-2/index.html','clases-favaloro/clase-3/index.html','clases-favaloro/clase-4/index.html','presentaciones_uai/clase-areas-psi/index.html','presentaciones_uai/tallerI/clase-continuacion/index.html','presentaciones_uai/tallerI/clase1.html','presentaciones_uai/tallerI/clase6/index.html','presentaciones_uai/tallerI/regulacion-ejercicio-profesional.html','presentaciones_uai/tallerI/clase-formacion-psicologos/formacion-psicologos.html','presentaciones_uai/tallerI/clase_competencias/index.html','presentaciones_uai/tallerTesis/muestreo-recoleccion.html','presentaciones_uai/taller_III/clase-fuentes-informacion-psicologica.html','presentaciones_PI2026/clase2/clase-02-marco-teorico.html','presentaciones_PI2026/clase3.html'].map(x=>'../'+x);
+ const parte=g('parte','1/1').split('/').map(Number);const lista=g('clases')?g('clases').split(','):(g('otras')?OT:S).filter((_,i)=>i%parte[1]===parte[0]-1);const res={};const cola=[...lista];
+ await Promise.all(Array.from({length:par},async()=>{while(cola.length){const c=cola.shift();try{res[c]=await una(c)}catch(e){res[c]=c+' FALLA '+e.stack.slice(0,300)}s.textContent=Object.keys(res).length+'/'+lista.length}}));s.textContent='TERMINADO\n'+lista.map(c=>res[c]).join('\n')},800);
+</script>

@@ -1,0 +1,15 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Muestra</title>
+<style>body{margin:0;font:12px Arial;background:#777}.g{display:grid;grid-template-columns:repeat(var(--c),1fr);gap:4px}.c{position:relative;overflow:hidden;background:#fff}iframe{border:0;transform-origin:0 0;position:absolute;left:0;top:0}svg{position:absolute;width:0;height:0}</style>
+<svg aria-hidden="true"><filter id="deutan" color-interpolation-filters="linearRGB"><feColorMatrix values=".367322 .860646 -.227968 0 0 .280085 .672501 .047413 0 0 -.01182 .04294 .968881 0 0 0 0 0 1 0"/></filter><filter id="protan" color-interpolation-filters="linearRGB"><feColorMatrix values=".152286 1.052583 -.204868 0 0 .114503 .786281 .099216 0 0 -.003882 -.048116 1.051998 0 0 0 0 0 1 0"/></filter><filter id="tritan" color-interpolation-filters="linearRGB"><feColorMatrix values="1.255528 -.076749 -.178779 0 0 -.078411 .930809 .147602 0 0 .004733 .691367 .3039 0 0 0 0 0 1 0"/></filter><filter id="acro" color-interpolation-filters="linearRGB"><feColorMatrix values=".2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 0 0 0 1 0"/></filter></svg>
+<div class="g"></div><p id="s">cargando</p>
+<script>
+// v=clase@filmina@tipo@simulacion,...   c=columnas
+const p=new URLSearchParams(location.search);const V=p.get('v').split(',').map(x=>x.split('@')),C=+(p.get('c')??3);const pausa=ms=>new Promise(r=>setTimeout(r,ms));
+const g=document.querySelector('.g');g.style.setProperty('--c',C);const A=(innerWidth-4*(C-1))/C,W=+(p.get('w')??1280),H=+(p.get('h')??720),E=A/W;
+(async()=>{await pausa(3000);const fs=V.map(([cl,,,sim])=>{const d=document.createElement('div');d.className='c';d.style.height=H*E+'px';if(sim)d.style.filter=`url(#${sim})`;const f=document.createElement('iframe');f.width=W;f.height=H;f.style.transform=`scale(${E})`;f.setAttribute('aria-hidden','true');f.src=(cl.includes('.html')?'../'+cl:`../presentaciones/${cl}.html`)+'?daltonismo=0&dislexia='+(p.get('dislexia')??0);d.append(f);g.append(d);return f});
+ await Promise.all(fs.map(f=>new Promise(r=>f.onload=r)));await pausa(2500);
+ for(const[i,f]of fs.entries()){const w=f.contentWindow,d=f.contentDocument;w.Storage.prototype.setItem=()=>{};const[cl,n,tipo]=V[i];const sitio=!cl.includes('.html');const panel=sitio?d.querySelector('.lectura-panel'):d.querySelector('#lectura').shadowRoot.querySelector('.lectura-panel');
+  if(w.Reveal)w.Reveal.slide(+n-1);else for(let k=1;k<+n;k++){d.body.dispatchEvent(new w.KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true,cancelable:true}));await pausa(30)}
+  if(tipo&&tipo!=='no'){panel.querySelector('[name=daltonismo]').click();await pausa(80);panel.querySelector(`[value=${tipo}]`).click()}if(p.get('panel'))(sitio?d.querySelector('.lectura-boton'):d.querySelector('#lectura').shadowRoot.querySelector('.boton')).click()}
+ await pausa(1500);s.textContent='TERMINADO'})()
+</script>

@@ -1,0 +1,36 @@
+<!doctype html><meta charset="utf-8"><title>cargando</title><body style="margin:0;font:13px/1.35 monospace"><pre id="o" style="margin:8px;white-space:pre-wrap">espere</pre><div id="z" style="position:fixed;left:3000px;top:0"></div>
+<script>
+const C={f1:"clases-favaloro/clase-1/index.html",f2:"clases-favaloro/clase-2/index.html",f3:"clases-favaloro/clase-3/index.html",f4:"clases-favaloro/clase-4/index.html",ar:"presentaciones_uai/clase-areas-psi/index.html",co:"presentaciones_uai/tallerI/clase-continuacion/index.html",c1:"presentaciones_uai/tallerI/clase1.html",re:"presentaciones_uai/tallerI/regulacion-ejercicio-profesional.html",c6:"presentaciones_uai/tallerI/clase6/index.html",cp:"presentaciones_uai/tallerI/clase_competencias/index.html",fo:"presentaciones_uai/tallerI/clase-formacion-psicologos/formacion-psicologos.html",mu:"presentaciones_uai/tallerTesis/muestreo-recoleccion.html",fu:"presentaciones_uai/taller_III/clase-fuentes-informacion-psicologica.html",p2:"presentaciones_PI2026/clase2/clase-02-marco-teorico.html",p3:"presentaciones_PI2026/clase3.html"};
+const q=new URLSearchParams(location.search),w=+(q.get("w")||1280),h=+(q.get("h")||720),op=q.get("op")||"?dislexia&opendyslexic=0&daltonismo=0";
+const espera=ms=>new Promise(r=>setTimeout(r,ms));
+const tecla=v=>{if(v.Reveal){v.Reveal.next();return}v.document.body.dispatchEvent(new v.KeyboardEvent("keydown",{key:"ArrowRight",bubbles:true,cancelable:true}))};
+const AP="aside:not(.gutter),.notes,.speaker-notes,.sr-only,.visually-hidden,details:not([open])>:not(summary)";
+async function una(k){
+ const f=document.createElement("iframe");f.style.cssText=`width:${w}px;height:${h}px;border:0`;const l=new Promise(r=>f.onload=r);f.src="../"+C[k]+op;z.append(f);await l;
+ const d=f.contentDocument,v=f.contentWindow;
+ if(q.get("axe")){const s=d.createElement("script");s.src=new URL("axe.min.js",location.href);const c=new Promise(r=>s.onload=r);d.head.append(s);await c}
+ await espera(900);
+ const S=[...d.querySelectorAll(".slide, .slides > section")];const vistas=new Set();let baja=0,min=99;const mal=[],con=[];let lento=0,fuera=0;
+ const act=()=>S.find(x=>x.matches(".active,.is-active,.present"))||S.find(x=>!x.hidden&&x.offsetWidth);
+ let quieto=0;
+ while(quieto<(v.Reveal?14:2)){
+  const s=act(),i=S.indexOf(s);if(vistas.has(i)){quieto++}else{quieto=0;vistas.add(i);
+  const R=s.getBoundingClientRect(),K=R.width/s.offsetWidth;
+  if(s.classList.contains("lectura-desplaza")||(!s.classList.contains("lectura-desplaza")&&d.scrollingElement.scrollHeight>v.innerHeight+8)||[s,...s.children].some(x=>/auto|scroll/.test(v.getComputedStyle(x).overflowY)&&x.scrollHeight>x.clientHeight+8))baja++;
+  const p=s.querySelector(".slide-footer"),pr=p&&v.getComputedStyle(p).position=="absolute"?p.getBoundingClientRect().top:1e9;let a="";
+  for(const n of s.querySelectorAll("*")){if(n.closest("svg")||n.closest(AP)||n.closest(".slide-footer")||![...n.childNodes].some(c=>c.nodeType==3&&c.data.trim()))continue;
+   const t=d.createRange();t.selectNodeContents(n);const r=t.getBoundingClientRect();if(!r.width)continue;min=Math.min(min,parseFloat(v.getComputedStyle(n).fontSize)*(K||1));
+   let c=n,cos=false;for(;c&&c!==s;c=c.parentElement)if(/auto|scroll/.test(v.getComputedStyle(c).overflowX)&&c.scrollWidth>c.clientWidth+1)cos=true;
+   if(!cos&&r.right>Math.min(v.innerWidth,R.right)+2)a+=" derecha:"+n.textContent.trim().slice(0,14);
+   if(r.bottom>pr+3)a+=" pie:"+n.textContent.trim().slice(0,14);
+   for(const h of n.childNodes)if(h.nodeType==3)for(const m of h.data.matchAll(/[^\s\-–—\/]{2,}/g)){t.setStart(h,m.index);t.setEnd(h,m.index+m[0].length);const q=[...t.getClientRects()];if(q.length>1&&q.some(x=>x.top>q[0].top+q[0].height/2))a+=" partida:"+m[0].slice(0,16)}}
+  if(a)mal.push(`${i+1}${a.slice(0,90)}`);
+  if(q.get("axe")){const x=await v.axe.run(s,{runOnly:["color-contrast"],resultTypes:["violations"]});for(const y of x.violations)con.push(`${i+1}: ${y.nodes.length} ${y.nodes[0].target} ${y.nodes[0].any[0]?.data?.contrastRatio} ${y.nodes[0].any[0]?.data?.fgColor}/${y.nodes[0].any[0]?.data?.bgColor}`)}
+  }
+  const t0=performance.now();tecla(v);await espera(15);lento=Math.max(lento,performance.now()-t0-15)}
+ f.remove();
+ return `${k} vistas ${vistas.size}/${S.length} siguen abajo ${baja} letra min ${min.toFixed(0)} paso mas lento ${lento.toFixed(0)}ms`+(mal.length?`\n    ${mal.length} con algo: ${mal.slice(0,+(q.get("n")||6)).join(" | ")}`:"")+(con.length?`\n    contraste: ${con.slice(0,4).join(" | ")} (${con.length})`:"")}
+(async()=>{await espera(2500);const ks=(q.get("c")||Object.keys(C).join()).split(",");const r={};let i=0;const t=performance.now();
+ async function hilo(){while(i<ks.length){const k=ks[i++];try{r[k]=await una(k)}catch(e){r[k]=k+" ERROR "+e.message}o.textContent=op+" "+w+"x"+h+" "+((performance.now()-t)/1000).toFixed(0)+"s\n"+ks.filter(k=>r[k]).map(k=>r[k]).join("\n")}}
+ await Promise.all(Array.from({length:+(q.get("hilos")||4)},hilo));document.title="listo"})()
+</script>

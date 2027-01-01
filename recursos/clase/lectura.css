@@ -1,0 +1,547 @@
+/* Opciones de lectura de las clases: dislexia y daltonismo.
+   Lo carga lectura.js. Todo lo que cambia una filmina empieza con .lectura-dislexia o
+   .lectura-daltonismo, así que con las opciones apagadas la clase queda como siempre. */
+
+@font-face {
+  font-family: "OpenDyslexic";
+  font-weight: 400;
+  font-display: swap;
+  src: url("reveal/fonts/opendyslexic/opendyslexic-latin-400-normal.woff2")
+    format("woff2");
+}
+@font-face {
+  font-family: "OpenDyslexic";
+  font-weight: 700;
+  font-display: swap;
+  src: url("reveal/fonts/opendyslexic/opendyslexic-latin-700-normal.woff2")
+    format("woff2");
+}
+
+/* ═══ Botón ═══ */
+.reveal .lectura-boton {
+  position: absolute; /* no mueve los otros botones */
+  left: 100%;
+  bottom: 5px;
+  margin: 0;
+  padding: 0 2px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: #00008b;
+  font: 700 21px/1.45rem Arial, Helvetica, sans-serif;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+}
+/* Con una opción encendida, el botón queda subrayado. */
+.reveal .lectura-boton.encendido {
+  box-shadow: 0 3px 0 #00008b;
+  border-radius: 0;
+}
+.lectura-boton:focus-visible,
+.lectura-panel :focus-visible {
+  outline: 3px solid #00008b;
+  outline-offset: 3px;
+}
+@media screen and (max-width: 800px) {
+  .reveal .lectura-boton {
+    font-size: 17px;
+    line-height: 0.95rem;
+  }
+}
+/* En el celular va a la derecha, para no tapar el pie. */
+@media screen and (max-width: 600px) {
+  .reveal .lectura-boton {
+    position: fixed;
+    left: auto;
+    right: 6px;
+    bottom: 4px;
+    padding: 6px 8px;
+    font-size: 20px;
+    line-height: 1.2;
+  }
+}
+/* Sin la tira del celular hay número abajo a la derecha, y en lo más angosto también flechas. */
+@media screen and (max-width: 600px) {
+  .reveal-viewport:not(.reveal-scroll) .lectura-boton {
+    bottom: 28px;
+  }
+}
+@media screen and (max-width: 499px) {
+  .reveal-viewport:not(.reveal-scroll) .lectura-boton {
+    bottom: 68px;
+  }
+}
+html.print-pdf .lectura-boton,
+html.print-pdf .lectura-panel,
+html.reveal-print .lectura-boton,
+html.reveal-print .lectura-panel,
+html.reveal-print .lectura-sigue {
+  display: none;
+}
+
+/* ═══ Panel ═══ */
+.lectura-panel {
+  position: fixed;
+  left: 12px;
+  bottom: 52px;
+  z-index: 150;
+  box-sizing: border-box;
+  width: min(23rem, calc(100vw - 24px));
+  max-height: calc(100vh - 72px);
+  overflow-y: auto;
+  padding: 1rem 1.1rem 1.1rem;
+  border: 1px solid #8a8a8a;
+  border-radius: 8px;
+  background: #fff;
+  color: #1f1f1f;
+  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.25);
+  font:
+    400 16px/1.45 Arial,
+    Helvetica,
+    sans-serif;
+  text-align: left;
+}
+.lectura-panel[hidden] {
+  display: none;
+}
+.lectura-panel h2 {
+  margin: 0 2rem 0.75rem 0;
+  font: 700 18px/1.3 Arial, Helvetica, sans-serif;
+}
+.lectura-panel label {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 0.7rem;
+  align-items: start;
+  padding: 0.55rem 0;
+  border-top: 1px solid #ddd;
+  cursor: pointer;
+}
+.lectura-panel label.lectura-extra {
+  margin-left: 2rem;
+}
+.lectura-panel [hidden] {
+  display: none;
+}
+.lectura-panel input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0.1rem 0 0;
+  accent-color: #00008b;
+}
+.lectura-panel strong {
+  font-weight: 700;
+}
+.lectura-panel small {
+  grid-column: 2;
+  font-size: 14px;
+  color: #444;
+}
+.lectura-panel button {
+  border: 1px solid #00008b;
+  border-radius: 5px;
+  background: #fff;
+  color: #00008b;
+  font: inherit;
+  cursor: pointer;
+}
+.lectura-panel .lectura-copiar {
+  width: 100%;
+  margin-top: 0.6rem;
+  padding: 0.5rem 0.75rem;
+}
+.lectura-panel .lectura-cerrar {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-color: transparent;
+  font-size: 22px;
+  line-height: 1;
+}
+.lectura-panel p {
+  margin: 0.5rem 0 0;
+  font-size: 14px;
+}
+.lectura-panel p:empty {
+  display: none;
+}
+
+/* ═══ Dislexia ═══
+   Letra pareja y sin adornos, más espacio entre letras, palabras y renglones, sin
+   cursivas ni mayúsculas sostenidas, y fondo crema. El tamaño lo decide lectura.js en
+   cada filmina, para que entre todo. El espacio entre palabras crece con el de las
+   letras: agrandar solo el de las letras puede hacer más lenta la lectura
+   (Galliussi et al., 2020). */
+.lectura-dislexia {
+  --lectura-letra: Arial, Helvetica, "Liberation Sans", Roboto, sans-serif;
+  --lectura-letras: 0.035em;
+  --lectura-palabras: 0.14em;
+  --lectura-fondo: #fbf3e2;
+}
+/* OpenDyslexic ya viene con las letras y las palabras separadas. */
+.lectura-dislexia.lectura-opendyslexic {
+  --lectura-letra: "OpenDyslexic", Arial, sans-serif;
+  --lectura-letras: 0;
+  --lectura-palabras: 0;
+}
+
+.lectura-dislexia .reveal .slides,
+.lectura-dislexia .reveal > .footer,
+.lectura-dislexia .reveal > .slide-number {
+  font-family: var(--lectura-letra) !important;
+  letter-spacing: var(--lectura-letras) !important;
+  word-spacing: var(--lectura-palabras) !important;
+}
+/* El :not(#_) solo sirve para ganarles a los estilos de cada curso. */
+.lectura-dislexia
+  .reveal
+  :is(.slides, .footer)
+  :not(#_#_):not(
+    code,
+    code *,
+    pre,
+    pre *,
+    kbd,
+    .codigo,
+    .op,
+    svg,
+    svg *,
+    .MathJax,
+    .MathJax *,
+    .MathJax_Display,
+    .MathJax_Preview
+  ) {
+  font-family: inherit !important;
+  font-style: normal !important;
+  letter-spacing: var(--lectura-letras) !important;
+  word-spacing: var(--lectura-palabras) !important;
+  text-transform: none !important;
+}
+.lectura-dislexia .reveal .slides :is(code, pre, kbd, .codigo, .op, svg, .MathJax, .MathJax_Display) {
+  letter-spacing: 0;
+  word-spacing: 0;
+}
+.lectura-dislexia .reveal .slides section {
+  line-height: 1.5;
+}
+.lectura-dislexia
+  .reveal
+  .slides
+  :is(p, ul, ol, li, dd, td, th, blockquote, figcaption, .tarjeta, .caja-dorada) {
+  line-height: 1.5 !important;
+}
+.lectura-dislexia .reveal .slides :is(h1, h2, h3, h4) {
+  line-height: 1.3 !important;
+}
+.lectura-dislexia .reveal .slides :is(p, li, td, th, h1, h2, h3, h4, div) {
+  overflow-wrap: break-word;
+}
+.lectura-dislexia .reveal .slides .lectura-izquierda {
+  text-align: left !important;
+}
+/* Las cursivas cortas pasan a negrita, para no perder el énfasis. */
+.lectura-dislexia .reveal .slides .lectura-enfasis {
+  font-weight: 600;
+}
+/* Filminas con mucho texto: menos aire alrededor, sin tocar la letra. */
+.lectura-dislexia .reveal .slides section.lectura-compacta {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+.lectura-dislexia .reveal .slides section.lectura-compacta :is(p, ul, ol, li, h2, h3, h4, table, .tarjeta, blockquote, div) {
+  margin-top: 0.15em !important;
+  margin-bottom: 0.2em !important;
+}
+.lectura-dislexia .reveal .slides section.lectura-compacta :is(p, li, td, th, .tarjeta) {
+  line-height: 1.38 !important;
+}
+.lectura-dislexia .reveal .slides section.lectura-compacta :is(td, th) {
+  padding-top: 0.2em !important;
+  padding-bottom: 0.2em !important;
+}
+
+.lectura-midiendo .reveal .slides :is(section, section *) {
+  transition: none !important;
+}
+
+/* Fondo crema donde era blanco. */
+.lectura-dislexia .reveal-viewport,
+.lectura-dislexia.reveal-viewport {
+  background-color: var(--lectura-fondo);
+}
+.lectura-dislexia .reveal .lectura-crema:not(#_) {
+  background-color: var(--lectura-fondo) !important;
+}
+.lectura-dislexia .reveal section.lectura-crema img:is([src$=".png"], [src$=".svg"]) {
+  mix-blend-mode: multiply;
+}
+
+/* Filminas que no entran: se desplazan. */
+.reveal .slides section.lectura-desplaza {
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y pinch-zoom;
+  scrollbar-width: thin;
+  scrollbar-color: #8a7f68 transparent;
+}
+.reveal .slides section.lectura-desplaza:focus {
+  outline: none;
+}
+.reveal .lectura-sigue {
+  position: fixed;
+  left: 50%;
+  bottom: 44px;
+  z-index: 29;
+  transform: translateX(-50%);
+  padding: 0.35em 0.9em;
+  border: 0;
+  border-radius: 2em;
+  background: #1f1f1f;
+  color: #fff;
+  font:
+    600 16px/1.3 Arial,
+    Helvetica,
+    sans-serif;
+  cursor: pointer;
+}
+.reveal .lectura-sigue[hidden] {
+  display: none;
+}
+
+/* ═══ Dislexia en el celular ═══
+   En una pantalla chica la filmina entera queda diminuta. La clase se muestra como una
+   página, con una filmina debajo de la otra. */
+html.lectura-pagina,
+html.lectura-pagina body {
+  width: auto;
+  height: auto !important;
+  overflow: visible !important;
+}
+.lectura-pagina .reveal {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  overflow-x: clip;
+  touch-action: auto;
+  font-size: 18px !important;
+}
+.lectura-pagina .reveal .slides {
+  position: static !important;
+  inset: auto !important;
+  width: auto !important;
+  max-width: 44rem;
+  height: auto !important;
+  margin: 0 auto !important;
+  padding: 0 1rem 4.5rem !important;
+  overflow: visible;
+  perspective: none;
+  transform: none !important;
+  zoom: 1 !important;
+  text-align: left;
+  pointer-events: auto;
+}
+.lectura-pagina .reveal .slides section:not(#_#_) {
+  position: relative !important;
+  inset: auto !important;
+  display: block !important;
+  box-sizing: border-box;
+  width: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 -1rem !important;
+  padding: 2.4rem 1rem 1.6rem !important;
+  overflow: visible !important;
+  border: 0;
+  border-top: 1px solid #b9ad93;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  transition: none !important;
+  pointer-events: auto !important;
+}
+.lectura-pagina .reveal .slides section[data-visibility="hidden"] {
+  display: none !important;
+}
+.lectura-pagina .reveal .slides section:not(#_#_)::before {
+  content: "Filmina " attr(data-lectura-numero) !important;
+  position: absolute !important;
+  inset: 0.7rem auto auto 1rem !important;
+  width: auto !important;
+  height: auto !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  color: inherit;
+  font: 400 14px/1.3 var(--lectura-letra);
+  opacity: 0.85;
+}
+.lectura-pagina .reveal .slides section:not(#_#_)::after {
+  display: none !important;
+}
+.lectura-pagina .reveal .slides .fragment {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+.lectura-pagina .reveal > :is(.backgrounds, .progress, .controls, .slide-number, .footer, .playback, .overlay),
+.lectura-pagina .reveal .slide-chalkboard-buttons > span,
+.lectura-pagina .reveal .slides :is(.tapa-triangulo, .barra-vertical),
+.lectura-pagina .reveal > canvas,
+.lectura-pagina .lectura-sigue {
+  display: none !important;
+}
+.lectura-pagina .reveal .slide-menu-button,
+.lectura-pagina .reveal .lectura-boton {
+  position: fixed;
+  z-index: 40;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+}
+.lectura-pagina .reveal .slide-menu-button {
+  left: 10px;
+  bottom: 10px;
+  padding: 4px 8px;
+}
+.lectura-pagina .reveal .lectura-boton {
+  left: auto;
+  right: 10px;
+  bottom: 10px;
+  padding: 8px 10px;
+  font-size: 20px;
+  line-height: 1.2;
+}
+.lectura-pagina .reveal .slides :is(.tapa, .separador, .portada-container, .transition-slide, .cierre-container, .slide-transicion) {
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0.5rem 0 !important;
+}
+.lectura-pagina .reveal .slides :is(.portada-container)::before {
+  display: none;
+}
+.lectura-pagina .reveal .slides :is(.portada-titulo, .contenido-titulo, .caja-cita, .transicion-inner, .section-title) {
+  box-sizing: border-box;
+  max-width: 100%;
+  width: auto;
+}
+.lectura-pagina .reveal .slides :is(p, li, blockquote):not(:has(img, svg)) {
+  text-align: left !important;
+}
+.lectura-pagina .reveal .slides :is(h1, h2, .section-title, .section-title p) {
+  font-size: 1.45em !important;
+  overflow-wrap: anywhere;
+}
+.lectura-pagina .reveal .slides .section-title p {
+  font-size: 1em !important;
+}
+.lectura-opendyslexic.lectura-pagina .reveal .slides :is(h1, h2, .section-title) {
+  font-size: 1.25em !important;
+}
+.lectura-pagina .reveal .slides :is(h2, h1):empty {
+  display: none;
+}
+/* Una columna. */
+.lectura-pagina .reveal .slides :is(.cols-2, .cols-3, .columns, .dim-grid),
+.lectura-pagina .reveal .slides [style*="grid-template-columns"] {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 1rem !important;
+}
+.lectura-pagina .reveal .slides :is(.column, [style*="max-width"]) {
+  width: auto !important;
+  max-width: none !important;
+  min-width: 0;
+}
+.lectura-pagina .reveal .slides [style*="display: flex"] {
+  flex-wrap: wrap;
+}
+.lectura-pagina .reveal .slides :is(ul, ol) {
+  display: block;
+  margin-left: 0;
+  padding-left: 1.3em;
+}
+.lectura-pagina .reveal .slides :is(ul, ol) :is(ul, ol) {
+  margin-left: 0;
+}
+.lectura-pagina .reveal .slides :is(img, video) {
+  width: auto !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+}
+.lectura-pagina .reveal .slides img[src$=".svg"] {
+  width: 100% !important;
+}
+.lectura-pagina .reveal .slides iframe {
+  width: 100% !important;
+  max-width: none;
+  max-height: none;
+}
+.lectura-pagina .reveal .slides :is(pre, .diagrama, .MathJax_Display, table.lectura-tabla) {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.lectura-pagina .reveal .slides aside:not(.notes) {
+  position: static;
+}
+/* Tablas: cada fila es un bloque y cada dato lleva el nombre de su columna. */
+.lectura-pagina .reveal .slides table.lectura-filas,
+.lectura-pagina .reveal .slides table.lectura-filas :is(tbody, tr, td, th) {
+  display: block;
+  width: auto !important;
+}
+.lectura-pagina .reveal .slides table.lectura-tabla {
+  display: block;
+}
+.lectura-pagina .reveal .slides table.lectura-filas :is(thead, .lectura-encabezado) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.lectura-pagina .reveal .slides table.lectura-filas tr {
+  margin-bottom: 1rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid #b9ad93;
+  border-radius: 6px;
+}
+.lectura-pagina .reveal .slides table.lectura-filas :is(td, th) {
+  padding: 0.35rem 0 !important;
+  border: 0 !important;
+  text-align: left !important;
+}
+.lectura-pagina .reveal .slides table.lectura-filas [data-columna]::before {
+  content: attr(data-columna);
+  display: block;
+  font-size: 0.9em;
+  font-weight: 700;
+}
+
+/* ═══ Daltonismo ═══
+   lectura.js oscurece (o aclara, sobre fondo oscuro) los tonos con poco contraste y
+   cambia los gráficos por los de data-daltonismo, y daltonismo.js cambia los colores de la
+   clase según el tipo. Acá va lo que el código no alcanza. */
+.lectura-sin-colores .reveal .slides img {
+  filter: grayscale(1);
+}
+.lectura-daltonismo .reveal .slides a:not(.lightbox) {
+  text-decoration: underline;
+}
+.lectura-daltonismo .reveal .slides :is(ul, ol) > li::marker {
+  color: inherit;
+}
+.lectura-daltonismo .reveal .slides :is(.lista-check, .lista-crisis, .lista-cross) li::before {
+  color: inherit;
+}
+.reveal .slides .solo-daltonismo {
+  display: block;
+}
+.reveal .slides .solo-daltonismo[hidden] {
+  display: none !important;
+}

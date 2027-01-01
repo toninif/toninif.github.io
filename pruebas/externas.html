@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>externas</title><body style="margin:0;background:#888;display:flex;flex-wrap:wrap;gap:6px">
+<script>
+(async()=>{const q=new URLSearchParams(location.search),w=+(q.get("w")||390),h=+(q.get("h")||760),e=+(q.get("e")||.5);
+const urls=[];
+for(const c of ["pensamiento","practicas-investigacion","seminario_I","seminario_III","taller-tesis-uai"]){
+ const d=new DOMParser().parseFromString(await(await fetch("../presentaciones/"+c+"/index.html")).text(),"text/html");
+ urls.push(...[...d.querySelectorAll('.pub-item a[href^="https:"]')].map(a=>a.getAttribute("href")))}
+document.title=urls.length+" externas";
+for(const u of urls){const d=document.createElement("div");d.style.cssText=`width:${w*e}px;height:${h*e}px;overflow:hidden;background:#fff`;
+const f=document.createElement("iframe");f.src=u+(q.get("n")||"");f.style.cssText=`width:${w}px;height:${h}px;border:0;transform:scale(${e});transform-origin:0 0`;d.append(f);document.body.append(d)}})()
+</script>

@@ -1,0 +1,294 @@
+/* Opciones de dislexia y daltonismo en las clases de otros repositorios. Lo carga
+   lectura-otras.js, que agrega .lectura-filmina a cada filmina al encender una opción.
+   Con las opciones apagadas ninguna de estas reglas se aplica. */
+
+@font-face {
+  font-family: "OpenDyslexic";
+  font-weight: 400;
+  font-display: swap;
+  src: url("reveal/fonts/opendyslexic/opendyslexic-latin-400-normal.woff2")
+    format("woff2");
+}
+@font-face {
+  font-family: "OpenDyslexic";
+  font-weight: 700;
+  font-display: swap;
+  src: url("reveal/fonts/opendyslexic/opendyslexic-latin-700-normal.woff2")
+    format("woff2");
+}
+
+/* ═══ Dislexia ═══
+   Los mismos criterios que en lectura.css: letra pareja, más espacio entre letras,
+   palabras y renglones, sin cursivas ni mayúsculas sostenidas, y fondo crema. */
+.lectura-dislexia {
+  --lectura-letra: Arial, Helvetica, "Liberation Sans", Roboto, sans-serif;
+  --lectura-letras: 0.035em;
+  --lectura-palabras: 0.14em;
+  --lectura-fondo: #fbf3e2;
+}
+.lectura-dislexia.lectura-opendyslexic {
+  --lectura-letra: "OpenDyslexic", Arial, sans-serif;
+  --lectura-letras: 0;
+  --lectura-palabras: 0;
+}
+/* El :not(#_) solo sirve para ganarles a los estilos de cada clase. */
+.lectura-dislexia .lectura-filmina:not(#_),
+.lectura-dislexia
+  .lectura-filmina
+  :not(#_#_):not(code, code *, pre, pre *, kbd, svg, svg *) {
+  font-family: var(--lectura-letra) !important;
+  font-style: normal !important;
+  letter-spacing: var(--lectura-letras) !important;
+  word-spacing: var(--lectura-palabras) !important;
+  text-transform: none !important;
+}
+.lectura-dislexia
+  .lectura-filmina:not(#_)
+  :is(p, li, dd, dt, td, th, blockquote, figcaption, summary, label) {
+  line-height: 1.5 !important;
+}
+.lectura-dislexia .lectura-filmina:not(#_) :is(h1, h2, h3, h4) {
+  line-height: 1.22 !important;
+}
+.lectura-dislexia .lectura-filmina:not(#_) :is(p, li, dd, dt, td, th, h1, h2, h3, h4, div) {
+  overflow-wrap: break-word;
+}
+.lectura-dislexia.lectura-opendyslexic .lectura-filmina:not(#_) :is(h1, h2, h3, h4) {
+  line-height: 1.4 !important; /* los acentos de esta letra son altos */
+}
+/* Las cursivas cortas pasan a negrita, para no perder el énfasis. */
+.lectura-dislexia .lectura-filmina:not(#_) .lectura-enfasis {
+  font-weight: 600;
+}
+.lectura-dislexia .lectura-filmina.lectura-compacta:not(#_) :is(p, li, dd, dt, td, th, blockquote) {
+  line-height: 1.36 !important;
+}
+.lectura-dislexia .lectura-crema:not(#_),
+.lectura-crema.lectura-dislexia:not(#_) {
+  background-color: var(--lectura-fondo) !important;
+}
+.lectura-dislexia .lectura-crema:not(#_) img[src$=".png"] {
+  mix-blend-mode: multiply;
+}
+
+/* Derecho, ética y evidencia: la primera columna del cuadro, sin cortar palabras. */
+.lectura-dislexia .lectura-filmina:not(#_) .matrix {
+  grid-template-columns: minmax(88px, max-content) repeat(3, 1fr);
+}
+
+/* Funciones ejecutivas: en el celular este cuadro se salía de la pantalla. */
+.lectura-dislexia .lectura-filmina:not(#_) .map-root {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+/* Fuentes de información: los renglones de la ficha cruzan el texto. */
+.lectura-dislexia .reveal .lectura-filmina:not(#_) .card {
+  background-image: none;
+}
+
+/* Arrancamos con el método: los adornos del fondo asoman por debajo y hacen que toda
+   filmina parezca más larga de lo que es. */
+.lectura-dislexia .deck > .lectura-filmina:not(#_):has(> .content)::before,
+.lectura-dislexia .deck > .lectura-filmina:not(#_):has(> .content)::after,
+.lectura-dislexia .deck > .lectura-filmina:not(#_) > .question-mark {
+  display: none;
+}
+
+/* Filminas que no entran: se desplazan. */
+.lectura-filmina.lectura-desplaza:not(#_) {
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #8a7f68 transparent;
+}
+.lectura-filmina.lectura-desplaza:not(#_)::after {
+  display: none;
+}
+.lectura-filmina.lectura-desplaza:not(#_) > :is(.slide-inner, .slide-body) {
+  flex: none;
+  height: auto;
+  min-height: 100%;
+}
+
+/* Sin las entradas animadas: al medir se reiniciarían, y la filmina parpadearía. */
+.lectura-filmina:not(#_):is(.slide, section),
+.lectura-filmina:not(#_) .body > * {
+  animation: none !important;
+}
+.lectura-midiendo .lectura-filmina:not(#_),
+.lectura-midiendo .lectura-filmina:not(#_) * {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* ═══ Dislexia en el celular, para las clases que no se acomodan solas ═══
+   Regulación, Fuentes y Muestreo muestran la filmina entera, achicada. Con la opción
+   encendida, la filmina ocupa el ancho de la pantalla y sigue hacia abajo. */
+html.lectura-suelta:not(#_),
+html.lectura-suelta:not(#_) body {
+  height: auto;
+  overflow: visible;
+}
+.lectura-suelta :is(.viewport, .stage-wrap, .stage-outer, .stage):not(#_) {
+  position: static !important;
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  overflow: visible !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+.lectura-suelta :is(.stage-wrap, .stage) > .lectura-filmina:not(#_#_) {
+  position: relative !important;
+  inset: auto !important;
+  box-sizing: border-box;
+  width: auto !important;
+  height: auto !important;
+  min-height: calc(100vh - 56px);
+  padding: 0 !important;
+  overflow: visible !important;
+  transition: none !important;
+}
+.lectura-suelta :is(.stage-wrap, .stage) > .lectura-filmina:not(#_#_):not(.active) {
+  display: none !important;
+}
+.lectura-suelta .stage > .lectura-filmina:not(#_#_),
+.lectura-suelta .stage-wrap > .lectura-filmina:not(#_#_) > .slide-inner {
+  padding: 28px 22px 84px !important;
+}
+.lectura-suelta .stage-wrap > .lectura-filmina:not(#_#_) > .slide-inner {
+  height: auto;
+}
+.lectura-suelta .viewport > .controls {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  justify-content: center;
+  padding: 8px;
+  border-top: 1px solid #c7cdd8;
+  background: #fff;
+}
+.lectura-suelta .viewport > .controls .dots {
+  display: none;
+}
+.lectura-suelta
+  .lectura-filmina:not(#_)
+  :is(.cards, .compare, .twocol, .cluster-grid, .spot-grid, .verdict-pair, .synth-row, .grid-2, .cover, .timeline-nodes, .pros-cons, .imrad-row) {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 16px !important;
+}
+.lectura-suelta .lectura-filmina:not(#_) :is(.slide-footer, .cover-tag, .divider-content, .timeline-wrap) {
+  position: static !important;
+  margin: 22px 0 0 !important;
+  padding-inline: 0;
+}
+.lectura-suelta .lectura-filmina:not(#_) :is(.cover-motif, .cover-accent, .divider-bar, .timeline-line) {
+  display: none !important;
+}
+.lectura-suelta .lectura-filmina:not(#_) .tnode {
+  width: auto;
+}
+.lectura-suelta .lectura-filmina:not(#_) .vhead {
+  flex-wrap: wrap;
+}
+.lectura-suelta .lectura-filmina:not(#_) .slide-body:not(.cover) {
+  margin-top: 16px;
+}
+.lectura-suelta .lectura-filmina:not(#_) :is(h1, h2) {
+  font-size: 30px !important;
+}
+.lectura-suelta .lectura-filmina:not(#_) [style*="max-width"],
+.lectura-suelta .lectura-filmina:not(#_) :is(.deflist, .steps, .slide-subtitle) {
+  max-width: none !important;
+}
+/* Fuentes de información usa reveal.js. */
+.lectura-suelta .reveal:not(#_) {
+  position: static;
+  height: auto;
+  overflow: visible;
+  touch-action: auto;
+}
+.lectura-suelta .reveal .slides:not(#_) {
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  overflow: visible;
+  transform: none !important;
+  zoom: 1 !important;
+  perspective: none;
+  pointer-events: auto;
+}
+.lectura-suelta .reveal .slides > .lectura-filmina:not(#_#_) {
+  position: static !important;
+  display: none !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: 100vh;
+  padding: 0 0 84px !important;
+  transform: none !important;
+  transition: none !important;
+}
+.lectura-suelta .reveal .slides > .lectura-filmina.present:not(#_#_) {
+  display: block !important;
+}
+.lectura-suelta .reveal .lectura-filmina:not(#_) .card {
+  max-width: none;
+  padding: 28px 22px;
+  border: 0;
+}
+.lectura-suelta .reveal:not(#_) > :is(.controls, .slide-number) {
+  position: fixed;
+}
+
+/* ═══ Daltonismo ═══
+   El script oscurece o aclara los tonos con poco contraste. Acá va lo que se distinguía
+   solo por el color, clase por clase. Los colores de cada tipo los cambia daltonismo.js. */
+.lectura-sin-colores .lectura-filmina img {
+  filter: grayscale(1);
+}
+.lectura-daltonismo .lectura-filmina a:not([class]) {
+  text-decoration: underline;
+}
+
+/* Funciones ejecutivas, tarea de Stroop: rojo, azul y verde que se distinguen con
+   cualquier tipo de daltonismo (paleta de Okabe e Ito), y no solo por el tono. */
+.lectura-daltonismo .lectura-filmina .ink-red:not(#_) {
+  color: #d55e00 !important;
+}
+.lectura-daltonismo .lectura-filmina .ink-blue:not(#_) {
+  color: #003f8c !important;
+}
+.lectura-daltonismo .lectura-filmina .ink-green:not(#_) {
+  color: #009e73 !important;
+}
+/* Actualizar la memoria de trabajo: el marco verde o rojo suma una marca. */
+.lectura-daltonismo .lectura-filmina .seq-cell:not(#_):is(.ok, .miss) {
+  position: relative;
+}
+.lectura-daltonismo .lectura-filmina .seq-cell:not(#_):is(.ok, .miss)::after {
+  content: "✓";
+  content: "✓" / "bien";
+  position: absolute;
+  top: 6px;
+  right: 9px;
+  font: 700 0.42em/1 Arial, sans-serif;
+}
+.lectura-daltonismo .lectura-filmina .seq-cell:not(#_).miss::after {
+  content: "✗";
+  content: "✗" / "error";
+}
+
+/* Competencias del psicólogo, gráfico de informes: círculo contra cuadrado. */
+.lectura-daltonismo .lectura-filmina :is(.point, .key).perceived:not(#_) {
+  border-radius: 0;
+}
+.lectura-daltonismo .lectura-filmina .point:not(#_) {
+  width: 17px;
+  height: 17px;
+}

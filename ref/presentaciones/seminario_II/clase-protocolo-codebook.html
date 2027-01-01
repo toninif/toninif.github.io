@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Clase 7 · Protocolo de recolección de datos – Fernando Tonini</title>
+    <meta property="og:title" content="Clase 7 · Protocolo de recolección de datos – Fernando Tonini">
+    <meta property="og:description" content="Sitio profesional de Fernando Tonini, psicólogo, investigador y docente. Atención psicológica online, publicaciones y recursos académicos.">
+    <meta property="og:site_name" content="Fernando Tonini">
+    <meta name="twitter:card" content="summary">
+    <link rel="stylesheet" href="../../recursos/clase/base.css">
+    <link rel="stylesheet" href="seminario-uai-style.css">
+    <link rel="stylesheet" href="../../recursos/clase/controles.css">
+  </head>
+  <body>
+    <div class="reveal" data-pie="Seminario Taller de Integración II · UAI" data-ancho="1280" data-alto="720">
+      <div class="slides">
+        <section id="section" data-state="portada">
+          <h2></h2>
+          <div class="portada-container">
+            <div class="portada-materia">
+              <p>Seminario Taller de Integración II</p>
+            </div>
+            <div class="portada-titulo">
+              <p>Del protocolo de recolección al diccionario de datos</p>
+            </div>
+            <div class="portada-subtitulo">
+              <p>
+                Cómo documentar el instrumento para que los datos sean analizables y la
+                investigación reproducible
+              </p>
+            </div>
+            <div class="portada-autor">
+              <p>
+                <strong>Dr.&nbsp;Fernando Tonini</strong><br>Universidad Abierta
+                Interamericana
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="la-consigna-que-vamos-a-desarmar">
+          <h2>La consigna que vamos a desarmar</h2>
+          <div class="highlight-box">
+            <p>
+              “Se deberá presentar una versión del protocolo de recolección de datos que
+              incluya: los <strong>reactivos o ítems</strong> utilizados, la
+              <strong>modalidad de administración/recolección</strong> de la información, y
+              la <strong>descripción de cada una de las variables</strong> relevadas. Este
+              documento deberá cumplir la función de <strong>codebook</strong> o
+              <strong>diccionario de datos</strong>, permitiendo identificar claramente qué
+              mide cada variable, cómo fue registrada y cómo debe interpretarse.”
+            </p>
+          </div>
+          <p>
+            La consigna pide, en realidad,
+            <strong>dos documentos que se complementan</strong>: el protocolo (el
+            instrumento) y el diccionario de datos (la documentación de las variables).
+          </p>
+        </section>
+
+        <section id="qué-vamos-a-ver-hoy">
+          <h2>Qué vamos a ver hoy</h2>
+          <ol>
+            <li>Por qué el instrumento no termina en “las preguntas”</li>
+            <li>
+              <strong>El protocolo de recolección</strong>: armarlo en un procesador de
+              texto
+            </li>
+            <li>
+              Su <strong>pasaje a una versión virtual</strong> (formularios online), cuando
+              hace falta
+            </li>
+            <li>
+              <strong>El diccionario de datos (codebook)</strong>: qué mide cada variable y
+              cómo se interpreta
+            </li>
+            <li>Errores frecuentes y checklist final</li>
+          </ol>
+          <div class="example-box">
+            <p>
+              Vamos a seguir <strong>un único caso</strong> de punta a punta para ver cómo
+              las tres capas se conectan.
+            </p>
+          </div>
+        </section>
+
+        <section id="el-malentendido-más-común">
+          <h2>El malentendido más común</h2>
+          <p>
+            Muchos creen que el “instrumento” es solo la lista de preguntas. En la práctica,
+            una recolección bien documentada tiene <strong>tres capas distintas</strong>:
+          </p>
+          <table>
+            <colgroup>
+              <col style="width: 20%"></col>
+              <col style="width: 26%"></col>
+              <col style="width: 53%"></col>
+            </colgroup>
+            <thead>
+              <tr>
+                <th>Capa</th>
+                <th>Qué es</th>
+                <th>Formato típico</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Protocolo / instrumento</td>
+                <td>Lo que ve y responde el participante</td>
+                <td>Word, PDF, formulario</td>
+              </tr>
+              <tr>
+                <td>Datos crudos</td>
+                <td>Lo que queda registrado</td>
+                <td>Planilla, base de datos</td>
+              </tr>
+              <tr>
+                <td>Diccionario de datos</td>
+                <td>La traducción entre ambos</td>
+                <td>Tabla / codebook</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            Sin la tercera capa, <strong>nadie puede leer la segunda</strong> —ni siquiera
+            ustedes dentro de seis meses.
+          </p>
+        </section>
+
+        <section id="section-1" class="transition-slide">
+          <h2></h2>
+          <div class="section-label">
+            <p>Primera capa</p>
+          </div>
+          <div class="section-title">
+            <p>El protocolo de recolección de datos</p>
+          </div>
+        </section>
+
+        <section id="qué-es-el-protocolo-de-recolección">
+          <h2>Qué es el protocolo de recolección</h2>
+          <p>
+            Es el <strong>documento completo del instrumento</strong>: todo lo que se le
+            presenta al participante, en el orden en que se le presenta.
+          </p>
+          <p>No es solo el listado de ítems. Incluye:</p>
+          <ul>
+            <li>
+              La <strong>presentación</strong> del estudio y el
+              <strong>consentimiento informado</strong>
+            </li>
+            <li>Las <strong>instrucciones</strong> de respuesta</li>
+            <li>Los <strong>reactivos o ítems</strong>, con sus opciones de respuesta</li>
+            <li>
+              La <strong>modalidad</strong> de administración (cómo y dónde se recolecta)
+            </li>
+            <li>El <strong>cierre</strong> y agradecimiento</li>
+          </ul>
+        </section>
+
+        <section id="nuestro-caso-de-estudio">
+          <h2>Nuestro caso de estudio</h2>
+          <div class="example-box">
+            <p>
+              <strong>Tema:</strong> Procrastinación académica y bienestar en estudiantes
+              universitarios.
+            </p>
+            <p>
+              <strong>Objetivo:</strong> Describir la relación entre el nivel de
+              procrastinación académica y el bienestar subjetivo percibido en estudiantes de
+              grado.
+            </p>
+            <p>
+              <strong>Diseño:</strong> Estudio descriptivo-correlacional, transversal.
+              Encuesta autoadministrada.
+            </p>
+          </div>
+          <p>
+            Vamos a construir su protocolo, pasarlo a formulario y luego documentarlo en un
+            diccionario de datos.
+          </p>
+        </section>
+
+        <section id="anatomía-del-protocolo-12">
+          <h2>Anatomía del protocolo (1/2)</h2>
+          <p><strong>Encabezado e identificación</strong></p>
+          <ul>
+            <li>Título del estudio, investigador responsable, institución</li>
+            <li>Versión y fecha del protocolo (sí: el protocolo se versiona)</li>
+          </ul>
+          <p><strong>Presentación y consentimiento</strong></p>
+          <ul>
+            <li>
+              Breve descripción del estudio, voluntariedad, anonimato/confidencialidad, uso
+              de los datos
+            </li>
+            <li>Casilla o ítem de aceptación del consentimiento</li>
+          </ul>
+        </section>
+
+        <section id="anatomía-del-protocolo-22">
+          <h2>Anatomía del protocolo (2/2)</h2>
+          <p><strong>Instrucciones generales</strong></p>
+          <ul>
+            <li>
+              Cómo responder, tiempo estimado, que no hay respuestas correctas o incorrectas
+            </li>
+          </ul>
+          <p><strong>Secciones de ítems</strong></p>
+          <ul>
+            <li>Datos sociodemográficos</li>
+            <li>Escalas e ítems principales (organizados por constructo)</li>
+          </ul>
+          <p><strong>Cierre</strong></p>
+          <ul>
+            <li>
+              Agradecimiento, datos de contacto, recursos de ayuda si el tema lo amerita
+            </li>
+          </ul>
+        </section>
+
+        <section id="los-reactivos-tipos-de-ítem">
+          <h2>Los reactivos: tipos de ítem</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Tipo de ítem</th>
+                <th>Ejemplo en nuestro caso</th>
+                <th>Cómo se responde</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Cerrado nominal</td>
+                <td>Carrera que cursa</td>
+                <td>Selección de lista</td>
+              </tr>
+              <tr>
+                <td>Cerrado ordinal</td>
+                <td>Año de cursada</td>
+                <td>Selección ordenada</td>
+              </tr>
+              <tr>
+                <td>Likert</td>
+                <td>“Suelo postergar tareas hasta último momento”</td>
+                <td>1 a 5</td>
+              </tr>
+              <tr>
+                <td>Numérico</td>
+                <td>Edad</td>
+                <td>Número</td>
+              </tr>
+              <tr>
+                <td>Abierto</td>
+                <td>“¿Qué te ayuda a no procrastinar?”</td>
+                <td>Texto libre</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            Cada tipo de ítem condiciona <strong>cómo se va a registrar</strong> y
+            <strong>cómo se podrá analizar</strong> después.
+          </p>
+        </section>
+
+        <section id="la-modalidad-de-administración">
+          <h2>La modalidad de administración</h2>
+          <p>
+            No alcanza con tener los ítems: hay que documentar
+            <strong>cómo llega el instrumento al participante</strong>.
+          </p>
+          <div class="columns">
+            <div class="column">
+              <p><strong>Decisiones a registrar</strong></p>
+              <ul>
+                <li>Autoadministrado vs.&nbsp;administrado por encuestador</li>
+                <li>Presencial vs.&nbsp;virtual</li>
+                <li>Individual vs.&nbsp;grupal</li>
+                <li>Soporte: papel, formulario online, entrevista</li>
+              </ul>
+            </div>
+            <div class="column">
+              <p><strong>Por qué importa</strong></p>
+              <ul>
+                <li>Afecta la tasa de respuesta y los sesgos</li>
+                <li>Define cómo se cargan los datos</li>
+                <li>
+                  Es parte de la <strong>replicabilidad</strong>: otro equipo debería poder
+                  repetirlo
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="ejemplo-ítems-sociodemográficos-del-caso">
+          <h2>Ejemplo: ítems sociodemográficos del caso</h2>
+          <div class="example-box">
+            <p><strong>S1.</strong> Edad (en años cumplidos): ____</p>
+            <p>
+              <strong>S2.</strong> Género: ☐ Mujer ☐ Varón ☐ No binario ☐ Prefiero no
+              responder
+            </p>
+            <p><strong>S3.</strong> Carrera: ________________</p>
+            <p><strong>S4.</strong> Año de cursada: ☐ 1° ☐ 2° ☐ 3° ☐ 4° ☐ 5° o más</p>
+            <p><strong>S5.</strong> ¿Trabajás actualmente? ☐ Sí ☐ No</p>
+          </div>
+          <p>
+            Cada ítem ya tiene un <strong>código</strong> (S1, S2…). Eso no es decorativo:
+            va a ser la llave que conecte el protocolo con el diccionario de datos.
+          </p>
+        </section>
+
+        <section id="ejemplo-escala-de-procrastinación-likert">
+          <h2>Ejemplo: escala de procrastinación (Likert)</h2>
+          <div class="example-box">
+            <p>
+              <strong>Instrucción:</strong> Indicá tu grado de acuerdo (1 = Totalmente en
+              desacuerdo, 5 = Totalmente de acuerdo).
+            </p>
+            <p>
+              <strong>P1.</strong> Suelo dejar las tareas académicas para último momento.
+            </p>
+            <p>
+              <strong>P2.</strong> Empiezo a estudiar con suficiente anticipación.
+              <em>(ítem inverso)</em>
+            </p>
+            <p>
+              <strong>P3.</strong> Posterga el estudio aunque sé que me va a perjudicar.
+            </p>
+            <p>
+              <strong>P4.</strong> Cumplo con los plazos de entrega sin apurarme.
+              <em>(ítem inverso)</em>
+            </p>
+          </div>
+          <div class="warning-box">
+            <p>
+              Los <strong>ítems inversos</strong> (P2, P4) se redactan al revés a propósito,
+              pero <strong>deben recodificarse</strong> antes de calcular el puntaje total.
+              Esto tiene que quedar documentado.
+            </p>
+          </div>
+        </section>
+
+        <section id="buenas-prácticas-al-redactar-ítems">
+          <h2>Buenas prácticas al redactar ítems</h2>
+          <ul>
+            <li>
+              <strong>Un solo concepto por ítem</strong> (evitar preguntas dobles:
+              “¿procrastinás y te estresás?”)
+            </li>
+            <li>Lenguaje claro y sin tecnicismos</li>
+            <li>Evitar la doble negación</li>
+            <li>
+              Opciones de respuesta <strong>exhaustivas y mutuamente excluyentes</strong>
+            </li>
+            <li>
+              Escalas con el mismo sentido y cantidad de puntos dentro de una misma sección
+            </li>
+            <li>Incluir, donde corresponda, “Prefiero no responder” / “No aplica”</li>
+          </ul>
+          <div class="highlight-box">
+            <p>
+              Una buena regla: si un ítem se puede interpretar de dos maneras,
+              <strong>se va a responder de dos maneras</strong>, y el dato pierde valor.
+            </p>
+          </div>
+        </section>
+
+        <section id="por-qué-empezar-en-un-procesador-de-texto">
+          <h2>Por qué empezar en un procesador de texto</h2>
+          <p>
+            Antes de tocar cualquier herramienta online, conviene tener el protocolo
+            completo en <strong>Word (o similar)</strong>:
+          </p>
+          <ul>
+            <li>
+              Permite <strong>revisar la redacción</strong> y el orden con el equipo y la
+              cátedra
+            </li>
+            <li>
+              Es la <strong>versión oficial y citable</strong> del instrumento (la que va al
+              anexo del trabajo)
+            </li>
+            <li>
+              Funciona como <strong>fuente única de verdad</strong>: el formulario online es
+              una <em>copia</em> de este documento
+            </li>
+            <li>
+              Queda registro de <strong>versiones</strong> (v1, v2…) con control de cambios
+            </li>
+          </ul>
+          <div class="warning-box">
+            <p>
+              Si armás directamente el formulario sin pasar por el documento, perdés
+              trazabilidad y suele aparecer el caos de “¿cuál era la versión final?”.
+            </p>
+          </div>
+        </section>
+
+        <section id="section-2" class="transition-slide">
+          <h2></h2>
+          <div class="section-label">
+            <p>Segunda capa</p>
+          </div>
+          <div class="section-title">
+            <p>El pasaje a una versión virtual</p>
+          </div>
+        </section>
+
+        <section id="cuándo-conviene-un-formulario-online">
+          <h2>¿Cuándo conviene un formulario online?</h2>
+          <div class="columns">
+            <div class="column">
+              <p><strong>Tiene sentido cuando…</strong></p>
+              <ul>
+                <li>La muestra es grande o dispersa geográficamente</li>
+                <li>Se busca rapidez y carga automática de datos</li>
+                <li>El instrumento es autoadministrado</li>
+                <li>Se quiere reducir el error de transcripción manual</li>
+              </ul>
+            </div>
+            <div class="column">
+              <p><strong>Quizás no, cuando…</strong></p>
+              <ul>
+                <li>La población tiene baja alfabetización digital</li>
+                <li>Hay que asegurar el control del contexto de respuesta</li>
+                <li>Se necesita acompañamiento del encuestador</li>
+                <li>El instrumento requiere materiales físicos</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="herramientas-habituales">
+          <h2>Herramientas habituales</h2>
+          <table>
+            <colgroup>
+              <col style="width: 32%"></col>
+              <col style="width: 20%"></col>
+              <col style="width: 47%"></col>
+            </colgroup>
+            <thead>
+              <tr>
+                <th>Herramienta</th>
+                <th>Fuerte</th>
+                <th>A tener en cuenta</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Google Forms</td>
+                <td>Gratuito, simple, exporta a planilla</td>
+                <td>Control limitado de la lógica</td>
+              </tr>
+              <tr>
+                <td>Microsoft Forms</td>
+                <td>Integrado a Office/UAI</td>
+                <td>Similar a Google</td>
+              </tr>
+              <tr>
+                <td>LimeSurvey</td>
+                <td>Lógica compleja, autoalojable</td>
+                <td>Curva de aprendizaje</td>
+              </tr>
+              <tr>
+                <td>Qualtrics / REDCap</td>
+                <td>Estándar en investigación</td>
+                <td>Acceso institucional / pago</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            Para la mayoría de los trabajos de seminario,
+            <strong>Google Forms o Microsoft Forms</strong> alcanzan perfectamente.
+          </p>
+        </section>
+
+        <section id="del-documento-al-formulario-la-traducción">
+          <h2>Del documento al formulario: la traducción</h2>
+          <p>
+            El formulario debe ser una <strong>traducción fiel</strong> del protocolo en
+            Word. Cada decisión del documento se mapea a una opción del formulario:
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>En el protocolo (Word)</th>
+                <th>En el formulario</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Ítem cerrado de una opción</td>
+                <td>Opción múltiple / desplegable</td>
+              </tr>
+              <tr>
+                <td>Ítem cerrado de varias opciones</td>
+                <td>Casillas de verificación</td>
+              </tr>
+              <tr>
+                <td>Likert</td>
+                <td>Escala lineal o cuadrícula</td>
+              </tr>
+              <tr>
+                <td>Numérico</td>
+                <td>Respuesta corta con validación numérica</td>
+              </tr>
+              <tr>
+                <td>Abierto</td>
+                <td>Párrafo</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="configuración-que-no-hay-que-olvidar">
+          <h2>Configuración que no hay que olvidar</h2>
+          <ul>
+            <li>
+              <strong>Consentimiento como primera sección obligatoria</strong> (sin aceptar,
+              no continúa)
+            </li>
+            <li>
+              Marcar ítems como <strong>obligatorios</strong> solo cuando corresponda
+              (cuidado con forzar respuestas sensibles)
+            </li>
+            <li>
+              <strong>Validación de datos</strong>: edad como número en un rango razonable,
+              etc.
+            </li>
+            <li><strong>Secciones</strong> que reproduzcan la estructura del documento</li>
+            <li>Activar <strong>una respuesta por persona</strong> si aplica</li>
+            <li>
+              Revisar el <strong>nombre de cada pregunta</strong>: será el encabezado de
+              columna en la planilla
+            </li>
+          </ul>
+          <div class="highlight-box">
+            <p>
+              Truco clave: que el <strong>texto de cada pregunta del formulario</strong> sea
+              claro y único, porque se convierte automáticamente en el nombre de la variable
+              al exportar.
+            </p>
+          </div>
+        </section>
+
+        <section id="qué-genera-el-formulario-al-exportar">
+          <h2>Qué genera el formulario al exportar</h2>
+          <p>
+            Cuando los participantes responden, el formulario produce una
+            <strong>planilla</strong> (Google Sheets / Excel):
+          </p>
+          <ul>
+            <li>
+              <strong>Una fila por participante</strong> (cada respuesta completa = un caso)
+            </li>
+            <li><strong>Una columna por ítem</strong> (cada pregunta = una variable)</li>
+            <li>Una columna de <strong>marca temporal</strong> automática</li>
+          </ul>
+          <div class="example-box">
+            <p>
+              Esa planilla son los <strong>datos crudos</strong>. Pero las columnas suelen
+              quedar con nombres largos o ambiguos, y las respuestas como texto (“Totalmente
+              de acuerdo”) en vez de números. Ahí entra la tercera capa.
+            </p>
+          </div>
+        </section>
+
+        <section id="section-3" class="transition-slide">
+          <h2></h2>
+          <div class="section-label">
+            <p>Tercera capa</p>
+          </div>
+          <div class="section-title">
+            <p>El diccionario de datos (codebook)</p>
+          </div>
+        </section>
+
+        <section id="qué-es-un-diccionario-de-datos">
+          <h2>Qué es un diccionario de datos</h2>
+          <p>
+            Es el documento que <strong>describe cada variable</strong> de la base de datos:
+            qué mide, cómo fue registrada y cómo debe interpretarse.
+          </p>
+          <div class="highlight-box">
+            <p>
+              Es el <strong>manual de instrucciones de la base de datos</strong>. Cualquier
+              persona —incluido tu yo del futuro— debería poder abrir la planilla y, con el
+              diccionario al lado, entender exactamente qué significa cada número.
+            </p>
+          </div>
+          <p>
+            También se lo llama <strong>codebook</strong>, <strong>libro de códigos</strong>
+            o <strong>data dictionary</strong>. Es lo que vuelve la investigación
+            <strong>reproducible</strong>.
+          </p>
+        </section>
+
+        <section id="por-qué-es-imprescindible">
+          <h2>Por qué es imprescindible</h2>
+          <ul>
+            <li>
+              Sin él, una columna con valores <code>1, 2, 3</code>
+              <strong>no significa nada</strong>
+            </li>
+            <li>
+              Permite que <strong>otra persona analice</strong> los datos sin preguntarte
+            </li>
+            <li>
+              Documenta las <strong>recodificaciones</strong> (ítems inversos,
+              agrupamientos)
+            </li>
+            <li>
+              Es exigencia de <strong>ciencia abierta</strong> y de muchas revistas y
+              comités de ética
+            </li>
+            <li>
+              Te obliga a <strong>pensar las variables antes de analizar</strong>, no
+              después
+            </li>
+          </ul>
+          <div class="warning-box">
+            <p>
+              Regla práctica: si tuvieras que entregar <strong>solo la planilla</strong> y
+              nadie pudiera entenderla, te falta el diccionario.
+            </p>
+          </div>
+        </section>
+
+        <section id="qué-columnas-tiene-un-buen-codebook">
+          <h2>Qué columnas tiene un buen codebook</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Campo</th>
+                <th>Qué contiene</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Nombre de variable</td>
+                <td>
+                  Código corto, sin espacios (<code>edad</code>, <code>proc_p1</code>)
+                </td>
+              </tr>
+              <tr>
+                <td>Etiqueta</td>
+                <td>Descripción legible de qué mide</td>
+              </tr>
+              <tr>
+                <td>Ítem original</td>
+                <td>El texto exacto de la pregunta</td>
+              </tr>
+              <tr>
+                <td>Tipo</td>
+                <td>Nominal, ordinal, escala, numérica, texto</td>
+              </tr>
+              <tr>
+                <td>Valores / códigos</td>
+                <td><code>1 = Mujer; 2 = Varón…</code></td>
+              </tr>
+              <tr>
+                <td>Rango / unidad</td>
+                <td>Años, 1–5, etc.</td>
+              </tr>
+              <tr>
+                <td>Tratamiento</td>
+                <td>Inverso, recodificado, calculado</td>
+              </tr>
+              <tr>
+                <td>Faltantes</td>
+                <td>Cómo se codifica un dato ausente</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="convenciones-para-nombrar-variables">
+          <h2>Convenciones para nombrar variables</h2>
+          <ul>
+            <li>
+              <strong>Cortas y sin espacios</strong>: <code>proc_p1</code>, no
+              “Procrastinación pregunta 1”
+            </li>
+            <li>
+              <strong>Sin tildes ni caracteres especiales</strong> (evitan problemas en el
+              software)
+            </li>
+            <li>
+              <strong>Consistentes</strong>: prefijo por constructo (<code>proc_</code>,
+              <code>bien_</code>)
+            </li>
+            <li><strong>Minúsculas</strong> y separación con guión bajo</li>
+            <li>
+              Que el <strong>mismo nombre</strong> aparezca en la planilla y en el
+              diccionario
+            </li>
+          </ul>
+          <div class="example-box">
+            <p>
+              <code>proc_p1</code>, <code>proc_p2</code>, <code>proc_p3</code>,
+              <code>proc_p4</code> → ítems de procrastinación<br><code>bien_1</code>,
+              <code>bien_2</code>… → ítems de bienestar<br><code>proc_total</code>,
+              <code>bien_total</code> → puntajes calculados
+            </p>
+          </div>
+        </section>
+
+        <section id="codebook-de-nuestro-caso-sociodemográficas">
+          <h2>Codebook de nuestro caso (sociodemográficas)</h2>
+          <table style="font-size: 0.62em; margin-top: 0.3em">
+            <thead>
+              <tr>
+                <th>Variable</th>
+                <th>Etiqueta</th>
+                <th>Tipo</th>
+                <th>Valores / Rango</th>
+                <th>Faltante</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>edad</strong></td>
+                <td>Edad en años cumplidos</td>
+                <td>Numérica</td>
+                <td>17–80</td>
+                <td>vacío</td>
+              </tr>
+              <tr>
+                <td><strong>genero</strong></td>
+                <td>Género autopercibido</td>
+                <td>Nominal</td>
+                <td>1=Mujer; 2=Varón; 3=No binario; 9=Prefiere no responder</td>
+                <td>9</td>
+              </tr>
+              <tr>
+                <td><strong>carrera</strong></td>
+                <td>Carrera que cursa</td>
+                <td>Nominal</td>
+                <td>texto</td>
+                <td>vacío</td>
+              </tr>
+              <tr>
+                <td><strong>anio</strong></td>
+                <td>Año de cursada</td>
+                <td>Ordinal</td>
+                <td>1; 2; 3; 4; 5 (5° o más)</td>
+                <td>vacío</td>
+              </tr>
+              <tr>
+                <td><strong>trabaja</strong></td>
+                <td>Trabaja actualmente</td>
+                <td>Nominal</td>
+                <td>0=No; 1=Sí</td>
+                <td>vacío</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="codebook-de-nuestro-caso-escala">
+          <h2>Codebook de nuestro caso (escala)</h2>
+          <table style="font-size: 0.62em; margin-top: 0.3em">
+            <thead>
+              <tr>
+                <th>Variable</th>
+                <th>Ítem original</th>
+                <th>Tipo</th>
+                <th>Valores</th>
+                <th>Tratamiento</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>proc_p1</strong></td>
+                <td>Suelo dejar las tareas para último momento</td>
+                <td>Escala Likert</td>
+                <td>1–5</td>
+                <td>directo</td>
+              </tr>
+              <tr>
+                <td><strong>proc_p2</strong></td>
+                <td>Empiezo a estudiar con anticipación</td>
+                <td>Escala Likert</td>
+                <td>1–5</td>
+                <td><strong>inverso</strong> → recodificar</td>
+              </tr>
+              <tr>
+                <td><strong>proc_p3</strong></td>
+                <td>Posterga el estudio aunque me perjudica</td>
+                <td>Escala Likert</td>
+                <td>1–5</td>
+                <td>directo</td>
+              </tr>
+              <tr>
+                <td><strong>proc_p4</strong></td>
+                <td>Cumplo los plazos sin apurarme</td>
+                <td>Escala Likert</td>
+                <td>1–5</td>
+                <td><strong>inverso</strong> → recodificar</td>
+              </tr>
+              <tr>
+                <td><strong>proc_total</strong></td>
+                <td>Puntaje total de procrastinación</td>
+                <td>Calculada</td>
+                <td>4–20</td>
+                <td>suma de p1–p4 (p2, p4 recodificados)</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="documentar-las-variables-calculadas">
+          <h2>Documentar las variables calculadas</h2>
+          <p>
+            <code>proc_total</code> no se responde: <strong>se construye</strong>. Y eso
+            tiene que estar escrito con la fórmula exacta.
+          </p>
+          <div class="example-box">
+            <p>
+              <strong>proc_total</strong> = proc_p1 + (6 − proc_p2) + proc_p3 + (6 −
+              proc_p4)
+            </p>
+            <p>
+              Donde <code>(6 − x)</code> es la recodificación del ítem inverso en una escala
+              de 1 a 5.
+            </p>
+          </div>
+          <div class="warning-box">
+            <p>
+              Si no documentás la recodificación, alguien podría sumar los ítems “tal cual”
+              y obtener un puntaje <strong>sin sentido</strong> (mezclando direcciones
+              opuestas). Es uno de los errores más frecuentes y silenciosos.
+            </p>
+          </div>
+        </section>
+
+        <section id="cómo-se-conectan-las-tres-capas">
+          <h2>Cómo se conectan las tres capas</h2>
+          <pre class="mermaid">
+%%{init: {'theme':'base', 'themeVariables': {'primaryColor': '#FDF6EE', 'primaryBorderColor': '#8B1A2B', 'lineColor': '#D4A574', 'fontFamily': 'Nunito Sans'}}}%%
+flowchart LR
+  A[Protocolo en Word&lt;br/&gt;ítems + códigos] --&gt; B[Formulario online&lt;br/&gt;traducción fiel]
+  B --&gt; C[Planilla de datos&lt;br/&gt;una fila por caso]
+  C --&gt; D[Diccionario de datos&lt;br/&gt;qué significa cada columna]
+  A -.define.-&gt; D
+          </pre>
+          <p>
+            El código de cada ítem (S1, P1…) es el <strong>hilo</strong> que atraviesa las
+            cuatro etapas.
+          </p>
+        </section>
+
+        <section id="section-4" class="transition-slide">
+          <h2></h2>
+          <div class="section-label">
+            <p>Para la entrega</p>
+          </div>
+          <div class="section-title">
+            <p>Errores frecuentes y checklist</p>
+          </div>
+        </section>
+
+        <section id="errores-frecuentes">
+          <h2>Errores frecuentes</h2>
+          <ul>
+            <li>Entregar el formulario <strong>sin</strong> el documento fuente en Word</li>
+            <li>
+              Nombres de variables con <strong>espacios, tildes o mayúsculas</strong>
+              inconsistentes
+            </li>
+            <li>
+              <strong>No documentar</strong> los ítems inversos ni las recodificaciones
+            </li>
+            <li>
+              Codificar faltantes de forma ambigua (¿<code>0</code> es “No” o es “sin
+              dato”?)
+            </li>
+            <li>
+              Escalas que <strong>cambian de sentido</strong> entre secciones sin avisar
+            </li>
+            <li>
+              Diccionario que describe variables que <strong>no están</strong> en la
+              planilla (o viceversa)
+            </li>
+            <li>Olvidar la <strong>modalidad de administración</strong> en el protocolo</li>
+          </ul>
+        </section>
+
+        <section id="checklist-de-la-entrega">
+          <h2>Checklist de la entrega</h2>
+          <p><strong>Protocolo de recolección</strong></p>
+          <ul class="task-list">
+            <li>
+              <label><input type="checkbox">Encabezado, consentimiento, instrucciones,
+              cierre</label>
+            </li>
+            <li><label><input type="checkbox">Todos los ítems con su código</label></li>
+            <li>
+              <label><input type="checkbox">Modalidad de administración explicitada</label>
+            </li>
+            <li><label><input type="checkbox">Versión y fecha</label></li>
+          </ul>
+          <p><strong>Diccionario de datos</strong></p>
+          <ul class="task-list">
+            <li>
+              <label><input type="checkbox">Una entrada por variable de la planilla</label>
+            </li>
+            <li>
+              <label><input type="checkbox">Nombre, etiqueta, tipo, valores, faltantes,
+              tratamiento</label>
+            </li>
+            <li>
+              <label><input type="checkbox">Variables calculadas con su fórmula</label>
+            </li>
+            <li>
+              <label><input type="checkbox">Coincide exactamente con las columnas de los
+              datos</label>
+            </li>
+          </ul>
+        </section>
+
+        <section id="síntesis">
+          <h2>Síntesis</h2>
+          <div class="highlight-box">
+            <p>
+              El <strong>protocolo</strong> es lo que ve el participante.<br>La
+              <strong>planilla</strong> es lo que queda registrado.<br>El
+              <strong>diccionario de datos</strong> es lo que vuelve a la planilla
+              <strong>legible e interpretable</strong>.
+            </p>
+          </div>
+          <p>
+            Las tres capas tienen que ser <strong>coherentes entre sí</strong>. Esa
+            coherencia es, en gran parte, lo que se evalúa: no que el instrumento sea
+            “lindo”, sino que cualquiera pueda
+            <strong>reconstruir qué hicieron y qué significan los datos</strong>.
+          </p>
+        </section>
+
+        <section id="section-5" class="transition-slide">
+          <h2></h2>
+          <div class="section-label">
+            <p>Próxima entrega</p>
+          </div>
+          <div class="section-title">
+            <p>Armen el protocolo y el diccionario de su propia investigación</p>
+          </div>
+          <div class="ref">
+            <p>
+              Hernández Sampieri, R., Fernández Collado, C. y Baptista Lucio, P. (2014).
+              <em>Metodología de la investigación</em> (6.ª ed.). McGraw-Hill.
+            </p>
+          </div>
+        </section>
+      </div>
+    </div>
+    <script src="../../recursos/clase/clase.js"></script>
+  </body>
+</html>

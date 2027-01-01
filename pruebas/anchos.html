@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>anchos</title><body style="margin:0;background:#999;display:flex;flex-wrap:wrap;gap:8px">
+<script>
+const q=new URLSearchParams(location.search);const alto=q.get("alto")||400;
+for(const c of (q.get("clases")||"").split(","))for(const w of (q.get("anchos")||"430,445,470,490,520,600").split(",")){
+ const f=document.createElement("iframe");f.style.cssText=`width:${w}px;height:${alto}px;border:0;background:#fff`;
+ f.src="../presentaciones/"+c+(q.get("op")||"?dislexia=0&daltonismo=0")+"#/"+(q.get("n")||3);document.body.append(f)}
+</script>

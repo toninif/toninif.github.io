@@ -1,0 +1,47 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Medir</title>
+<style>body{font:13px monospace;margin:8px}iframe{position:absolute;left:0;top:0;border:0;opacity:.01;pointer-events:none}</style>
+<pre id="s" style="white-space:pre-wrap">cargando</pre>
+<script>
+const p=new URLSearchParams(location.search),g=(k,d)=>p.get(k)??d;
+const base=g('base','../'),q=g('q',''),W=+g('w',1280),H=+g('h',720),par=+g('par',6),todo=g('todo','')==='1';
+const TODAS="emocion/00-bienvenida emocion/00-bienvenida_asinc emocion/01-introduccion emocion/02-historia-motivacion emocion/03-teorias-motivacion emocion/04-motivos emocion/05-motivacion-laboral emocion/06-motivacion-control emocion/07-intro-emocion emocion/08-proceso-emocional emocion/09-teorias-emocion emocion/10-memoria-emocional emocion/11-emocion-decisiones emocion/12-clase-estres emocion/clase-extra emocion/in psico_general/00-bienvenida psico_general/01-clase-perspectiva-general psico_general/02-clase-teorias-psicologicas-actuales psico_general/03-clase-sistemica psico_general/04-clase-conciencia psico_general/05-clase-motivacion-emocion psico_general/07-clase-senspercep psico_general/08-inteligencia psico_general/09-clase-pensamiento-lenguaje psico_general/10-desarrollo psico_general/CopyOf00-bienvenida psico_general/VIEJOperspectiva-general psico_general/aprendizaje-memoria psico_general/desarrollo seminario_II/01-inicio-proyecto seminario_II/02-planteamiento-del-problema seminario_II/03-justificacion seminario_II/04-marco-teorico seminario_II/05-objetivos-hip seminario_II/06-metodos seminario_II/clase-protocolo-codebook taller-tesis-uai/01-revision-anteproyecto taller-tesis-uai/02-busqueda-bibliografica taller-tesis-uai/03-metodos".split(' ');
+const lista=g('clases')?g('clases').split(','):TODAS;
+const pausa=ms=>new Promise(r=>setTimeout(r,ms));const sal=[];const res={};
+async function medir(cl){
+ const f=document.createElement('iframe');f.width=W;f.height=H;f.setAttribute('aria-hidden','true');f.src=`${base}presentaciones/${cl}.html${q?'?'+q:''}`;document.body.append(f);
+ await new Promise(r=>f.onload=r);const w=f.contentWindow,d=f.contentDocument;
+ const err=[];w.addEventListener('error',e=>err.push(e.message));w.addEventListener('unhandledrejection',e=>err.push('P '+((e.reason&&e.reason.stack)||e.reason).slice(0,400)));
+ for(let k=0;k<200&&!(w.Reveal?.isReady?.());k++)await pausa(100);
+ for(let k=0;k<150&&d.querySelector('pre.mermaid-js');k++)await pausa(100);
+ await d.fonts?.ready;await pausa(900);
+
+ if(q.includes('view=print')){await pausa(1500);const pg=[...d.querySelectorAll('.pdf-page')];const mal=[];pg.forEach((g,i)=>{const G=g.getBoundingClientRect();let m=0,qn='';for(const e of g.querySelectorAll('section *')){if(e.closest('aside.notes,.MathJax_Preview,.tapa-triangulo'))continue;const t=[...e.childNodes].some(x=>x.nodeType===3&&x.data.trim());if(!t&&!/^(IMG|svg|TABLE)$/.test(e.tagName))continue;const b=e.getBoundingClientRect();if(!b.width)continue;const z=b.bottom-G.bottom;if(z>m||!qn){m=z;qn=e.tagName+':'+(e.textContent||e.getAttribute('src')||'').trim().slice(0,20)}}if(m>-30)mal.push(`${i+1}(${m.toFixed(0)} ${qn})`)});
+ res[cl]=`${cl} paginas=${pg.length} filminas=${d.querySelectorAll('.slides section').length} pasadas=${mal.length} ${mal.slice(0,6).join(' ')} ${err.join(';')}`;f.remove();s.textContent=`${Object.keys(res).length}/${lista.length}`;return}
+ const R=w.Reveal,sl=R.getSlides();let n={ok:0,comp:0,desp:0,esc:[]};const filas=[];
+ for(let i=0;i<sl.length;i++){R.slide(i);
+  for(let k=0;k<25;k++){const im=[...sl[i].querySelectorAll('img')];if(im.every(x=>x.complete&&(x.src)))break;await pausa(60);}
+  await pausa(25);
+  const s=sl[i],cs=w.getComputedStyle(s),c=s.getBoundingClientRect();const desp=s.classList.contains('lectura-desplaza'),comp=s.classList.contains('lectura-compacta');
+  if(desp)n.desp++;else if(comp)n.comp++;else n.ok++;
+  let ab=0,de=0,quien='',chico='',min=99,cort=[];
+  for(const e of s.querySelectorAll('*')){if(e.closest('aside.notes,.MathJax_Preview,svg')&&e.tagName!=='svg')continue;
+   const t=[...e.childNodes].some(x=>x.nodeType===3&&x.data.trim());if(!t&&!/^(IMG|svg|IFRAME|TABLE)$/.test(e.tagName))continue;
+   const b=e.getBoundingClientRect();if(!b.width||!b.height)continue;
+   if(t&&!e.closest('sup,sub,.MathJax')){const z=parseFloat(w.getComputedStyle(e).fontSize);if(z<min){min=z;chico=e.tagName+':'+e.textContent.trim().slice(0,20)}}
+   const x=b.bottom-H+0; if(x>ab){ab=x;quien=e.tagName+':'+(e.textContent||e.getAttribute('src')||'').trim().slice(0,30)}
+   const y=b.right-Math.max(W,0);if(y>de){de=y;if(y>2)quien='>'+e.tagName+'.'+(e.getAttribute('class')||'')+':'+(e.textContent||'').trim().slice(0,25)}
+   if(e.scrollWidth>e.clientWidth+3&&e.clientWidth&&!e.closest('pre,code,.MathJax,.diagrama'))cort.push(e.tagName+':'+e.textContent.trim().slice(0,20));
+  }
+  const pag=d.documentElement.classList.contains('lectura-pagina');if(pag)ab=0;
+  const esc=(parseFloat(cs.fontSize)).toFixed(0);n.esc.push(esc);
+  if((ab>2&&!desp)||de>2||cort.length||todo)filas.push(`   ${i+1} ${desp?'DESP ':''}${comp?'COMP ':''}fs${esc} min${min.toFixed(0)} abajo${ab.toFixed(0)} der${de.toFixed(0)} ${quien} ${cort.slice(0,2).join('|')}`);
+  else if(desp)filas.push(`   ${i+1} DESP alto${s.scrollHeight}`);
+  if(!todo&&min<(pag?16.5:q.includes('dislexia')?19.5:0))filas.push(`   ${i+1} LETRA ${min.toFixed(1)} ${chico}`);
+ }
+ const an=d.documentElement.scrollWidth;let q1='';if(an>d.documentElement.clientWidth+1){const xs=[...d.querySelectorAll('body *')].map(e=>[e.getBoundingClientRect().right,e]).filter(x=>x[0]>d.documentElement.clientWidth+1&&!x[1].closest('.lectura-tabla,.diagrama,pre,.MathJax_Display'));q1=' ANCHO'+an+' '+xs.slice(0,4).map(x=>x[1].tagName+'.'+(x[1].getAttribute('class')||'').slice(0,30)+'@'+(x[1].closest('section')?.id||'').slice(0,25)+Math.round(x[0])).join(' ; ')}
+ res[cl]=`${cl}${q1} n=${sl.length} bien=${n.ok} compacta=${n.comp} desplaza=${n.desp} fs=${[...new Set(n.esc)].join('/')} ${err.length?'ERR '+err.slice(0,2).join(';'):''}\n`+filas.join('\n');
+ f.remove();s.textContent=`${Object.keys(res).length}/${lista.length}`;
+}
+setTimeout(async()=>{const cola=[...lista];await Promise.all(Array.from({length:par},async()=>{while(cola.length){const c=cola.shift();try{await medir(c)}catch(e){res[c]=c+' FALLA '+e.message}}}));
+ s.textContent='TERMINADO\n'+lista.map(c=>res[c]).join('\n');},2500);
+</script>
