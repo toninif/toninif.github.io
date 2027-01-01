@@ -3,22 +3,23 @@
    ───────────────────────────────────────────────────────────── */
 
 // ─── Configuración de mazos ────────────────────────────────
-// Esquema de pagos de Bechara et al. (1994), en 30 cartas en vez de 100.
-// Cada mazo tiene 10 cartas: un pago fijo y un castigo (negativo) o 0.
-// Las 10 se mezclan al empezar y cada vez que se terminan, así ningún
-// mazo esconde siempre su castigo en el mismo lugar y el balance de
-// cada 10 cartas es exacto. La tabla del resultado se arma con estos datos.
+// Esquema de pagos de Bechara et al. (1994), adaptado a 30 cartas en vez de 100.
+// Cada mazo sale en tandas de 5 cartas mezcladas: un pago fijo y un castigo
+// (negativo) o 0. Con tandas de 10 y las pérdidas originales (−250 cada 10),
+// en 1 de cada 5 partidas A y B terminaban dando ganancia. Por eso acá el
+// castigo fuerte aparece antes y A y B pierden el doble.
+// La tabla del resultado se arma con estos datos.
 //
-// A: 5 castigos que suman 1250 → 10 × 100 − 1250 = −250
-// B: 1 castigo de 1250         → 10 × 100 − 1250 = −250
-// C: 5 castigos que suman 250  → 10 × 50  − 250  = +250
-// D: 1 castigo de 250          → 10 × 50  − 250  = +250
+// A: 3 castigos que suman 750 → 5 × 100 − 750 = −250 (−500 cada 10)
+// B: 1 castigo de 750         → 5 × 100 − 750 = −250 (−500 cada 10)
+// C: 3 castigos que suman 125 → 5 × 50  − 125 = +125 (+250 cada 10)
+// D: 1 castigo de 125         → 5 × 50  − 125 = +125 (+250 cada 10)
 
 const MAZOS = {
-  A: { pago: 100, castigos: [0, 0, 0, 0, 0, -150, -200, -250, -300, -350] },
-  B: { pago: 100, castigos: [0, 0, 0, 0, 0, 0, 0, 0, 0, -1250] },
-  C: { pago: 50,  castigos: [0, 0, 0, 0, 0, -25, -50, -50, -50, -75] },
-  D: { pago: 50,  castigos: [0, 0, 0, 0, 0, 0, 0, 0, 0, -250] }
+  A: { pago: 100, castigos: [0, 0, -150, -250, -350] },
+  B: { pago: 100, castigos: [0, 0, 0, 0, -750] },
+  C: { pago: 50,  castigos: [0, 0, -25, -50, -50] },
+  D: { pago: 50,  castigos: [0, 0, 0, 0, -125] }
 };
 
 const TOTAL_CARTAS = 30;
@@ -254,7 +255,8 @@ function dibujarGrafico() {
 
 function completarTablaMazos() {
   Object.entries(MAZOS).forEach(([mazo, { pago, castigos }]) => {
-    const balance = pago * castigos.length + castigos.reduce((a, b) => a + b, 0);
+    const porCarta = pago + castigos.reduce((a, b) => a + b, 0) / castigos.length;
+    const balance = porCarta * 10;
     $(`pago-${mazo}`).textContent = fmt(pago);
     $(`balance-${mazo}`).textContent = (balance > 0 ? '+' : '') + fmt(balance);
   });
